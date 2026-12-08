@@ -11,11 +11,11 @@
   "spatial_resolution": "Un valor por región Niño: Niño 1+2, 3, 3.4 y 4",
   "temporal_resolution": "Semanal",
   "reference_period": "1991–2020",
-  "ingestion_time": "2026-12-01T04:40:48+00:00",
+  "ingestion_time": "2026-12-08T03:30:38+00:00",
   "processing_version": "0.1.0",
   "source_revision": {
-    "sha256": "e56c9adfbad12c648ba8355fd386f0fe182da3cac49b67314db71e8a1b7b05ea",
-    "last_modified": "Mon, 30 Nov 2026 07:00:11 GMT"
+    "sha256": "068dfa7ba0279b622a17ea3bb24b6fee5f145fa7fa69737431f1444ef3f394ed",
+    "last_modified": "Mon, 07 Dec 2026 07:00:13 GMT"
   },
   "records": [
     {
@@ -28317,7 +28317,7 @@
     {
       "start": "2026-11-11",
       "end": "2026-11-11",
-      "nino_1_2_sst": 27.1,
+      "nino_1_2_sst": 27.0,
       "nino_1_2_anomaly": 5.4,
       "nino_3_sst": 29.4,
       "nino_3_anomaly": 4.3,
@@ -28349,6 +28349,18 @@
       "nino_3_4_anomaly": 3.4,
       "nino_4_sst": 30.1,
       "nino_4_anomaly": 1.6
+    },
+    {
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "nino_1_2_sst": 28.7,
+      "nino_1_2_anomaly": 6.4,
+      "nino_3_sst": 30.0,
+      "nino_3_anomaly": 4.9,
+      "nino_3_4_sst": 30.2,
+      "nino_3_4_anomaly": 3.5,
+      "nino_4_sst": 29.9,
+      "nino_4_anomaly": 1.4
     }
   ]
 }
