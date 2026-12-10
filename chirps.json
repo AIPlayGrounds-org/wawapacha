@@ -11,7 +11,7 @@
   "spatial_resolution": "0,05°",
   "temporal_resolution": "Pentadal (P = 1–6; P6 va del día 26 al fin de mes)",
   "reference_period": "1991–2020",
-  "ingestion_time": "2026-12-02T12:26:33+00:00",
+  "ingestion_time": "2026-12-10T05:01:47+00:00",
   "processing_version": "0.3.0",
   "records": [
     {
