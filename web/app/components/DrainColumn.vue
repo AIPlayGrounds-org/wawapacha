@@ -61,10 +61,10 @@ li {
     opacity 240ms ease-out calc(var(--row) * 120ms),
     translate 320ms cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--row) * 120ms);
 }
-/* The marks slide in from the margin, one after another, and stack into one column. */
+/* The marks land one after another and stack into one column. */
 .drain-column:not(.is-placed) li {
   opacity: 0;
-  translate: -1.5rem 0;
+  translate: 0 0.5rem;
 }
 .square {
   display: grid;

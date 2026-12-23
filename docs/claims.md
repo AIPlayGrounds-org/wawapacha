@@ -45,13 +45,13 @@ and a repeated `id`, is an error when the registry is read.
 
 ### Paper cards
 
-A press source can carry a paper card: what the site prints when it shows a
-clipping. Three optional fields on a `[[claim.source]]` entry define it.
+A press source can carry a paper card: the outlet, the date and the phrase the
+site prints when it quotes that source. Three optional fields on a `[[claim.source]]` entry define it.
 
-| Field       | Rule                                                                                                      |
-| ----------- | --------------------------------------------------------------------------------------------------------- |
-| `outlet`    | The outlet as readers know it, such as `Panamericana` or `El Comercio`.                                   |
-| `published` | `YYYY-MM-DD`, or `YYYY-MM` for a document dated by month. The date of the lifted words.                   |
+| Field       | Rule                                                                                                     |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| `outlet`    | The outlet as readers know it, such as `Panamericana` or `El Comercio`.                                  |
+| `published` | `YYYY-MM-DD`, or `YYYY-MM` for a document dated by month. The date of the lifted words.                  |
 | `lift`      | The phrase the card sets large. It must be a substring of the source's `quote`, so the card is verbatim. |
 
 A source defines all three fields or none, and each source with them is one

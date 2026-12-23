@@ -6,16 +6,14 @@ import { messages } from '~/messages'
 import { formatCount, runs } from '~/utils/units'
 
 const historia = messages.story.historia
-// The claims group digits with a plain space; the page uses a no-break one.
-const asClaimed = (value: number) => formatCount(value).replace(/ /gu, ' ')
 
 describe('formatCount', () => {
   it('groups thousands with a no-break space, as Spanish print does for four digits too', () => {
     expect(formatCount(60)).toBe('60')
     expect(formatCount(512)).toBe('512')
-    expect(formatCount(2400)).toBe('2 400')
-    expect(formatCount(4424)).toBe('4 424')
-    expect(formatCount(1234567)).toBe('1 234 567')
+    expect(formatCount(2400)).toBe('2\u00a0400')
+    expect(formatCount(4424)).toBe('4\u00a0424')
+    expect(formatCount(1234567)).toBe('1\u00a0234\u00a0567')
   })
 })
 
@@ -49,11 +47,11 @@ describe('runs', () => {
 describe('history units', () => {
   it('draws only numbers its claims state', () => {
     const rain = historia.rain1983.texts.join(' ')
-    for (const bar of historia.rain1983.bars) expect(rain).toContain(asClaimed(bar.value))
-    for (const row of historia.dead1983.rows) expect(row.text).toContain(asClaimed(row.count))
+    for (const bar of historia.rain1983.bars) expect(rain).toContain(formatCount(bar.value))
+    for (const row of historia.dead1983.rows) expect(row.text).toContain(formatCount(row.count))
     const river = historia.river.texts.join(' ')
-    for (const bar of historia.river.bars) expect(river).toContain(asClaimed(bar.value))
-    expect(river).toContain(asClaimed(historia.river.line.value))
+    for (const bar of historia.river.bars) expect(river).toContain(formatCount(bar.value))
+    expect(river).toContain(formatCount(historia.river.line.value))
   })
 })
 
@@ -95,11 +93,10 @@ describe('ScaleBars', () => {
     const fills = wrapper.findAll('.fill').map((fill) => fill.attributes('style'))
     expect(fills).toEqual(['width: 72.33%;', 'width: 100.00%;'])
     expect(wrapper.get('.line-label').classes()).toContain('is-end')
-    expect(wrapper.get('.line-label').classes()).not.toContain('is-row')
-    expect(wrapper.get('.bar strong').text()).toBe('3 200 m³/s')
+    expect(wrapper.get('.bar strong').text()).toBe('3\u00a0200 m³/s')
   })
 
-  it('stacks several levels highest first and draws each through every track', () => {
+  it('stacks several levels highest first and draws each at its value', () => {
     const wrapper = mount(ScaleBars, {
       props: {
         bars: [{ id: 'peak', label: 'pico', value: 1000 }],
@@ -112,13 +109,11 @@ describe('ScaleBars', () => {
       },
     })
     const labels = wrapper.findAll('.line-label')
-    expect(labels.map((label) => label.get('span').text())).toEqual(['alto', 'bajo'])
-    expect(labels[0]!.get('strong').text()).toContain('#800')
+    expect(labels.map((label) => label.text())).toEqual(['#800 u alto', '#200 u bajo'])
     expect(labels.map((label) => label.classes('is-end'))).toEqual([true, false])
-    expect(labels.every((label) => label.classes('is-row'))).toBe(true)
-    expect(wrapper.findAll('.level').map((level) => level.attributes('style'))).toEqual([
-      'left: 80.00%;',
-      'left: 20.00%;',
-    ])
+    const levels = wrapper.findAll('.level').map((level) => level.attributes('style'))
+    expect(levels).toHaveLength(2)
+    expect(levels[0]).toContain('80.00%')
+    expect(levels[1]).toContain('20.00%')
   })
 })

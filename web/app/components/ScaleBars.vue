@@ -25,35 +25,42 @@ const share = (value: number) => `${((value / max) * 100).toFixed(2)}%`
 // Past the middle a label ends at its line, so it stays inside the column.
 const levels = [...props.lines]
   .sort((a, b) => b.value - a.value)
-  .map((line) => ({ ...line, at: share(line.value), ends: line.value / max > 0.5 }))
+  .map((line, index) => ({
+    ...line,
+    at: share(line.value),
+    ends: line.value / max > 0.5,
+    row: index + 1,
+  }))
 </script>
 
 <template>
   <div class="scale">
+    <span
+      v-for="level in levels"
+      :key="level.value"
+      class="level"
+      :style="{ '--at': level.at, gridRow: `${level.row} / ${levels.length + 2}` }"
+      aria-hidden="true"
+    />
     <p
       v-for="level in levels"
       :key="level.value"
       class="line-label"
-      :class="{ 'is-end': level.ends, 'is-row': levels.length > 1 }"
-      :style="{ '--at': level.at }"
+      :class="{ 'is-end': level.ends }"
+      :style="{ '--at': level.at, gridRow: level.row }"
     >
-      <strong>{{ format(level.value) }} {{ unit }}</strong>
-      <span>{{ level.label }}</span>
+      <span
+        ><strong>{{ format(level.value) }} {{ unit }}</strong> {{ level.label }}</span
+      >
     </p>
-    <ul class="bars">
+    <ul class="bars" :style="{ gridRow: levels.length + 1 }">
       <li v-for="bar in bars" :key="bar.id" class="bar">
         <p class="label">
-          {{ bar.label }}
+          <span>{{ bar.label }}</span>
           <strong>{{ format(bar.value) }} {{ unit }}</strong>
         </p>
         <span class="track" aria-hidden="true">
           <span class="fill" :style="{ width: share(bar.value) }" />
-          <span
-            v-for="level in levels"
-            :key="level.value"
-            class="level"
-            :style="{ left: level.at }"
-          />
         </span>
       </li>
     </ul>
@@ -63,13 +70,18 @@ const levels = [...props.lines]
 <style scoped>
 .scale {
   display: grid;
-  gap: var(--space-2);
+}
+.scale > * {
+  grid-column: 1;
+}
+p {
+  margin: 0;
 }
 .bars {
   display: grid;
   gap: var(--space-4);
   margin: 0;
-  padding: 0;
+  padding: var(--space-4) 0 var(--space-1);
   list-style: none;
 }
 .bar {
@@ -93,9 +105,8 @@ const levels = [...props.lines]
   white-space: nowrap;
 }
 .track {
-  position: relative;
   display: block;
-  height: 1.25rem;
+  height: 1.75rem;
 }
 .fill {
   display: block;
@@ -104,35 +115,34 @@ const levels = [...props.lines]
   border-radius: 0 2px 2px 0;
   background: var(--accent);
 }
+/* A level runs from its label down through every bar, over the fills and under the words. */
 .level {
-  position: absolute;
-  top: -0.25rem;
-  bottom: -0.25rem;
+  z-index: 1;
+  width: 0;
+  margin-left: calc(var(--at) - 1px);
   border-left: 2px dotted var(--on-deep);
 }
-/* Two short lines, so the label fits beside the line on a phone. */
 .line-label {
-  display: grid;
-  padding-left: var(--at);
+  padding-left: calc(var(--at) + var(--space-2));
   color: var(--on-deep-muted);
   font-size: var(--text-meta);
-  line-height: 1.3;
+  line-height: 1.5;
 }
 .line-label strong {
   color: var(--on-deep);
   font-family: var(--font-display);
   white-space: nowrap;
 }
-/* Several levels stack one row each, so each label keeps to one short line. */
-.line-label.is-row {
-  display: block;
-}
-.line-label.is-row span {
-  margin-left: 0.4em;
-}
 .line-label.is-end {
-  padding-right: calc(100% - var(--at));
+  padding-right: calc(100% - var(--at) + var(--space-2));
   padding-left: 0;
   text-align: right;
+}
+.line-label span,
+.label span,
+.label strong {
+  position: relative;
+  z-index: 2;
+  background: var(--deep);
 }
 </style>

@@ -57,8 +57,9 @@ onBeforeUnmount(() => sight?.disconnect())
 </template>
 
 <style scoped>
+/* The button sits under the footage: the broadcaster's own logo and captions fill its corners. */
 .clip-film {
-  position: relative;
+  display: grid;
 }
 video {
   display: block;
@@ -66,17 +67,24 @@ video {
   aspect-ratio: 16 / 9;
 }
 button {
-  position: absolute;
-  right: var(--space-3);
-  bottom: var(--space-3);
+  justify-self: start;
   min-height: 2.75rem;
-  padding: 0 var(--space-3);
+  margin: var(--space-3) var(--space-3) 0;
+  padding: 0 var(--space-4);
   border: 1px solid var(--on-screen-muted);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--screen) 80%, transparent);
+  background: transparent;
   color: var(--on-screen);
   font-family: var(--font-display);
   font-size: var(--text-meta);
+  font-weight: 600;
   cursor: pointer;
+}
+button:hover {
+  border-color: var(--on-screen);
+}
+button:focus-visible {
+  outline: 2px solid var(--on-screen);
+  outline-offset: 2px;
 }
 </style>

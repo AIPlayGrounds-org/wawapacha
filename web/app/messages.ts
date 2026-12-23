@@ -44,7 +44,7 @@ const listFormat = {
   format: (years: string[]) => conjunction.format(years.map((year) => year.replace('–', '–⁠'))),
 }
 /** A value in degrees. The no-break space keeps "4,5 °C" on one line. */
-const degrees = (value: string) => `${value} °C`
+const degrees = (value: string) => `${value}\u00a0°C`
 
 const dataTypeDescriptions = {
   observed: 'Un instrumento lo midió: boya, satélite o estación.',
@@ -110,7 +110,6 @@ export const messages = {
     enfenLink: 'Comunicados oficiales de ENFEN',
     senamhiLink: 'Avisos meteorológicos de SENAMHI',
     methodologyLink: 'Cómo lo sabemos',
-    officialSources: 'Fuentes oficiales',
   },
   paperCard: {
     read: (outlet: string) => `Leer en ${outlet}`,
@@ -144,7 +143,8 @@ export const messages = {
     pause: 'Pausar',
     play: 'Reproducir',
     replay: 'Ver otra vez',
-    hint: 'Baja para verlo de cerca.',
+    kind: 'Video interactivo, 1 minuto. Avanza solo, o elige un año.',
+    soundStart: 'Ver con sonido',
     soundOn: 'Activar sonido',
     soundOff: 'Quitar sonido',
     skip: 'Ir a los datos',
@@ -219,21 +219,21 @@ export const messages = {
       line: 'desde aquí, lluvia fuerte',
       normalAbove: (months: string[]) =>
         months.length === 0
-          ? 'En un año normal, el mar no pasa de 26 °C.'
-          : `En un año normal, el mar pasa de 26 °C solo en ${conjunction.format(months)}.`,
+          ? 'En un año normal, el mar no pasa de 26\u00a0°C.'
+          : `En un año normal, el mar pasa de 26\u00a0°C solo en ${conjunction.format(months)}.`,
       seasonAbove: (season: string, month: string) =>
         `En ${season}, el mar ya lo pasó en ${month}.`,
       press1925: claim('elcomercio-1925-alisio'),
       seaAbsent: 'En esa explicación, el mar no aparece.',
       conditions:
-        'Son dos de las condiciones: un mar sobre 26 °C y que pase en verano. La tercera es si el país está preparado.',
+        'Son dos de las condiciones: un mar sobre 26\u00a0°C y que pase en verano. La tercera es si el país está preparado.',
       punch: 'En el verano de 1983 se juntaron las tres.',
-      table: 'Temperatura del mar en Niño 1+2 por semana, con la línea de 26 °C.',
+      table: 'Temperatura del mar en Niño 1+2 por semana, con la línea de 26\u00a0°C.',
     },
     /** The frame every event is scored against, in the order of its three marks. */
     score: {
       frame: 'Las tres condiciones',
-      conditions: ['El mar pasa de 26 °C', 'Pasa en verano', 'Encuentra al país sin preparar'],
+      conditions: ['El mar pasa de 26\u00a0°C', 'Pasa en verano', 'Encuentra al país sin preparar'],
       states: {
         filled: 'sí',
         half: 'a medias',
@@ -246,7 +246,7 @@ export const messages = {
       below: 'más abajo',
       /** A region has no absolute sea temperature, so its first row reads the map's anomaly. */
       region: [
-        'El mar, a más de 2 °C sobre lo normal',
+        'El mar, a más de 2\u00a0°C sobre lo normal',
         'El río, sobre su umbral oficial',
         'La lluvia, sobre lo normal',
       ],
@@ -279,7 +279,7 @@ export const messages = {
         from === to
           ? `Está solo frente a ${from}.`
           : `No está en un punto: cubre el mar desde ${from} hasta ${to ?? 'el sur del Perú'}.`,
-      unreached: 'Junto a la costa del Perú, no pasa de 2 °C sobre lo normal.',
+      unreached: 'Junto a la costa del Perú, no pasa de 2\u00a0°C sobre lo normal.',
       warmest: (value: string) => `El punto más caliente está a ${degrees(value)} sobre lo normal.`,
       yearBefore: (value: string, relation: 'above' | 'normal' | 'below') =>
         relation === 'normal'
@@ -552,8 +552,8 @@ export const messages = {
         'Quienes hacen políticas deben considerar el ciclo de El Niño como un hecho recurrente en la planificación nacional',
       sea: (met: boolean) =>
         met
-          ? 'El mar ya pasó de 26 °C. Faltan el verano y lo que se prepare antes.'
-          : 'El mar todavía no pasa de 26 °C. Faltan el verano y lo que se prepare antes.',
+          ? 'El mar ya pasó de 26\u00a0°C. Faltan el verano y lo que se prepare antes.'
+          : 'El mar todavía no pasa de 26\u00a0°C. Faltan el verano y lo que se prepare antes.',
       last: 'Pregúntale a tu municipalidad cuál es su plan.',
     },
     hacer: {
@@ -608,13 +608,13 @@ export const messages = {
     dataLink: 'Archivo o servicio consultado',
     dataTypeTitle: 'Qué significa cada tipo de dato',
     dataTypeDescription: (type: Dataset['data_type']) => dataTypeDescriptions[type],
-    pressTitle: 'Los recortes de prensa y los videos',
+    pressTitle: 'Las citas de prensa y los videos',
     press: [
-      'Cada recorte es una cita breve de una nota o documento que el sitio cita: muestra solo el pasaje citado, con su medio, su fecha y un enlace al original, donde está la obra completa.',
-      'El sitio no tiene publicidad ni fines comerciales, y los recortes se sirven desde aquí: una visita no carga nada de los medios.',
+      'Cada tarjeta es una cita breve y literal de una nota o documento, con su medio, su fecha y un enlace al original, donde está la obra completa.',
+      'El sitio no tiene publicidad ni fines comerciales, y los videos se sirven desde aquí: una visita no carga nada de los medios.',
       'Los clips de televisión de la portada son fragmentos de menos de 12 segundos. Cada uno lleva el nombre de quien lo emitió o lo conserva y un enlace al video completo. El mosaico usa imágenes sin sonido de los videos que la portada enumera debajo.',
     ],
-    takedown: 'Si un recorte o un video es tuyo y quieres que lo retiremos, escríbenos en',
+    takedown: 'Si una cita o un video es tuyo y quieres que lo retiremos, escríbenos en',
     takedownLink: 'GitHub',
     limitsTitle: 'Lo que este sitio no hace',
     limits: [

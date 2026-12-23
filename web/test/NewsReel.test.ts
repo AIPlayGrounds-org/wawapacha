@@ -45,18 +45,23 @@ describe('NewsReel', () => {
     expect(html).not.toContain('class="controls"')
   })
 
-  it('cuts from card to card once in view and holds on the last', async () => {
+  it('leaves each card time to be read, cuts to the next and holds on the last', async () => {
     const wrapper = reel()
     await wrapper.vm.$nextTick()
     expect(wrapper.classes()).toContain('is-reel')
-    expect(wrapper.findAll('.cards > li')[0]?.classes()).toContain('is-current')
-
+    const current = () =>
+      wrapper.findAll('.cards > li').findIndex((card) => card.classes().includes('is-current'))
     observed?.([{ isIntersecting: true }])
-    await vi.advanceTimersByTimeAsync(1500)
-    expect(wrapper.findAll('.cards > li')[1]?.classes()).toContain('is-current')
 
-    await vi.advanceTimersByTimeAsync(1500 * 4)
-    expect(wrapper.findAll('.cards > li')[2]?.classes()).toContain('is-current')
+    for (const [index, card] of CARDS.slice(0, -1).entries()) {
+      // Four words a second is a quick reader: no card may leave before one is done.
+      await vi.advanceTimersByTimeAsync(card.clip.quote.split(/\s+/u).length * 250)
+      expect(current()).toBe(index)
+      while (current() === index) await vi.advanceTimersByTimeAsync(100)
+      expect(current()).toBe(index + 1)
+    }
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(current()).toBe(CARDS.length - 1)
     expect(wrapper.get('.toggle').attributes('aria-label')).toBe('Repetir')
   })
 
