@@ -14,7 +14,7 @@ describe('ClipCard', () => {
     expect(wrapper.get('.quote').text()).toBe(card.clip.quote)
     expect(wrapper.get('blockquote').attributes('cite')).toBe(card.href)
     expect(wrapper.get('a').attributes('href')).toBe(card.href)
-    expect(wrapper.get('a').text()).toContain('Ver en YouTube, 6:52')
+    expect(wrapper.get('a').text()).toContain('Ver en YouTube, 7:05')
   })
 
   it('adds the day to the chyron only when the source gives one', () => {
