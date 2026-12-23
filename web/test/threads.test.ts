@@ -24,8 +24,8 @@ describe('ClipCard thread', () => {
   it('shows the mark only on a marked card', () => {
     const card = clipCard('tv-1983-film-devastador')
     expect(mount(ClipCard, { props: { card } }).find('.thread-mark').exists()).toBe(false)
-    const mark = mount(ClipCard, { props: { card: marked(card, 'devastador') } })
-    expect(mark.get('.thread-mark').text()).toContain('«Devastador»')
+    const mark = mount(ClipCard, { props: { card: marked(card, 'otraVez') } })
+    expect(mark.get('.thread-mark').text()).toContain('«Otra vez»')
   })
 })
 

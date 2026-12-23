@@ -581,7 +581,7 @@ const claimCards = {
       href: 'https://www.youtube.com/watch?v=0oT-y-vRdTM&t=594',
       clip: {
         quote:
-          'la magna obra de defensa del río piura 60 kilómetros de muros de defensa de piedra es decir una obra realmente meritoria infortunadamente una obra sumamente costosa',
+          'con la magna obra de defensa del río piura 60 kilómetros de muros de defensa de piedra es decir una obra realmente meritoria infortunadamente una obra sumamente costosa',
         video: '0oT-y-vRdTM',
         start: 594,
       },
@@ -647,6 +647,17 @@ const claimCards = {
           'Puente Bolognesi en Piura se cayó hoy con decenas de personas y vehículos que lo cruzaban.',
         video: '0t5f-Di-jpo',
         start: 30,
+      },
+    },
+    {
+      outlet: 'América Noticias',
+      published: '1998-03-16',
+      lift: 'el segundo puente que pierde Piura',
+      href: 'https://www.youtube.com/watch?v=0t5f-Di-jpo&t=186',
+      clip: {
+        quote: 'Este es el segundo puente que pierde Piura en tan solo cuatro días.',
+        video: '0t5f-Di-jpo',
+        start: 186,
       },
     },
   ],
