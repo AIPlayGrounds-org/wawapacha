@@ -1,7 +1,7 @@
 import type { PaperCard } from '~/data/claims'
 
 /**
- * The seven threads that come back in every event. Each is drawn as one glyph on a 24-unit grid,
+ * The six threads that come back in every event. Each is drawn as one glyph on a 24-unit grid,
  * stroked in the card's ink, so a reader learns to spot it when it returns.
  */
 export const THREADS = {
@@ -18,7 +18,6 @@ export const THREADS = {
       'M12 3c-3.5 4.5-6 7.6-6 11a6 6 0 0 0 12 0c0-3.4-2.5-6.5-6-11zM12 18v-6M9.5 14.5 12 12l2.5 2.5',
   },
   techo: { glyph: 'M3 12.5 12 5l9 7.5M6 10.5V19h12v-8.5' },
-  devastador: { glyph: 'M13.5 2 5 13.5h6L10 22l9-12.5h-6z' },
   otraVez: { glyph: 'M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5' },
 } as const
 

@@ -11,14 +11,6 @@ import { marked, type Threaded } from '~/utils/threads'
  * places the marks.
  */
 export const REELS = {
-  /** Block 0 opens on it: one word, «devastador», from 1983 to 2026. The headline holds. */
-  apertura: [
-    marked(clipCard('tv-1983-film-devastador'), 'devastador'),
-    clipCard('tv-latina-1997-devastador'),
-    clipCard('tv-america-1998-03-12-historia'),
-    clipCards('tv-tvperu-2017-2400')[1]!,
-    paperCard('panamericana-2026-09-16-devastador'),
-  ],
   historia1983: [
     marked(clipCard('tv-1983-film-pronostico'), 'nadie'),
     marked(clipCard('tv-1983-film-alcantarillado'), 'dren'),
@@ -33,7 +25,7 @@ export const REELS = {
   piura1998: [
     marked(clipCard('tv-america-1998-03-12-historia'), 'rio'),
     clipCard('tv-1984-belaunde-muros'),
-    clipCard('tv-america-1998-03-16-bolognesi'),
+    clipCards('tv-america-1998-03-16-bolognesi')[0]!,
   ],
   panorama2017: [
     marked(clipCard('tv-panorama-2017-inesperadamente'), 'nadie'),
@@ -76,10 +68,13 @@ export const CLIPS = {
   nuncaAprendemos: marked(clipCards('tv-elcomercio-2023-lima-drenaje')[1]!, 'otraVez'),
 } satisfies Record<string, Threaded<ClipCard>>
 
-/** The cold open again, at the end of the page, as a row of stills: its clips without the headline. */
-export const STILLS: readonly ClipCard[] = REELS.apertura
-  .filter((card): card is Threaded<ClipCard> => card.clip !== undefined)
-  .map(({ thread: _thread, ...card }) => card)
+/** The word television used for each event, at the end of the page, as a row of stills. */
+export const STILLS: readonly ClipCard[] = [
+  clipCard('tv-1983-film-devastador'),
+  clipCard('tv-latina-1997-devastador'),
+  clipCard('tv-america-1998-03-12-historia'),
+  clipCards('tv-tvperu-2017-2400')[1]!,
+]
 
 /**
  * The drain words lifted from each card of the drain reel, in reel order. Each part between

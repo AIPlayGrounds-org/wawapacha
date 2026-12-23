@@ -2103,7 +2103,7 @@ quote = "buenas noches hoy voy a hablar de algo sumamente grato para el país"
 [[claim.source]]
 ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=594"
 locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [09:54]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
-quote = "la magna obra de defensa del río piura 60 kilómetros de muros de defensa de piedra es decir una obra realmente meritoria infortunadamente una obra sumamente costosa"
+quote = "con la magna obra de defensa del río piura 60 kilómetros de muros de defensa de piedra es decir una obra realmente meritoria infortunadamente una obra sumamente costosa"
 outlet = "Mensaje de Belaunde"
 published = "1984"
 lift = "60 kilómetros de muros de defensa de piedra"
@@ -2357,6 +2357,9 @@ lift = "Puente Bolognesi en Piura se cayó hoy"
 ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=186"
 locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [03:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Este es el segundo puente que pierde Piura en tan solo cuatro días."
+outlet = "América Noticias"
+published = "1998-03-16"
+lift = "el segundo puente que pierde Piura"
 
 [[claim]]
 id = "tv-america-1998-03-16-2300"

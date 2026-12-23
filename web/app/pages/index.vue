@@ -48,6 +48,7 @@ import ScaleBars from '~/components/ScaleBars.vue'
 import ScoreRow from '~/components/ScoreRow.vue'
 import SeaMap, { type SeaPanel, type SeaRing } from '~/components/SeaMap.vue'
 import SeasonChart, { type SeasonLine } from '~/components/SeasonChart.vue'
+import TvWall from '~/components/TvWall.vue'
 import UnitGrid from '~/components/UnitGrid.vue'
 
 const story = messages.story
@@ -62,6 +63,16 @@ const rain6 = await useDataset('chirps', shapeCoastalRain)
 // How hot: this week against its normal, a year earlier and the warmest month of a normal year.
 const week = weekly.records.at(-1) ?? null
 const season = week ? seasonOf(week.start) : null
+const wallOpening = {
+  text: messages.tvWall.title,
+  credit: season === null ? undefined : messages.tvWall.season(season),
+}
+const wallClosing = week
+  ? {
+      text: messages.tvWall.sea(formatDegrees(week.sst)),
+      credit: messages.tvWall.seaSource(formatDay(week.start)),
+    }
+  : { text: messages.tvWall.noSea }
 const normal = normalCurve(weekly.records)
 const peakMonth = warmestNormalMonth(normal)
 const gap = week ? Math.round((week.sst - week.normal) * 10) / 10 : null
@@ -467,10 +478,10 @@ useSiteSeo({
 <template>
   <div class="home">
     <div class="scene scene--green">
-      <SiteHeader />
+      <div class="masthead"><SiteHeader /></div>
       <main id="main-content">
+        <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#home-title" />
         <section class="apertura beat" aria-labelledby="home-title">
-          <NewsReel :cards="REELS.apertura" :label="reelLabels.apertura" />
           <div class="clippings">
             <PaperCard :card="paperCard('apoyo-2026-trajectory')" />
             <PaperCard :card="paperCard('infobae-2026-11-17-tumbes')" />
@@ -1084,6 +1095,28 @@ p {
   max-width: var(--content-width);
   margin: 0 auto;
   padding: clamp(5rem, 4rem + 6vw, 10rem) var(--gutter);
+}
+/* The header lies over the wall's first screen, on the wall's ground in both themes. The wall
+   leaves it `--headroom`: its one row, or its two on a phone. */
+.scene:has(> .masthead) {
+  --headroom: 4.8125rem;
+}
+.masthead {
+  --text: var(--on-screen);
+  --muted: var(--on-screen-muted);
+  --border: transparent;
+  --focus: var(--on-screen);
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .scene:has(> .masthead) {
+    --headroom: 8.3125rem;
+  }
+}
+#home-title {
+  scroll-margin-top: var(--space-8);
 }
 .apertura {
   padding-top: clamp(3rem, 2rem + 6vw, 7rem);
