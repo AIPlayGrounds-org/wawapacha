@@ -1,4 +1,4 @@
-export const ENFEN_COMUNICADOS = 'https://enfen.imarpe.gob.pe/downloads/comunicados/'
+export const ENFEN_COMUNICADOS = 'https://enfen.imarpe.gob.pe/comunicados/'
 export const SENAMHI_AVISOS = 'https://www.senamhi.gob.pe/?p=aviso-meteorologico'
 export const NOAA_ONI = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/'
 export const NOAA_NINO_INDICES = 'https://www.cpc.ncep.noaa.gov/data/indices/'

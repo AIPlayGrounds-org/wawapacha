@@ -125,7 +125,7 @@ Notes:
 ### enfen-communique
 
 Reviewed on 2026-11-25.
-[Official page](https://enfen.imarpe.gob.pe/downloads/comunicados/).
+[Official page](https://enfen.imarpe.gob.pe/comunicados/).
 
 | Field               | Value                                                                                         |
 | ------------------- | --------------------------------------------------------------------------------------------- |
@@ -139,7 +139,7 @@ Reviewed on 2026-11-25.
 | Temporal resolution | Por comunicado, cada dos semanas aproximadamente                                              |
 | Cadence             | Irregular, about every two weeks; each communiqué states the date of the next. Checked daily. |
 | Access              | RSS feed with the full communiqué text                                                        |
-| Download URL        | https://enfen.imarpe.gob.pe/downloads/comunicados/feed/                                       |
+| Download URL        | https://enfen.imarpe.gob.pe/download-category/comunicados/feed/                               |
 | Format              | RSS 2.0 with `content:encoded` HTML; 10 items per page                                        |
 | Authentication      | none                                                                                          |
 

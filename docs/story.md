@@ -225,8 +225,8 @@ chooses the one that reaches the house.
 ## ¿Va a llover donde vivo?
 
 The answer is the title of the current communiqué's forecast. The lead quotes
-it; for N°20-2026 that is
-[enfen-co20-coast-extraordinaria-feb2027](../evidence/claims.toml). One line
+it; for N°22-2026 that is
+[enfen-co22-coast-extraordinaria-mar2027](../evidence/claims.toml). One line
 names the official status and links the communiqué. A stale communiqué adds when
 the next one was due.
 
@@ -258,7 +258,7 @@ shows. Each region has three rows:
 - The sea: the latest OISST anomaly at the sea cell nearest a point on its
   coast.
 - The rivers: what the current communiqué says of them, worded from
-  [enfen-co20-rivers](../evidence/claims.toml) for N°20-2026. Tumbes also draws
+  [enfen-co22-rivers](../evidence/claims.toml) for N°22-2026. Tumbes also draws
   its two cited flows against its three official thresholds, from
   [infobae-2026-11-17-tumbes](../evidence/claims.toml) and
   [andina-2026-02-19-tumbes-rojo](../evidence/claims.toml). Other regions say
@@ -317,8 +317,8 @@ second on YouTube. Only the opening wall plays footage.
 
 ## ¿Qué hago ahora?
 
-The lead quotes the current communiqué's recommendation; for N°20-2026 that is
-[enfen-co20-recommendation](../evidence/claims.toml). One line says that no
+The lead quotes the current communiqué's recommendation; for N°22-2026 that is
+[enfen-co22-recommendation](../evidence/claims.toml). One line says that no
 chart on the page gives local rainfall. Two links go to ENFEN communiqués and
 SENAMHI warnings.
 

@@ -107,7 +107,7 @@ block = "Alerts"
 verdict = "automatable"
 update = "daily"
 reviewed = "2026-11-25"
-page = "https://enfen.imarpe.gob.pe/downloads/comunicados/"
+page = "https://enfen.imarpe.gob.pe/comunicados/"
 variable = "Estado del sistema de alerta de El Niño Costero"
 unit = "Estado oficial"
 spatial_resolution = "Costa del Perú"
@@ -126,7 +126,7 @@ notes = [
 
 [source.access]
 kind = "RSS feed with the full communiqué text"
-url = "https://enfen.imarpe.gob.pe/downloads/comunicados/feed/"
+url = "https://enfen.imarpe.gob.pe/download-category/comunicados/feed/"
 format = "RSS 2.0 with `content:encoded` HTML; 10 items per page"
 auth = "none"
 
@@ -326,7 +326,7 @@ block = "Forecasts"
 verdict = "discard"
 update = "manual"
 reviewed = "2026-09-26"
-page = "https://enfen.imarpe.gob.pe/downloads/comunicados/"
+page = "https://enfen.imarpe.gob.pe/comunicados/"
 data_type = "forecast"
 notes = [
   "The forecast comes inside the communiqué and does not exist as a separate product. It would duplicate `enfen-communique`.",
