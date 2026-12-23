@@ -562,6 +562,50 @@ ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-20-2026/"
 locator = "Comunicado Oficial ENFEN N° 20-2026, PDF p. 3, second paragraph"
 quote = "Se mantiene la recomendación hacia la población ubicada en zonas expuestas a lluvias intensas, inundaciones, movimientos en masa y peligros asociados, que deben reforzar la protección de sus viviendas y estar alerta de la información de las autoridades locales."
 [[claim]]
+id = "enfen-co22-coast-extraordinaria-mar2027"
+claim_es = "En su comunicado 22-2026, ENFEN prevé que la magnitud extraordinaria de El Niño Costero, sin precedentes, podría extenderse hasta marzo de 2027. Bajaría a fuerte entre abril y mayo, y terminaría entre julio y agosto de 2027."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+locator = "Comunicado Oficial ENFEN N° 22-2026, PDF p. 1, title"
+quote = "LA MAGNITUD EXTRAORDINARIA SIN PRECEDENTES DE EL NIÑO COSTERO PODRÍA EXTENDERSE HASTA MARZO 2027"
+[[claim.source]]
+ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+locator = "Comunicado Oficial ENFEN N° 22-2026, PDF p. 1, first paragraph, sentence 3"
+quote = "Se espera que el evento disminuya a una magnitud fuerte entre abril y mayo, finalizando entre julio y agosto de 2027 (Figura 2)."
+[[claim]]
+id = "enfen-co22-summer2027-rain"
+claim_es = "Hacia el verano de 2027, ENFEN prevé lluvias muy superiores a lo normal en la costa y en gran parte de la vertiente occidental, con episodios de fuerte intensidad y nuevos récords, principalmente en la costa norte."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+locator = "Comunicado Oficial ENFEN N° 22-2026, PDF p. 2, first bullet, sentence 1 (footnote marker 6 omitted)"
+quote = "Hacia el verano de 2027, persistirán lluvias muy superiores a lo normal en la costa, y en gran parte de la vertiente occidental, con episodios de fuerte intensidad y nuevos récords, principalmente en la costa norte."
+[[claim]]
+id = "enfen-co22-rivers"
+claim_es = "En su comunicado 22-2026, ENFEN prevé caudales muy sobre lo normal hasta marzo en los ríos de la costa norte, desde Tumbes hasta Lambayeque, y desde enero de 2027 también en la costa central y sur, principalmente en Lima e Ica."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+locator = "Comunicado Oficial ENFEN N° 22-2026, PDF p. 2, second bullet, sentences 1-2 (footnote marker 7 omitted)"
+quote = "Los caudales de los ríos de la costa norte continuarían muy sobre lo normal hasta marzo, desde la región Tumbes hasta Lambayeque. A partir de enero de 2027 estas condiciones se extenderían hacia la costa central y sur, principalmente en las regiones de Lima e Ica."
+[[claim]]
+id = "enfen-co22-recommendation"
+claim_es = "En su comunicado 22-2026, ENFEN recomienda a quienes viven en zonas expuestas a lluvias intensas reforzar la protección de sus viviendas, informarse por los canales oficiales y prestar atención a las alertas del SISMATE, el sistema de mensajes de emergencia."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/"
+locator = "Comunicado Oficial ENFEN N° 22-2026, PDF p. 2, first paragraph after the bullets, sentences 1-2"
+quote = "Se mantiene la recomendación hacia la población que vive en zonas expuestas a lluvias intensas y peligros asociados reforzar la protección de sus viviendas y mantenerse informada a través de los canales oficiales. Asimismo, prestar atención a los avisos, alertas, alarmas y recomendaciones, difundidas a través del Sistema de Mensajería de Alerta Temprana de Emergencias (SISMATE)."
+[[claim]]
 id = "enfen-co01-vigilancia-2026-01-15"
 claim_es = "El 15 de enero de 2026, en el Comunicado Oficial ENFEN N° 01-2026, ENFEN cambió el estado del sistema de alerta de \"No Activo\" a \"Vigilancia de El Niño Costero\"."
 status = "verified"

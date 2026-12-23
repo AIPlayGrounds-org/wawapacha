@@ -103,4 +103,12 @@ describe('rivers by communiqué', () => {
 
     expect(strong).toEqual(['PE24', 'PE20'])
   })
+
+  it('speaks only of the regions the claim of N° 22-2026 names or spans', () => {
+    const covered = REGIONS.filter((region) =>
+      messages.story.region.rivers(22, 2026, region.code),
+    ).map((region) => region.code)
+
+    expect(covered.toSorted()).toEqual(['PE11', 'PE14', 'PE15', 'PE20', 'PE24'])
+  })
 })

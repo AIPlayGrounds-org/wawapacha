@@ -81,6 +81,14 @@ const verifiedClaims = {
     'Para diciembre de 2026 y enero de 2027, ENFEN prevé más probabilidad de oleajes anómalos del norte que, con el mar por encima de su nivel medio, aumentarían el riesgo de inundación y erosión costera, sobre todo en playas de baja pendiente.',
   'enfen-co20-recommendation':
     'En su comunicado 20-2026, ENFEN recomienda a quienes viven en zonas expuestas a lluvias intensas, inundaciones y movimientos en masa reforzar la protección de sus viviendas y estar alerta a la información de las autoridades locales.',
+  'enfen-co22-coast-extraordinaria-mar2027':
+    'En su comunicado 22-2026, ENFEN prevé que la magnitud extraordinaria de El Niño Costero, sin precedentes, podría extenderse hasta marzo de 2027. Bajaría a fuerte entre abril y mayo, y terminaría entre julio y agosto de 2027.',
+  'enfen-co22-summer2027-rain':
+    'Hacia el verano de 2027, ENFEN prevé lluvias muy superiores a lo normal en la costa y en gran parte de la vertiente occidental, con episodios de fuerte intensidad y nuevos récords, principalmente en la costa norte.',
+  'enfen-co22-rivers':
+    'En su comunicado 22-2026, ENFEN prevé caudales muy sobre lo normal hasta marzo en los ríos de la costa norte, desde Tumbes hasta Lambayeque, y desde enero de 2027 también en la costa central y sur, principalmente en Lima e Ica.',
+  'enfen-co22-recommendation':
+    'En su comunicado 22-2026, ENFEN recomienda a quienes viven en zonas expuestas a lluvias intensas reforzar la protección de sus viviendas, informarse por los canales oficiales y prestar atención a las alertas del SISMATE, el sistema de mensajes de emergencia.',
   'enfen-co01-vigilancia-2026-01-15':
     'El 15 de enero de 2026, en el Comunicado Oficial ENFEN N° 01-2026, ENFEN cambió el estado del sistema de alerta de "No Activo" a "Vigilancia de El Niño Costero".',
   'enfen-co03-alerta-2026-02-13':

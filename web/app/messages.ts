@@ -7,13 +7,17 @@ import { claim } from '~/data/claims'
 const homeLeadByCommunique: Record<string, string> = {
   '17-2026': claim('enfen-co17-coast-extraordinaria-jan2027'),
   '20-2026': claim('enfen-co20-coast-extraordinaria-feb2027'),
+  '22-2026': claim('enfen-co22-coast-extraordinaria-mar2027'),
 }
 const forecastByCommunique: Record<string, string> = {
   '17-2026': 'ENFEN prevé lluvias sobre lo normal en la costa norte y central',
   '20-2026': 'ENFEN prevé lluvias sobre lo normal y ríos más altos en la costa hasta el verano',
+  '22-2026':
+    'ENFEN prevé lluvias muy superiores a lo normal en la costa hacia el verano, sobre todo en el norte',
 }
 const actionByCommunique: Record<string, string> = {
   '20-2026': claim('enfen-co20-recommendation'),
+  '22-2026': claim('enfen-co22-recommendation'),
 }
 /** What each communiqué says of a region's rivers, by CHIRPS department code. */
 const riversByCommunique: Record<string, Record<string, string>> = {
@@ -24,6 +28,13 @@ const riversByCommunique: Record<string, Record<string, string>> = {
     PE13: 'ENFEN prevé caudales superiores a lo normal en el Jequetepeque.',
     PE15: 'ENFEN prevé caudales superiores a lo normal en el Chillón, el Rímac y el Lurín desde enero de 2027.',
     PE11: 'ENFEN prevé caudales superiores a lo normal en el Pisco y el Ica desde enero de 2027.',
+  },
+  '22-2026': {
+    PE24: 'ENFEN prevé caudales muy sobre lo normal en los ríos de Tumbes hasta marzo.',
+    PE20: 'ENFEN prevé caudales muy sobre lo normal en los ríos de Piura hasta marzo.',
+    PE14: 'ENFEN prevé caudales muy sobre lo normal en los ríos de Lambayeque hasta marzo.',
+    PE15: 'ENFEN prevé caudales muy sobre lo normal en los ríos de Lima desde enero de 2027.',
+    PE11: 'ENFEN prevé caudales muy sobre lo normal en los ríos de Ica desde enero de 2027.',
   },
 }
 const communiqueKey = (number: number, year: number) => `${number}-${year}`
