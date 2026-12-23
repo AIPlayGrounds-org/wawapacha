@@ -58,8 +58,7 @@ so the copy avoids them:
 
 Names, places and dates beat abstractions: "una vecina de Trujillo", not "una de
 las voces". The opening says when the data was last updated, so the reader knows
-how fresh the story is. The kicker above each question names the beat and
-carries no count.
+how fresh the story is.
 
 ## Threads and hand-offs
 
@@ -67,13 +66,13 @@ Six threads run through the page, so the beats read as one story and not as
 chapters: «Nadie lo esperaba», the river against the wall, the drain that never
 comes, «Envíen motobombas», on the roof and «Otra vez». A thread is marked on a
 clip card, as its glyph and name, the first time it appears in a beat.
-`marked()` in `web/app/utils/reels.ts` attaches each mark; paper cards and the
-closing stills carry none.
+`marked()` in `web/app/utils/reels.ts` attaches each mark; paper cards carry
+none.
 
-The drain thread also collects. After TV Perú's 2017 card the 1983, 1997 and
-2017 drain words stack into a column. After the drain reel in the readiness beat
-the full column runs from 1983 to 2026. Each row is the year of a drain card and
-words lifted verbatim from that card's lift.
+The drain thread collects instead, because the opening wall already plays its
+clips. In the 2017 step the 1983, 1997 and 2017 drain words stack into a column.
+In the readiness beat the full column runs from 1983 to 2026. Each row is the
+year of a drain card and words lifted verbatim from that card's lift.
 
 A beat ends on its evidence, not on a sentence that announces the next one: the
 next question opens itself. Only the history steps keep a hand-off, because they
@@ -281,44 +280,33 @@ in 2017, [tv-panorama-2017-ley-naturaleza](../evidence/claims.toml). Belaúnde
 concluded that the people react to adversity; the neighbour from Trujillo, that
 nothing can be done. Neither spoke of preparing before. The UN agencies' lesson
 for Peru, [glantz-2000-peru-lesson](../evidence/claims.toml), follows on a card
-in our Spanish, with the English original under it. The beat restates today's
-score and ends on something the reader can do: ask their municipality for its
-plan. Television's words for each event, «devastador» and «el más brutal» among
-them, sit under it as a row of stills that does not play.
+in our Spanish, with the English original under it. The beat ends on something
+the reader can do: ask their municipality for its plan.
 
 ## Television
 
-Television says the same thing each time, so the page lets it repeat. A clip
-card is a dark frame with the year, the lifted words, a chyron with the outlet
-and the transcript line, and a link to the cited second on YouTube. A reel cuts
-through several cards and holds on the last. `web/app/utils/reels.ts` holds
-every reel and lone clip in page order:
+Below the wall, television speaks only where it adds something the wall did not
+show. A clip card is a dark frame with the year, the lifted words, a chyron with
+the outlet and the transcript line, and a link to the cited second on YouTube. A
+reel cuts through several cards and holds on the last. `web/app/utils/reels.ts`
+holds every reel and lone clip in page order:
 
-- 1982–83: the forecast, the sewers that failed and Belaúnde's walls,
-  [tv-1983-film-pronostico](../evidence/claims.toml),
-  [tv-1983-film-alcantarillado](../evidence/claims.toml) and
-  [tv-1984-belaunde-muros](../evidence/claims.toml).
-- 1997–98: Tumbes and the drains in 1997,
-  [tv-ap-1997-fujimori-drenaje](../evidence/claims.toml) and
-  [tv-latina-1997-drenes](../evidence/claims.toml); Lima's roofs alone,
-  [tv-america-1998-lima-techos](../evidence/claims.toml); then Piura's river and
-  bridge, with the 1984 walls flashing once between them,
-  [tv-america-1998-03-16-bolognesi](../evidence/claims.toml).
+- 1982–83: the forecast that failed,
+  [tv-1983-film-pronostico](../evidence/claims.toml).
+- 1997–98: the pumps in Tumbes,
+  [tv-latina-1997-drenes](../evidence/claims.toml); and the Piura river,
+  [tv-america-1998-03-12-historia](../evidence/claims.toml).
 - 2017: a fast Panorama reel of the same week,
   [tv-panorama-2017-inesperadamente](../evidence/claims.toml),
   [tv-panorama-2017-huarmey](../evidence/claims.toml),
   [tv-panorama-2017-motobombas](../evidence/claims.toml) and
   [tv-panorama-2017-techos](../evidence/claims.toml); the third time in Latina,
-  [tv-latina-2017-tercera-vez](../evidence/claims.toml); and TV Perú on the
-  missing drainage.
+  [tv-latina-2017-tercera-vez](../evidence/claims.toml).
 - Today: whether the country is ready,
   [tv-elcomercio-2026-11-21-preparado](../evidence/claims.toml).
-- ¿Estamos listos?: the longest reel, the same drains from 1983 to 2026, with
-  Piura's 40-year wait for a storm drain,
-  [elcomercio-2023-04-14-chilcal](../evidence/claims.toml), Lima,
-  [tv-elcomercio-2023-lima-drenaje](../evidence/claims.toml), and 2026,
-  [tv-bdp-2026-sin-drenaje](../evidence/claims.toml); then the machines that
-  arrive late, [tv-rpp-2023-yaku-maquinaria](../evidence/claims.toml) and
+- ¿Estamos listos?: Lima in 2023, «nunca aprendemos»,
+  [tv-elcomercio-2023-lima-drenaje](../evidence/claims.toml); then the machines
+  that arrive late, [tv-rpp-2023-yaku-maquinaria](../evidence/claims.toml) and
   [tv-rpp-2026-clamado](../evidence/claims.toml).
 - ¿Qué aprendimos?: the two lessons, in a slow reel.
 

@@ -32,11 +32,4 @@ describe('ClipCard', () => {
     expect(wrapper.find('iframe').exists()).toBe(false)
     expect(wrapper.find('button').exists()).toBe(false)
   })
-
-  it('keeps the transcript line for a screen reader in a row of stills', () => {
-    const card = clipCard('tv-1983-film-devastador')
-    const wrapper = mount(ClipCard, { props: { card, small: true } })
-    expect(wrapper.find('.quote').exists()).toBe(false)
-    expect(wrapper.get('blockquote .sr-only:not(time)').text()).toBe(card.clip.quote)
-  })
 })

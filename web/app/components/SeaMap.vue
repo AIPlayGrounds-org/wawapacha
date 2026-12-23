@@ -188,16 +188,6 @@ const legend = computed(() => {
   background: var(--land-on-deep);
   overflow: hidden;
 }
-/* Grain over sea and land alike, so the map reads as one printed sheet. */
-.sea-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.35;
-  pointer-events: none;
-}
 .sea-cells {
   display: block;
   width: 100%;

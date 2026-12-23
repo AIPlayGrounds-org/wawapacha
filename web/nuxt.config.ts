@@ -42,6 +42,15 @@ export default defineNuxtConfig({
         /\/assets\/(press|tv)\//u.test(file) ? false : undefined,
     },
   },
+  hooks: {
+    // Nuxt hints the browser to fetch every imported file. The page asks for the pictures and the
+    // one wall it shows, so a phone or a reader saving data must not be sent the rest.
+    'build:manifest': (manifest) => {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image' || file.resourceType === 'video') file.prefetch = false
+      }
+    },
+  },
   nitro: {
     prerender: {
       routes: ['/sitemap.xml', '/robots.txt', ...Object.keys(retiredRoutes)],

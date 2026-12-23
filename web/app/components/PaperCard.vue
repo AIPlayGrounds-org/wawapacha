@@ -76,12 +76,11 @@ const placed = useReveal(root, props.settled)
   background: var(--clipping);
   box-shadow: var(--shadow-clipping);
   color: var(--on-clipping);
-  transform: rotate(var(--tilt, 0deg));
   opacity: 0;
-  translate: 0 -2.5rem;
+  translate: 0 -0.5rem;
   transition:
     opacity 240ms ease-out var(--drop-delay, 0ms),
-    translate 420ms cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--drop-delay, 0ms);
+    translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--drop-delay, 0ms);
 }
 .paper-card.is-placed {
   opacity: 1;

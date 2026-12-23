@@ -35,7 +35,7 @@ import { STEPS_2017, STEPS_2026, tollMarks, wordMarks, type PressStep } from '~/
 import { ENFEN_COMUNICADOS, SENAMHI_AVISOS } from '~/links'
 import { useSiteSeo } from '~/composables/useSiteSeo'
 import { paperCard } from '~/data/claims'
-import { CLIPS, DRAIN_COLUMN, REELS, STILLS } from '~/utils/reels'
+import { CLIPS, DRAIN_COLUMN, REELS } from '~/utils/reels'
 import { regionMarks, seaMark, summerMark, type MarkState } from '~/utils/score'
 import IcenOverlay, { type OverlaySeries } from '~/components/IcenOverlay.vue'
 import IcenTimeline, { type TimelineMark } from '~/components/IcenTimeline.vue'
@@ -477,7 +477,7 @@ useSiteSeo({
 
 <template>
   <div class="home">
-    <div class="scene scene--green">
+    <div class="scene">
       <div class="masthead"><SiteHeader /></div>
       <main id="main-content">
         <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#home-title" />
@@ -493,12 +493,9 @@ useSiteSeo({
           <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
         </section>
         <section class="hero beat" aria-labelledby="hero-title">
-          <p class="kicker">{{ story.kickers[0] }}</p>
           <h2 id="hero-title">
             <span class="ask">{{ story.hero.question }}</span>
-            <span class="answer"
-              ><span class="strip">{{ heroAnswer }}</span></span
-            >
+            <span class="answer">{{ heroAnswer }}</span>
           </h2>
           <p v-if="heroLead" class="lead">{{ heroLead }}</p>
           <p v-if="peakLine" class="lead">{{ peakLine }}</p>
@@ -526,14 +523,11 @@ useSiteSeo({
       </main>
     </div>
 
-    <section id="calor" class="scene scene--blue" aria-labelledby="calor-title">
+    <section id="calor" class="scene" aria-labelledby="calor-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[1] }}</p>
         <h2 id="calor-title">
           <span class="ask">{{ story.calor.question }}</span>
-          <span class="answer"
-            ><span class="strip strip--sea">{{ calorAnswer }}</span></span
-          >
+          <span class="answer">{{ calorAnswer }}</span>
         </h2>
         <p v-if="calorLead" class="lead">{{ calorLead }}</p>
         <div class="figure figure--map">
@@ -544,9 +538,8 @@ useSiteSeo({
       </div>
     </section>
 
-    <section id="porque" class="scene scene--green" aria-labelledby="porque-title">
+    <section id="porque" class="scene" aria-labelledby="porque-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[2] }}</p>
         <h2 id="porque-title">
           <span class="ask">{{ story.porque.question }}</span>
           <span class="answer">{{ story.porque.answer }}</span>
@@ -576,14 +569,13 @@ useSiteSeo({
         <p class="lead">{{ story.porque.conditions }}</p>
         <ScoreRow :title="story.score.frame" :labels="conditions" />
         <p class="punch">
-          <span class="strip">{{ story.porque.punch }}</span>
+          {{ story.porque.punch }}
         </p>
       </div>
     </section>
 
-    <section id="historia" class="scene scene--ink" aria-labelledby="historia-title">
+    <section id="historia" class="scene" aria-labelledby="historia-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[3] }}</p>
         <h2 id="historia-title">
           <span class="ask">{{ story.historia.question }}</span>
           <span class="answer">{{ historiaAnswer }}</span>
@@ -610,7 +602,7 @@ useSiteSeo({
             >
               <p class="step-lead">{{ step.lead }}</p>
               <template v-if="step.id === '1982-83'">
-                <NewsReel :cards="REELS.historia1983" :label="reelLabels.historia1983" />
+                <ClipCard :card="CLIPS.pronostico1983" />
                 <figure class="units-figure">
                   <ScaleBars
                     :bars="story.historia.rain1983.bars"
@@ -633,8 +625,7 @@ useSiteSeo({
                 </figure>
               </template>
               <template v-if="step.id === '1997-98'">
-                <NewsReel :cards="REELS.tumbes1997" :label="reelLabels.tumbes1997" />
-                <ClipCard :card="CLIPS.techos1998" />
+                <ClipCard :card="CLIPS.motobombas1997" />
                 <p>{{ story.historia.woodman }}</p>
                 <PaperCard :card="paperCard('igp-woodman-1997-lejos')" />
                 <figure class="units-figure">
@@ -654,7 +645,7 @@ useSiteSeo({
                 </figure>
                 <p v-if="before1983">{{ before1983 }}</p>
                 <p>{{ story.historia.damage8298 }}</p>
-                <NewsReel :cards="REELS.piura1998" :label="reelLabels.piura1998" />
+                <ClipCard :card="CLIPS.historia1998" />
                 <figure class="units-figure">
                   <ScaleBars
                     :bars="story.historia.river.bars"
@@ -682,7 +673,6 @@ useSiteSeo({
                 <p v-if="third2017">{{ third2017 }}</p>
                 <p>{{ story.historia.low2017 }}</p>
                 <p>{{ story.historia.people }}</p>
-                <ClipCard :card="CLIPS.drenaje2017" />
                 <DrainColumn :rows="DRAIN_COLUMN.slice(0, 3)" />
               </template>
               <p v-if="step.id === '1997-98'">
@@ -704,14 +694,13 @@ useSiteSeo({
           </ol>
         </div>
         <p class="punch">
-          <span class="strip">{{ story.historia.punch }}</span>
+          {{ story.historia.punch }}
         </p>
       </div>
     </section>
 
-    <section id="palabra" class="scene scene--blue" aria-labelledby="palabra-title">
+    <section id="palabra" class="scene" aria-labelledby="palabra-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[4] }}</p>
         <h2 id="palabra-title">
           <span class="ask">{{ story.palabra.question }}</span>
           <span class="answer">{{ story.palabra.answer }}</span>
@@ -765,11 +754,11 @@ useSiteSeo({
         </ChartShell>
         <p class="lead">{{ story.palabra.scale }}</p>
         <p class="punch">
-          <span class="strip">{{ story.palabra.punch }}</span>
+          {{ story.palabra.punch }}
         </p>
         <p class="lead">{{ story.palabra.ranking }}</p>
         <p class="lead">{{ story.palabra.prevention }} {{ story.palabra.credibility }}</p>
-        <p class="punch punch--turn">{{ story.palabra.open2026 }}</p>
+        <p class="punch">{{ story.palabra.open2026 }}</p>
         <ChartShell
           v-if="palabra2026.weeks.length"
           bare
@@ -820,9 +809,8 @@ useSiteSeo({
       </div>
     </section>
 
-    <section id="lluvia" class="scene scene--green" aria-labelledby="lluvia-title">
+    <section id="lluvia" class="scene" aria-labelledby="lluvia-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[5] }}</p>
         <h2 id="lluvia-title">
           <span class="ask">{{ story.lluvia.question }}</span>
           <span class="answer">{{ forecastTitle }}</span>
@@ -832,9 +820,7 @@ useSiteSeo({
             {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
           </p>
           <p class="source">
-            <strong class="status strip"
-              ><i class="dot" aria-hidden="true" />{{ enfenRecord.status }}.</strong
-            >{{ ' ' }}
+            <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
             <a :href="enfenRecord.url" target="_blank" rel="noopener">
               {{
                 messages.page.forecastSource(
@@ -852,16 +838,14 @@ useSiteSeo({
       </div>
     </section>
 
-    <section id="listos" class="scene scene--ink" aria-labelledby="listos-title">
+    <section id="listos" class="scene" aria-labelledby="listos-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[6] }}</p>
         <h2 id="listos-title">
           <span class="ask">{{ story.listos.question }}</span>
           <span class="answer">{{ story.listos.answer }}</span>
         </h2>
-        <NewsReel :cards="REELS.drain" :label="reelLabels.drain" />
-        <ClipCard small :card="CLIPS.nuncaAprendemos" />
         <DrainColumn :rows="DRAIN_COLUMN" />
+        <ClipCard :card="CLIPS.nuncaAprendemos" />
         <NewsReel :cards="REELS.machines" :label="reelLabels.machines" />
         <p class="lead">{{ story.listos.rebuilt }}</p>
         <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
@@ -906,9 +890,8 @@ useSiteSeo({
       </div>
     </section>
 
-    <section id="region" class="scene scene--blue" aria-labelledby="region-title">
+    <section id="region" class="scene" aria-labelledby="region-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[7] }}</p>
         <h2 id="region-title">
           <span class="ask">{{ story.region.question }}</span>
           <span class="answer">{{ regionAnswer }}</span>
@@ -970,9 +953,8 @@ useSiteSeo({
       </div>
     </section>
 
-    <section id="cierre" class="scene scene--green" aria-labelledby="cierre-title">
+    <section id="cierre" class="scene" aria-labelledby="cierre-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[8] }}</p>
         <h2 id="cierre-title">
           <span class="ask">{{ story.cierre.question }}</span>
           <span class="answer">{{ story.cierre.answer }}</span>
@@ -988,17 +970,14 @@ useSiteSeo({
           lang="en"
         />
         <p class="lead">{{ story.cierre.sea(scoredMarks[0] === 'filled') }}</p>
-        <ScoreRow :title="story.score.today" :labels="conditions" :states="scoredMarks" />
         <p class="punch">
-          <span class="strip">{{ story.cierre.last }}</span>
+          {{ story.cierre.last }}
         </p>
-        <NewsReel still :cards="STILLS" :label="reelLabels.stills" />
       </div>
     </section>
 
-    <section id="hacer" class="scene scene--red" aria-labelledby="hacer-title">
+    <section id="hacer" class="scene" aria-labelledby="hacer-title">
       <div class="beat">
-        <p class="kicker">{{ story.kickers[9] }}</p>
         <h2 id="hacer-title">
           <span class="ask">{{ story.hacer.question }}</span>
           <span class="answer">{{ messages.page.actionTitle }}</span>
@@ -1016,7 +995,7 @@ useSiteSeo({
       </div>
     </section>
 
-    <footer class="scene scene--ink">
+    <footer class="scene">
       <div class="site-footer">
         <NuxtLink class="brand" to="/">{{ messages.page.brand }}</NuxtLink>
         <span>{{ messages.page.officialSources }}</span>
@@ -1030,6 +1009,7 @@ useSiteSeo({
 /* Each scene restates the shared tokens in its own colours, so SiteHeader, ChartShell
    and the charts need no dark variant. */
 .scene {
+  --ground: var(--scene-ground);
   --deep: var(--ground);
   --on-deep: var(--on-scene);
   --on-deep-muted: var(--on-scene-muted);
@@ -1041,47 +1021,16 @@ useSiteSeo({
   --band: color-mix(in srgb, var(--on-scene) 8%, transparent);
   --accent: var(--scene-accent);
   --warm-on-deep: var(--scene-warm);
-  --strip-kind: var(--strip-hot);
   --link: var(--on-scene);
   --focus: var(--on-scene);
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(120% 80% at 20% 0%, var(--scene-sheen), transparent 60%), var(--ground);
+  background: var(--ground);
   color: var(--on-scene);
 }
-.scene::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: var(--scene-grain);
-  pointer-events: none;
-}
-/* Only the two paper tones sit close enough to need a rule; the other grounds already differ. */
-.scene--green + .scene--ink,
-.scene--ink + .scene--green {
-  border-top: 1px solid var(--scene-rule);
-}
-.scene--green {
-  --ground: var(--scene-green);
-}
-/* The sea scenes speak in cold: in the light theme, a teal strip and accent. */
-.scene--blue {
-  --ground: var(--scene-blue);
-  --scene-accent: var(--scene-accent-cold);
-  --strip-kind: var(--strip-cold);
-}
-.scene--ink {
-  --ground: var(--scene-ink);
-}
-.scene--red {
-  --ground: var(--scene-red);
-  --on-scene: var(--on-red);
-  --on-scene-muted: var(--on-red-muted);
-  --scene-accent: var(--scene-accent-act);
+/* One ground from top to bottom: a rule, not a colour, says where a scene starts. */
+.scene + .scene > * {
+  border-top: 1px solid var(--border);
 }
 a {
   color: var(--on-scene);
@@ -1094,7 +1043,7 @@ p {
 .beat {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: clamp(5rem, 4rem + 6vw, 10rem) var(--gutter);
+  padding: clamp(4rem, 3rem + 3vw, 6rem) var(--gutter);
 }
 /* The header lies over the wall's first screen, on the wall's ground in both themes. The wall
    leaves it `--headroom`: its one row, or its two on a phone. */
@@ -1119,47 +1068,32 @@ p {
   scroll-margin-top: var(--space-8);
 }
 .apertura {
-  padding-top: clamp(3rem, 2rem + 6vw, 7rem);
+  padding-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
 .hero {
   padding-top: 0;
 }
 
-/* Press clippings: the headline card on its own row, the others beside each other, each laid
-   down a little askew and a beat after the one before. */
+/* Press clippings, side by side, the second a beat after the first. */
 .clippings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 26rem));
   gap: var(--space-8) var(--space-12);
   align-items: start;
 }
-.clippings > :first-child {
-  grid-column: 1 / -1;
-  --tilt: -1.2deg;
-}
 .clippings > :nth-child(2) {
-  --tilt: 0.8deg;
   --drop-delay: 160ms;
-}
-.clippings > :nth-child(3) {
-  --tilt: -0.6deg;
-  --drop-delay: 320ms;
-  margin-top: var(--space-8);
 }
 .press1925 {
   display: grid;
   grid-template-columns: minmax(0, 24rem) minmax(0, 36rem);
   gap: var(--space-12);
   align-items: center;
-  --tilt: 1deg;
 }
 @media (max-width: 860px) {
   .clippings,
   .press1925 {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .clippings > :nth-child(3) {
-    margin-top: 0;
   }
 }
 .beat > * + *,
@@ -1191,48 +1125,22 @@ p {
   letter-spacing: -0.035em;
   line-height: 1;
 }
-h1 .answer,
-.hero .answer {
+h1 .answer {
   max-width: 15ch;
-  font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   line-height: 1.04;
 }
 h2 .answer {
-  font-size: clamp(2.25rem, 1.2rem + 4vw, 4.5rem);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
 }
-/* Kickers, the status dot and the sea strip belong to the light theme only. */
-.kicker,
-.dot {
-  display: none;
-}
-.kicker {
-  margin-bottom: var(--space-4);
-  color: var(--on-scene-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.dot {
-  width: 0.7em;
-  height: 0.7em;
-  margin-right: 0.5em;
-  border-radius: 50%;
-  background: var(--scene-accent);
+/* The accent marks two facts: how hot the sea is and the official status. */
+.hero .answer,
+.status {
+  color: var(--accent);
 }
 .updated {
   color: var(--on-scene-muted);
   font-size: var(--text-meta);
-}
-/* A torn paper strip under the key words; each line gets its own piece. */
-.strip {
-  color: var(--on-strip);
-  padding: 0.04em 0.16em 0.1em;
-  margin-left: -0.16em;
-  background: var(--strip-kind) center / 100% 100% no-repeat;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 .lead {
   max-width: 36rem;
@@ -1275,7 +1183,7 @@ h2 .answer {
   align-content: center;
   gap: var(--space-4);
   max-width: 30rem;
-  min-height: 70vh;
+  min-height: 36vh;
   padding: var(--space-8) 0;
   color: var(--on-scene-muted);
   font-size: var(--text-lead);
@@ -1285,21 +1193,21 @@ h2 .answer {
 .step-lead {
   color: var(--on-scene);
   font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.punch {
+  max-width: 24ch;
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.08;
-}
-.punch {
-  max-width: 14ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  line-height: 1.12;
 }
 .beat > .punch {
-  margin-top: var(--space-24);
+  margin-top: var(--space-12);
 }
 /* The sentence that ends a block or a step, set alone in the question's voice: it asks what comes next. */
 .handoff {
@@ -1311,11 +1219,6 @@ h2 .answer {
   font-weight: 300;
   line-height: 1.2;
   text-wrap: balance;
-}
-/* The turn to 2026 opens the second chart, so it is a heading line, not a strip. */
-.punch--turn {
-  max-width: 20ch;
-  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem);
 }
 
 /* A unit chart sits in its step, with the claims it draws as its caption. */
@@ -1361,11 +1264,7 @@ h2 .answer {
   display: grid;
   gap: var(--space-6);
 }
-.press-pair > :first-child {
-  --tilt: -1deg;
-}
 .press-pair > :last-child {
-  --tilt: 0.6deg;
   --drop-delay: 160ms;
 }
 
@@ -1380,7 +1279,6 @@ h2 .answer {
   color: inherit;
 }
 .status {
-  color: var(--on-scene);
   font-family: var(--font-display);
   font-size: var(--text-lead);
   font-weight: 700;
@@ -1533,20 +1431,5 @@ html[data-theme='light'] .scene {
 html[data-theme='light'] .scene a {
   text-decoration-color: var(--scene-accent);
   text-decoration-thickness: 2px;
-}
-html[data-theme='light'] .scene .kicker {
-  display: block;
-}
-html[data-theme='light'] .scene .dot {
-  display: inline-block;
-}
-html[data-theme='light'] .scene .status.strip {
-  background-image: none;
-}
-html:not([data-theme='light']) .scene .strip--sea {
-  padding: 0;
-  margin-left: 0;
-  background: none;
-  color: inherit;
 }
 </style>

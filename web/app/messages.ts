@@ -149,30 +149,13 @@ export const messages = {
     replay: 'Repetir',
     position: (current: number, total: number) => `${current} de ${total}`,
     labels: {
-      historia1983: 'La televisión en 1983',
-      tumbes1997: 'Tumbes, diciembre de 1997',
-      piura1998: 'Piura, marzo de 1998',
       panorama2017: 'Panorama, marzo de 2017',
       alerta2026: 'La televisión en febrero de 2026',
-      drain: 'El drenaje, de 1983 a 2026',
-      machines: 'Las máquinas, de 1997 a 2026',
+      machines: 'Las máquinas, en 2023 y 2026',
       lessons: 'Dos lecciones',
-      stills: 'Lo que dijo la televisión, otra vez',
     },
   },
   story: {
-    kickers: [
-      'Estado del mar',
-      'Dónde está el calor',
-      'Por qué no llueve',
-      'Historia',
-      'La palabra',
-      'Lluvia',
-      'Listos',
-      'Tu región',
-      'Qué aprendimos',
-      'Qué hacer',
-    ],
     apertura: {
       headlines:
         '«El Niño sería más devastador que el de 1997». Así lo tituló un canal de televisión en septiembre. Una consultora escribió que el mar «sigue una trayectoria muy similar a la del FEN 1997-1998». En noviembre, el río Tumbes pasó el umbral naranja.',
