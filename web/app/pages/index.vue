@@ -35,15 +35,16 @@ import { STEPS_2017, STEPS_2026, tollMarks, wordMarks, type PressStep } from '~/
 import { ENFEN_COMUNICADOS, SENAMHI_AVISOS } from '~/links'
 import { useSiteSeo } from '~/composables/useSiteSeo'
 import { paperCard } from '~/data/claims'
-import { CLIPS, DRAIN_COLUMN, REELS } from '~/utils/reels'
+import { PRINTS } from '~/utils/prints'
+import { CLIPS, DRAIN_COLUMN } from '~/utils/clips'
 import { regionMarks, seaMark, summerMark, type MarkState } from '~/utils/score'
 import IcenOverlay, { type OverlaySeries } from '~/components/IcenOverlay.vue'
 import IcenTimeline, { type TimelineMark } from '~/components/IcenTimeline.vue'
 import ClipCard from '~/components/ClipCard.vue'
 import DrainColumn from '~/components/DrainColumn.vue'
-import NewsReel from '~/components/NewsReel.vue'
-import PaperCard from '~/components/PaperCard.vue'
+import PressQuote from '~/components/PressQuote.vue'
 import PressTimeline from '~/components/PressTimeline.vue'
+import PrintPage from '~/components/PrintPage.vue'
 import ScaleBars from '~/components/ScaleBars.vue'
 import ScoreRow from '~/components/ScoreRow.vue'
 import SeaMap, { type SeaPanel, type SeaRing } from '~/components/SeaMap.vue'
@@ -54,7 +55,6 @@ import WallRows from '~/components/WallRows.vue'
 import { WALL_YEARS, type WallYear } from '~/utils/tvWall'
 
 const story = messages.story
-const reelLabels = messages.newsReel.labels
 
 const oisst = await useDataset('noaa-oisst', cropOisst)
 const weekly = await useDataset('noaa-cpc-nino-weekly', shapeSeasons([2016]))
@@ -268,7 +268,6 @@ const overlaySeries = (past: keyof typeof overlayFrom, accent: keyof typeof over
   }))
 const peak1983 = pastEvents[0]!.peak
 const peak2017 = pastEvents[2]!.peak
-const before1983 = peak1983 ? story.historia.before1983(formatAnomaly(peak1983.icen)) : null
 const third2017 =
   peak1983 && peak2017
     ? story.historia.third2017(
@@ -309,6 +308,7 @@ const steps = [
       ? [
           {
             id: event.id,
+            name: event.name,
             lead: story.historia.peak(
               formatAnomaly(event.peak.icen),
               formatMonth(event.peak.start),
@@ -321,18 +321,12 @@ const steps = [
     ? [
         {
           id: 'hoy',
+          name: latestIcen.start.slice(0, 4),
           lead: story.historia.todayStep(formatAnomaly(latestIcen.icen), latestIcenMonth!),
         },
       ]
     : []),
 ]
-const stepId = (id: string) => `historia-${id}`
-// The band sits below the middle because the sticky chart covers the top of a narrow viewport.
-const activeStep = useActiveId(
-  steps.map((step) => stepId(step.id)),
-  '-50% 0px -30% 0px',
-)
-const focus = computed(() => (activeStep.value ? activeStep.value.slice(stepId('').length) : null))
 
 // The rows of the opening wall each step talks about.
 const STEP_ROWS: Readonly<Record<string, readonly WallYear[]>> = {
@@ -342,37 +336,13 @@ const STEP_ROWS: Readonly<Record<string, readonly WallYear[]>> = {
   hoy: ['2026'],
 }
 
-// The three conditions, scored for each event and for this season.
+// The three conditions this season. The third is half by the reading in apoyo-2026-readiness.
 const conditions = story.score.conditions
-const todayMarks: MarkState[] = [
+const scoredMarks: MarkState[] = [
   seaMark(week?.sst ?? null),
   summerMark(accentLine?.points ?? [], week?.start ?? null),
-  'unknown',
+  'half',
 ]
-const stepScores: Record<
-  string,
-  { title: string; states: MarkState[]; notes?: (string | null)[] }
-> = {
-  '1982-83': {
-    title: story.score.event('1982–83'),
-    states: ['filled', 'filled', 'filled'],
-  },
-  '1997-98': {
-    title: story.score.event('1997–98'),
-    states: ['filled', 'filled', 'half'],
-  },
-  '2017': {
-    title: story.score.event('2017'),
-    states: ['filled', 'filled', 'filled'],
-  },
-  hoy: {
-    title: story.score.today,
-    states: todayMarks,
-    notes: [null, null, story.score.below],
-  },
-}
-// Further down the page the country's readiness has been read, so the third mark is half.
-const scoredMarks: MarkState[] = [todayMarks[0]!, todayMarks[1]!, 'half']
 
 // The word and the water: each step names the sea of its week beside the word.
 const palabra = (prefix: string, steps: readonly PressStep[], from: string, to: string) => {
@@ -387,6 +357,7 @@ const palabra = (prefix: string, steps: readonly PressStep[], from: string, to: 
         : null,
     }
   })
+  // The band sits below the middle because the sticky chart covers the top of a narrow viewport.
   const active = useActiveId(
     items.map((item) => item.domId),
     '-50% 0px -30% 0px',
@@ -490,27 +461,34 @@ useSiteSeo({
     <div class="scene">
       <div class="masthead"><SiteHeader /></div>
       <main id="main-content">
-        <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#home-title" />
-        <section class="apertura beat" aria-labelledby="home-title">
-          <h1 id="home-title">
-            <span class="answer">{{ story.apertura.question }}</span>
-          </h1>
-          <p class="lead">{{ story.apertura.headlines }}</p>
-          <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
-          <div class="wide duo">
-            <PaperCard :card="paperCard('apoyo-2026-trajectory')" />
-            <PaperCard :card="paperCard('infobae-2026-11-17-tumbes')" />
+        <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#inicio" />
+        <section id="inicio" class="beat" aria-labelledby="home-title">
+          <div class="screen">
+            <h1 id="home-title">
+              <span class="answer">{{ story.apertura.question }}</span>
+            </h1>
+            <p class="lead">
+              <template v-for="said in story.apertura.said" :key="said.source">
+                {{ said.before
+                }}<a :href="paperCard(said.source).href" target="_blank" rel="noopener"
+                  >{{ said.words }}<span class="sr-only">{{ messages.page.newTab }}</span></a
+                >{{ said.after }}
+              </template>
+            </p>
+            <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
           </div>
         </section>
         <section class="hero beat" aria-labelledby="hero-title">
-          <h2 id="hero-title">
-            <span class="ask">{{ story.hero.question }}</span>
-            <span class="answer">{{ heroAnswer }}</span>
-          </h2>
-          <p v-if="heroLead" class="lead">{{ heroLead }}</p>
-          <p v-if="peakLine" class="lead">{{ peakLine }}</p>
-          <div v-if="accentLine" class="wide figure">
-            <ChartShell bare :dataset="weekly" :summary="story.hero.chartSummary">
+          <div class="screen">
+            <h2 id="hero-title">
+              <span class="ask">{{ story.hero.question }}</span>
+              <span class="answer">{{ heroAnswer }}</span>
+            </h2>
+            <p v-if="heroLead" class="lead">{{ heroLead }}</p>
+          </div>
+          <div v-if="accentLine" class="screen">
+            <p v-if="peakLine" class="lead">{{ peakLine }}</p>
+            <ChartShell class="wide" bare :dataset="weekly" :summary="story.hero.chartSummary">
               <SeasonChart
                 :normal="normal"
                 :normal-label="story.hero.normal"
@@ -535,14 +513,21 @@ useSiteSeo({
 
     <section id="calor" class="scene" aria-labelledby="calor-title">
       <div class="beat">
-        <h2 id="calor-title">
-          <span class="ask">{{ story.calor.question }}</span>
-          <span class="answer">{{ calorAnswer }}</span>
-        </h2>
-        <p v-if="calorLead" class="lead">{{ calorLead }}</p>
-        <!-- One map alone fits the text column; two need the page. -->
-        <div class="figure" :class="{ wide: seaPanels.length > 1 }">
-          <ChartShell bare :dataset="oisst" :summary="seaSummary">
+        <div class="screen">
+          <h2 id="calor-title">
+            <span class="ask">{{ story.calor.question }}</span>
+            <span class="answer">{{ calorAnswer }}</span>
+          </h2>
+          <p v-if="calorLead" class="lead">{{ calorLead }}</p>
+        </div>
+        <div class="screen">
+          <!-- One map alone fits the text column; two need the page. -->
+          <ChartShell
+            bare
+            :class="{ wide: seaPanels.length > 1 }"
+            :dataset="oisst"
+            :summary="seaSummary"
+          >
             <SeaMap :panels="seaPanels" />
           </ChartShell>
         </div>
@@ -551,17 +536,22 @@ useSiteSeo({
 
     <section id="porque" class="scene" aria-labelledby="porque-title">
       <div class="beat">
-        <h2 id="porque-title">
-          <span class="ask">{{ story.porque.question }}</span>
-          <span class="answer">{{ story.porque.answer }}</span>
-        </h2>
-        <p class="lead">
-          {{ story.porque.physicist }} {{ story.porque.stable }}
-          {{ story.porque.threshold }}
-          {{ story.porque.season }}
-        </p>
-        <div v-if="accentLine" class="wide figure">
-          <ChartShell bare :dataset="weekly" :summary="thresholdSummary">
+        <div class="screen">
+          <h2 id="porque-title">
+            <span class="ask">{{ story.porque.question }}</span>
+            <span class="answer">{{ story.porque.answer }}</span>
+          </h2>
+          <p class="lead">{{ story.porque.physicist }} {{ story.porque.stable }}</p>
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.porque.threshold }} {{ story.porque.season }}</p>
+          <ChartShell
+            v-if="accentLine"
+            bare
+            class="wide"
+            :dataset="weekly"
+            :summary="thresholdSummary"
+          >
             <SeasonChart
               :normal="normal"
               :normal-label="story.hero.normal"
@@ -573,162 +563,164 @@ useSiteSeo({
             />
           </ChartShell>
         </div>
-        <PaperCard :card="paperCard('elcomercio-1925-alisio')" />
-        <p class="lead">{{ story.porque.press1925 }} {{ story.porque.seaAbsent }}</p>
-        <p class="lead">{{ story.porque.conditions }}</p>
-        <ScoreRow :title="story.score.frame" :labels="conditions" />
-        <p class="punch">
-          {{ story.porque.punch }}
-        </p>
+        <div class="screen">
+          <PrintPage :print="PRINTS.corriente1925" />
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.porque.conditions }}</p>
+          <ScoreRow :title="story.score.frame" :labels="conditions" />
+          <p class="punch">{{ story.porque.punch }}</p>
+        </div>
       </div>
     </section>
 
     <section id="historia" class="scene" aria-labelledby="historia-title">
       <div class="beat">
-        <h2 id="historia-title">
-          <span class="ask">{{ story.historia.question }}</span>
-          <span class="answer">{{ historiaAnswer }}</span>
-        </h2>
-        <!-- The figure holds the chapters too, so its caption leaves the sticky chart small. -->
-        <ChartShell
-          v-if="latestIcen"
-          bare
-          class="wide figure"
-          :dataset="icen"
-          :summary="story.historia.chartSummary"
-        >
-          <div class="history-chart">
-            <IcenTimeline
-              :records="icen.records"
-              :marks="marks"
-              :level="latestIcen.icen"
-              :focus="focus"
-            />
-          </div>
+        <div class="screen">
+          <h2 id="historia-title">
+            <span class="ask">{{ story.historia.question }}</span>
+            <span class="answer">{{ historiaAnswer }}</span>
+          </h2>
+          <ChartShell
+            v-if="latestIcen"
+            bare
+            class="wide"
+            :dataset="icen"
+            :summary="story.historia.chartSummary"
+          >
+            <IcenTimeline :records="icen.records" :marks="marks" :level="latestIcen.icen" />
+          </ChartShell>
+        </div>
+        <template v-if="latestIcen">
           <ol class="chapters">
-            <li v-for="step in steps" :id="stepId(step.id)" :key="step.id" class="chapter">
-              <WallRows class="wide" :years="STEP_ROWS[step.id] ?? []" />
-              <p class="step-lead">{{ step.lead }}</p>
+            <li v-for="step in steps" :key="step.id">
+              <div class="screen">
+                <h3 class="chapter">{{ step.name }}</h3>
+                <WallRows class="wide" :years="STEP_ROWS[step.id] ?? []" />
+                <p v-if="story.historia.openings[step.id]" class="opening">
+                  {{ story.historia.openings[step.id] }}
+                </p>
+                <p class="step-lead">{{ step.lead }}</p>
+              </div>
               <template v-if="step.id === '1982-83'">
-                <div class="wide duo">
+                <div class="screen">
                   <ClipCard :card="CLIPS.pronostico1983" />
+                </div>
+                <div class="screen">
+                  <PrintPage :print="PRINTS.desbordes1983" />
+                </div>
+                <div class="screen">
                   <figure class="units-figure">
                     <ScaleBars
                       :bars="story.historia.rain1983.bars"
                       :unit="story.historia.rain1983.unit"
                     />
-                    <figcaption>
-                      {{ story.historia.rain1983.texts.join(' ') }}
-                    </figcaption>
+                    <figcaption>{{ story.historia.rain1983.texts.join(' ') }}</figcaption>
                   </figure>
                 </div>
-                <p>{{ story.historia.dead1983.question }}</p>
-                <figure class="units-figure">
-                  <UnitGrid
-                    shape="dot"
-                    :rows="story.historia.dead1983.rows"
-                    :unit="story.historia.dead1983.unit"
-                  />
-                  <figcaption>
-                    {{ story.historia.dead1983.rows.map((row) => row.text).join(' ') }}
-                  </figcaption>
-                </figure>
-              </template>
-              <template v-if="step.id === '1997-98'">
-                <div class="wide duo">
-                  <ClipCard :card="CLIPS.motobombas1997" />
-                  <div class="stack">
-                    <p>{{ story.historia.woodman }}</p>
-                    <PaperCard :card="paperCard('igp-woodman-1997-lejos')" />
-                  </div>
+                <div class="screen">
+                  <p class="lead">{{ story.clips.ciudad1983 }}</p>
+                  <ClipCard :card="CLIPS.ciudad1983" />
                 </div>
-                <figure class="units-figure">
-                  <IcenOverlay
-                    :records="icen.records"
-                    :series="overlaySeries('1982-83', '1997-98')"
-                    :pin="{
-                      seriesId: '1997-98',
-                      start: '1997-07',
-                      label: story.historia.overlay.lejos,
-                    }"
-                    :band-label="story.historia.overlay.band"
-                    :scrub-label="story.historia.overlay.scrub"
-                    :table-caption="story.historia.overlay.table('1982–83', '1997–98')"
-                  />
-                  <figcaption>{{ story.historia.overlay.caption }}</figcaption>
-                </figure>
-                <p v-if="before1983">{{ before1983 }}</p>
-                <p>{{ story.historia.damage8298 }}</p>
-                <div class="wide duo">
-                  <ClipCard :card="CLIPS.historia1998" />
+                <div class="screen">
+                  <p class="lead">{{ story.historia.dead1983.question }}</p>
                   <figure class="units-figure">
-                    <ScaleBars
-                      :bars="story.historia.river.bars"
-                      :unit="story.historia.river.unit"
-                      :lines="[story.historia.river.line]"
+                    <UnitGrid
+                      shape="dot"
+                      :rows="story.historia.dead1983.rows"
+                      :unit="story.historia.dead1983.unit"
                     />
                     <figcaption>
-                      {{ story.historia.river.texts.join(' ') }}
+                      {{ story.historia.dead1983.rows.map((row) => row.text).join(' ') }}
                     </figcaption>
                   </figure>
+                </div>
+              </template>
+              <template v-if="step.id === '1997-98'">
+                <div class="screen">
+                  <ClipCard :card="CLIPS.motobombas1997" />
+                </div>
+                <div class="screen">
+                  <p class="lead">{{ story.historia.woodman }}</p>
+                  <figure class="units-figure">
+                    <IcenOverlay
+                      :records="icen.records"
+                      :series="overlaySeries('1982-83', '1997-98')"
+                      :pin="{
+                        seriesId: '1997-98',
+                        start: '1997-07',
+                        label: story.historia.overlay.lejos,
+                      }"
+                      :band-label="story.historia.overlay.band"
+                      :scrub-label="story.historia.overlay.scrub"
+                      :table-caption="story.historia.overlay.table('1982–83', '1997–98')"
+                    />
+                    <figcaption>{{ story.historia.overlay.caption }}</figcaption>
+                  </figure>
+                </div>
+                <div class="screen">
+                  <ClipCard :card="CLIPS.historia1998" />
+                </div>
+                <div class="screen">
+                  <p class="lead">{{ story.clips.quebro1998 }}</p>
+                  <ClipCard :card="CLIPS.quebro1998" />
                 </div>
               </template>
               <template v-if="step.id === '2017'">
-                <div class="wide duo">
-                  <NewsReel :cards="REELS.panorama2017" :label="reelLabels.panorama2017" />
-                  <ClipCard :card="CLIPS.brutal2017" />
+                <div class="screen">
+                  <p class="lead">{{ third2017 }} {{ story.historia.low2017 }}</p>
+                  <figure class="units-figure">
+                    <IcenOverlay
+                      :records="icen.records"
+                      :series="overlaySeries('1982-83', '2017')"
+                      :band-label="story.historia.overlay.band"
+                      :scrub-label="story.historia.overlay.scrub"
+                      :table-caption="story.historia.overlay.table('1982–83', '2016–17')"
+                    />
+                    <figcaption>{{ story.historia.overlay.caption }}</figcaption>
+                  </figure>
                 </div>
-                <figure class="units-figure">
-                  <IcenOverlay
-                    :records="icen.records"
-                    :series="overlaySeries('1982-83', '2017')"
-                    :band-label="story.historia.overlay.band"
-                    :scrub-label="story.historia.overlay.scrub"
-                    :table-caption="story.historia.overlay.table('1982–83', '2016–17')"
-                  />
-                  <figcaption>{{ story.historia.overlay.caption }}</figcaption>
-                </figure>
-                <p v-if="third2017">{{ third2017 }}</p>
-                <p>{{ story.historia.low2017 }}</p>
-                <p>{{ story.historia.people }}</p>
-                <DrainColumn :rows="DRAIN_COLUMN.slice(0, 3)" />
+                <div class="screen">
+                  <p class="lead">{{ story.clips.lodo2017 }}</p>
+                  <ClipCard :card="CLIPS.lodo2017" />
+                </div>
+                <div class="screen">
+                  <PrintPage :print="PRINTS.desborda2017" />
+                </div>
+                <div class="screen">
+                  <p class="lead">{{ story.clips.combustible2017 }}</p>
+                  <ClipCard :card="CLIPS.combustible2017" />
+                </div>
+                <div class="screen">
+                  <PrintPage :print="PRINTS.factura2017" />
+                </div>
+                <div class="screen">
+                  <p class="punch">{{ story.historia.punch }}</p>
+                  <p class="lead">{{ story.historia.people }}</p>
+                </div>
               </template>
-              <p v-if="step.id === '1997-98'">
-                {{ story.historia.mobilised }} {{ story.historia.thirdHalf }}
-              </p>
-              <ClipCard v-if="step.id === 'hoy'" :card="CLIPS.preparado2026" />
-              <p v-if="step.id === 'hoy'">{{ story.historia.thirdBelow }}</p>
-              <ScoreRow
-                v-if="stepScores[step.id]"
-                :title="stepScores[step.id]!.title"
-                :labels="conditions"
-                :states="stepScores[step.id]!.states"
-                :notes="stepScores[step.id]!.notes"
-              />
-              <p v-if="story.historia.handoffs[step.id]" class="handoff">
-                {{ story.historia.handoffs[step.id] }}
-              </p>
+              <div v-if="step.id === 'hoy'" class="screen">
+                <p class="lead">{{ story.clips.lluvias2026 }}</p>
+                <ClipCard :card="CLIPS.lluvias2026" />
+              </div>
             </li>
           </ol>
-        </ChartShell>
-        <p class="punch">
-          {{ story.historia.punch }}
-        </p>
+        </template>
       </div>
     </section>
 
     <section id="palabra" class="scene" aria-labelledby="palabra-title">
       <div class="beat">
-        <h2 id="palabra-title">
-          <span class="ask">{{ story.palabra.question }}</span>
-          <span class="answer">{{ story.palabra.answer }}</span>
-        </h2>
-        <p class="lead">{{ story.palabra.intro }}</p>
-        <WallRows class="wide figure" :years="['2017']" />
+        <div class="screen">
+          <h2 id="palabra-title">
+            <span class="ask">{{ story.palabra.question }}</span>
+            <span class="answer">{{ story.palabra.answer }}</span>
+          </h2>
+          <p class="lead">{{ story.palabra.intro }}</p>
+        </div>
         <ChartShell
           v-if="palabra2017.weeks.length"
           bare
-          class="wide press-figure"
           :dataset="weekly"
           :summary="story.palabra.chart2017"
         >
@@ -758,7 +750,7 @@ useSiteSeo({
                   'is-active': palabra2017.active.value === step.domId,
                 }"
               >
-                <PaperCard v-if="step.card" :card="step.card" />
+                <PressQuote v-if="step.card" :card="step.card" />
                 <p v-if="step.toll" class="step-lead">
                   {{ story.palabra.toll(step.toll) }}
                 </p>
@@ -768,18 +760,13 @@ useSiteSeo({
             </ol>
           </div>
         </ChartShell>
-        <p class="lead">{{ story.palabra.scale }}</p>
-        <p class="punch">
-          {{ story.palabra.punch }}
-        </p>
-        <p class="lead">{{ story.palabra.ranking }}</p>
-        <p class="lead">{{ story.palabra.prevention }} {{ story.palabra.credibility }}</p>
-        <p class="punch">{{ story.palabra.open2026 }}</p>
-        <WallRows class="wide figure" :years="['2026']" />
+        <div class="screen">
+          <p class="punch">{{ story.palabra.punch }}</p>
+          <p class="lead">{{ story.palabra.scale }} {{ story.palabra.ranking }}</p>
+        </div>
         <ChartShell
           v-if="palabra2026.weeks.length"
           bare
-          class="wide press-figure"
           :dataset="weekly"
           :summary="story.palabra.chart2026"
         >
@@ -806,19 +793,9 @@ useSiteSeo({
                   'is-active': palabra2026.active.value === step.domId,
                 }"
               >
-                <div v-if="step.report" class="press-pair">
-                  <PaperCard v-if="step.card" :card="step.card" />
-                  <PaperCard :card="step.report.card" />
-                </div>
-                <PaperCard v-else-if="step.card" :card="step.card" />
+                <PressQuote v-if="step.card" :card="step.card" />
                 <p v-if="step.lead" class="step-sea">{{ step.lead }}</p>
                 <p v-for="text in step.texts" :key="text">{{ text }}</p>
-                <NewsReel
-                  v-if="step.id === 'alerta'"
-                  :cards="REELS.alerta2026"
-                  :label="reelLabels.alerta2026"
-                />
-                <p v-if="step.report">{{ step.report.text }}</p>
               </li>
             </ol>
           </div>
@@ -828,56 +805,45 @@ useSiteSeo({
 
     <section id="lluvia" class="scene" aria-labelledby="lluvia-title">
       <div class="beat">
-        <h2 id="lluvia-title">
-          <span class="ask">{{ story.lluvia.question }}</span>
-          <span class="answer">{{ forecastTitle }}</span>
-        </h2>
-        <template v-if="enfenRecord">
-          <p class="lead">
-            {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
-          </p>
-          <p class="source">
-            <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
-            <a :href="enfenRecord.url" target="_blank" rel="noopener">
-              {{
-                messages.page.forecastSource(
-                  enfenRecord.number,
-                  enfenRecord.year,
-                  formatDay(enfenRecord.start),
-                )
-              }}<span class="sr-only">{{ messages.page.newTab }}</span>
-            </a>
-          </p>
-          <p v-if="enfenRecord.stale" class="source" role="status">
-            {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
-          </p>
-        </template>
+        <div class="screen">
+          <h2 id="lluvia-title">
+            <span class="ask">{{ story.lluvia.question }}</span>
+            <span class="answer">{{ forecastTitle }}</span>
+          </h2>
+          <template v-if="enfenRecord">
+            <p class="lead">
+              {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
+            </p>
+            <p class="source">
+              <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
+              <a :href="enfenRecord.url" target="_blank" rel="noopener">
+                {{
+                  messages.page.forecastSource(
+                    enfenRecord.number,
+                    enfenRecord.year,
+                    formatDay(enfenRecord.start),
+                  )
+                }}<span class="sr-only">{{ messages.page.newTab }}</span>
+              </a>
+            </p>
+            <p v-if="enfenRecord.stale" class="source" role="status">
+              {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
+            </p>
+          </template>
+        </div>
+        <div class="screen">
+          <PrintPage :print="PRINTS.lima2026" />
+        </div>
       </div>
     </section>
 
     <section id="listos" class="scene" aria-labelledby="listos-title">
       <div class="beat">
-        <h2 id="listos-title">
-          <span class="ask">{{ story.listos.question }}</span>
-          <span class="answer">{{ story.listos.answer }}</span>
-        </h2>
-        <DrainColumn :rows="DRAIN_COLUMN" />
-        <div class="wide duo">
-          <ClipCard :card="CLIPS.nuncaAprendemos" />
-          <NewsReel :cards="REELS.machines" :label="reelLabels.machines" />
-        </div>
-        <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
-        <p class="lead">{{ story.listos.rebuilt }}</p>
-        <div class="wide duo">
-          <figure class="units-figure">
-            <UnitGrid
-              shape="square"
-              :rows="story.listos.bridges.rows"
-              :unit="story.listos.bridges.unit"
-              :cols="17"
-            />
-            <figcaption>{{ story.listos.after1983 }}</figcaption>
-          </figure>
+        <div class="screen">
+          <h2 id="listos-title">
+            <span class="ask">{{ story.listos.question }}</span>
+            <span class="answer">{{ story.listos.answer }}</span>
+          </h2>
           <figure class="units-figure">
             <UnitGrid
               shape="square"
@@ -888,122 +854,148 @@ useSiteSeo({
             <figcaption>{{ story.listos.reconstruction }}</figcaption>
           </figure>
         </div>
-        <p class="lead">{{ story.listos.alertIntro }}</p>
-        <ul class="checklist">
-          <li
-            v-for="part in story.listos.alert"
-            :key="part.id"
-            :class="part.ready ? 'is-ready' : 'is-missing'"
-          >
-            <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
-            {{ part.label }}:
-            <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
-          </li>
-        </ul>
-        <p class="lead">{{ story.listos.sat }}</p>
-        <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
-        <ScoreRow :title="story.score.today" :labels="conditions" :states="scoredMarks" />
-        <div class="wide duo">
-          <PaperCard :card="paperCard('elcomercio-2023-04-14-chilcal')" />
-          <PaperCard :card="paperCard('apoyo-2026-piura-works')" />
+        <div class="screen">
+          <DrainColumn :rows="DRAIN_COLUMN" />
+          <p class="lead">{{ story.listos.drains }}</p>
         </div>
-        <p class="lead">{{ story.listos.piura }} {{ story.listos.drain }}</p>
+        <div class="screen">
+          <p class="lead">{{ story.clips.estudio2026 }}</p>
+          <ClipCard :card="CLIPS.estudio2026" />
+        </div>
+        <div class="screen">
+          <PrintPage :print="PRINTS.emergencia2023" />
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.clips.gobierno2023 }}</p>
+          <ClipCard :card="CLIPS.gobierno2023" />
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.clips.succion2026 }}</p>
+          <ClipCard :card="CLIPS.succion2026" />
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.listos.alertIntro }}</p>
+          <ul class="checklist">
+            <li
+              v-for="part in story.listos.alert"
+              :key="part.id"
+              :class="part.ready ? 'is-ready' : 'is-missing'"
+            >
+              <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
+              {{ part.label }}:
+              <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
+            </li>
+          </ul>
+          <p class="lead">{{ story.listos.sat }}</p>
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
+          <ScoreRow :title="story.score.today" :labels="conditions" :states="scoredMarks" />
+        </div>
       </div>
     </section>
 
     <section id="region" class="scene" aria-labelledby="region-title">
       <div class="beat">
-        <h2 id="region-title">
-          <span class="ask">{{ story.region.question }}</span>
-          <span class="answer">{{ regionAnswer }}</span>
-        </h2>
-        <p class="lead">{{ story.region.lead }}</p>
-        <!-- Without JavaScript every region shows; the picker only narrows it to one. -->
-        <label v-if="mounted" class="region-pick">
-          <span>{{ story.region.pick }}</span>
-          <select v-model="picked">
-            <option v-for="region in regions" :key="region.code" :value="region.code">
+        <div class="screen">
+          <h2 id="region-title">
+            <span class="ask">{{ story.region.question }}</span>
+            <span class="answer">{{ regionAnswer }}</span>
+          </h2>
+          <p class="lead">{{ story.region.lead }}</p>
+        </div>
+        <div class="screen">
+          <!-- Without JavaScript every region shows; the picker only narrows it to one. -->
+          <label v-if="mounted" class="region-pick wide">
+            <span>{{ story.region.pick }}</span>
+            <select v-model="picked">
+              <option v-for="region in regions" :key="region.code" :value="region.code">
+                {{ region.name }}
+              </option>
+            </select>
+          </label>
+          <article
+            v-for="region in regions"
+            v-show="!mounted || picked === region.code"
+            :key="region.code"
+            class="region-panel wide"
+            :aria-labelledby="`region-${region.code}`"
+          >
+            <!-- Once the picker shows, it names the region; the heading stays for screen readers. -->
+            <h3 :id="`region-${region.code}`" :class="{ 'sr-only': mounted }">
               {{ region.name }}
-            </option>
-          </select>
-        </label>
-        <article
-          v-for="region in regions"
-          v-show="!mounted || picked === region.code"
-          :key="region.code"
-          class="region-panel"
-          :aria-labelledby="`region-${region.code}`"
-        >
-          <!-- Once the picker shows, it names the region; the heading stays for screen readers. -->
-          <h3 :id="`region-${region.code}`" :class="{ 'sr-only': mounted }">
-            {{ region.name }}
-          </h3>
-          <h4>{{ story.region.sea }}</h4>
-          <p>{{ region.sea }}</p>
-          <h4>{{ story.region.river }}</h4>
-          <figure v-if="region.code === 'PE24'" class="units-figure">
-            <ScaleBars
-              :bars="story.region.tumbes.bars"
-              :unit="story.region.tumbes.unit"
-              :lines="story.region.tumbes.lines"
-              :format="formatFlow"
+            </h3>
+            <ScoreRow
+              :title="story.score.regionTitle(region.name)"
+              :labels="story.score.region"
+              :states="region.marks"
+              :notes="region.markNotes"
             />
-            <figcaption>{{ story.region.tumbes.texts.join(' ') }}</figcaption>
-          </figure>
-          <p v-else>{{ story.region.noThreshold }}</p>
-          <p v-if="region.rivers">{{ region.rivers }}</p>
-          <h4>{{ story.region.rain }}</h4>
-          <template v-if="region.rain">
-            <ChartShell bare :dataset="rain6" :summary="story.region.rainSummary">
-              <ScaleBars
-                :bars="region.rainBars"
-                :unit="story.region.rainUnit"
-                :format="formatRain"
-              />
-            </ChartShell>
-            <p>{{ story.region.rainValue(region.rain.relation) }}</p>
-          </template>
-          <p v-else>{{ story.region.rainEmpty }}</p>
-          <ScoreRow
-            :title="story.score.regionTitle(region.name)"
-            :labels="story.score.region"
-            :states="region.marks"
-            :notes="region.markNotes"
-          />
-        </article>
+            <div class="region-part">
+              <h4>{{ story.region.sea }}</h4>
+              <p>{{ region.sea }}</p>
+            </div>
+            <div class="region-part">
+              <h4>{{ story.region.river }}</h4>
+              <figure v-if="region.code === 'PE24'" class="units-figure">
+                <ScaleBars
+                  :bars="story.region.tumbes.bars"
+                  :unit="story.region.tumbes.unit"
+                  :lines="story.region.tumbes.lines"
+                  :format="formatFlow"
+                />
+                <figcaption>{{ story.region.tumbes.texts.join(' ') }}</figcaption>
+              </figure>
+              <p v-else>{{ story.region.noThreshold }}</p>
+              <p v-if="region.rivers">{{ region.rivers }}</p>
+            </div>
+            <div class="region-part">
+              <h4>{{ story.region.rain }}</h4>
+              <template v-if="region.rain">
+                <ChartShell bare :dataset="rain6" :summary="story.region.rainSummary">
+                  <ScaleBars
+                    :bars="region.rainBars"
+                    :unit="story.region.rainUnit"
+                    :format="formatRain"
+                  />
+                </ChartShell>
+                <p>{{ story.region.rainValue(region.rain.relation) }}</p>
+              </template>
+              <p v-else>{{ story.region.rainEmpty }}</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="cierre" class="scene" aria-labelledby="cierre-title">
       <div class="beat">
-        <h2 id="cierre-title">
-          <span class="ask">{{ story.cierre.question }}</span>
-          <span class="answer">{{ story.cierre.answer }}</span>
-        </h2>
-        <div class="wide duo">
-          <NewsReel :cards="REELS.lessons" :label="reelLabels.lessons" />
-          <div class="stack">
-            <p class="lead">{{ story.cierre.belaunde }}</p>
-            <p class="lead">{{ story.cierre.vecina }}</p>
-            <p class="lead">{{ story.cierre.neither }}</p>
-          </div>
+        <div class="screen">
+          <h2 id="cierre-title">
+            <span class="ask">{{ story.cierre.question }}</span>
+            <span class="answer">{{ story.cierre.answer }}</span>
+          </h2>
         </div>
-        <p class="lead">{{ story.cierre.un }}</p>
-        <PaperCard
-          :card="paperCard('glantz-2000-peru-lesson')"
-          :translation="story.cierre.lesson"
-          lang="en"
-        />
-        <WallRows class="wide figure" :years="WALL_YEARS" />
-        <p class="lead">{{ story.cierre.sea(scoredMarks[0] === 'filled') }}</p>
-        <p class="punch">
-          {{ story.cierre.last }}
-        </p>
+        <div class="screen">
+          <PrintPage :print="PRINTS.leccion1925" />
+        </div>
+        <div class="screen">
+          <ClipCard :card="CLIPS.nuncaAprendemos" />
+        </div>
+        <div class="screen">
+          <p class="lead">{{ story.clips.silbato2026 }}</p>
+          <ClipCard :card="CLIPS.silbato2026" />
+        </div>
+        <div class="screen">
+          <WallRows class="wide" :years="WALL_YEARS" />
+          <p class="lead">{{ story.cierre.sea(scoredMarks[0] === 'filled') }}</p>
+          <p class="punch">{{ story.cierre.last }}</p>
+        </div>
       </div>
     </section>
 
     <section id="hacer" class="scene" aria-labelledby="hacer-title">
-      <div class="beat">
+      <div class="beat screen">
         <h2 id="hacer-title">
           <span class="ask">{{ story.hacer.question }}</span>
           <span class="answer">{{ messages.page.actionTitle }}</span>
@@ -1065,25 +1057,28 @@ h2,
 p {
   margin: 0;
 }
-/* Text runs down one centred column; a chart, a wall row or a pair of cards breaks out of it. */
-.beat,
-.chapter {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
-}
-.beat > *,
-.chapter > * {
-  grid-column: 2;
-  min-width: 0;
-}
-.beat > .wide,
-.chapter > .wide {
-  grid-column: 1 / -1;
-}
 .beat {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: clamp(4rem, 3rem + 3vw, 7rem) var(--gutter);
+  padding-inline: var(--gutter);
+}
+/* One idea fills one screen, so the next never shows beside it. Every screen starts on the same
+   left edge; a wide chart or a wall row breaks out of it. */
+.screen {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56rem) minmax(0, 1fr);
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--space-12);
+}
+.screen > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.screen > .wide {
+  grid-column: 1 / -1;
 }
 /* The header lies over the wall's first screen, on the wall's ground in both themes. The wall
    leaves it `--headroom`, the height of its row. */
@@ -1099,46 +1094,8 @@ p {
   z-index: 1;
   inset: 0 0 auto;
 }
-#home-title {
-  scroll-margin-top: var(--space-8);
-}
-.apertura {
-  padding-top: clamp(3rem, 2rem + 3vw, 5rem);
-}
-.hero {
-  padding-top: 0;
-}
-.beat > * + *,
-.chapter > * + *,
-.stack > * + * {
+.screen > * + * {
   margin-top: var(--space-8);
-}
-.beat > .figure,
-.beat > .duo,
-.chapter > .duo,
-.beat > .duo + *,
-.chapter > .duo + *,
-.beat > .figure + *,
-.chapter > .units-figure {
-  margin-top: var(--space-12);
-}
-.beat > .press-figure {
-  margin-top: var(--space-6);
-}
-
-/* Two things read side by side, the second landing a beat after the first. */
-.duo {
-  display: grid;
-  gap: var(--space-8) var(--space-12);
-  align-items: start;
-}
-.duo > :nth-child(2) {
-  --drop-delay: 160ms;
-}
-@media (min-width: 1000px) {
-  .duo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Two voices: the reader's question in a light serif, the answer in a heavy grotesque. */
@@ -1180,41 +1137,26 @@ h2 .answer {
   font-size: var(--text-meta);
 }
 .lead {
-  max-width: 36rem;
+  max-width: 38rem;
   color: var(--on-scene-muted);
-  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
   line-height: 1.5;
 }
-.figure {
-  min-width: 0;
-}
-
-/* History: each event is a chapter under one thin chart, which marks the event being read. */
-.history-chart {
-  --timeline-aspect: auto;
-  --timeline-min-height: clamp(7rem, 20vh, 12rem);
-  position: sticky;
-  z-index: 2;
-  top: 0;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: var(--space-8) var(--gutter) var(--space-2);
-  border-bottom: 1px solid var(--border);
-  background: var(--ground);
-}
+/* History: one list item per event, each a run of screens. */
 .chapters {
-  /* Keeps the cards of a chapter under the chart they scroll past. */
-  isolation: isolate;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* The year that opens each event, the largest type on its screen. */
 .chapter {
-  padding: var(--space-16) 0;
-}
-.chapter p:not([class]) {
-  color: var(--on-scene-muted);
-  font-size: var(--text-lead);
-  line-height: 1.5;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2rem + 5vw, 6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 /* The word and the water: the steps scroll past one chart. */
@@ -1245,8 +1187,9 @@ h2 .answer {
   display: grid;
   align-content: center;
   gap: var(--space-4);
+  box-sizing: border-box;
   max-width: 30rem;
-  min-height: 56vh;
+  min-height: 90vh;
   padding: var(--space-8) 0;
   color: var(--on-scene-muted);
   font-size: var(--text-lead);
@@ -1270,23 +1213,17 @@ h2 .answer {
   font-weight: 600;
 }
 .punch {
-  max-width: 24ch;
+  max-width: 20ch;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.12;
   text-wrap: balance;
 }
-.beat > .punch {
-  margin-top: var(--space-12);
-}
-/* The sentence that ends a block or a step, set alone in the question's voice: it asks what comes next. */
-.handoff {
+/* The sentence that opens an event after the one before it, in the question's voice. */
+.opening {
   max-width: 30ch;
-  margin-top: var(--space-16);
-  color: var(--on-scene);
-  font-family: var(--font);
   font-size: clamp(1.375rem, 1rem + 1.5vw, 2.25rem);
   font-weight: 300;
   line-height: 1.2;
@@ -1300,6 +1237,7 @@ h2 .answer {
   margin: 0;
 }
 .units-figure figcaption {
+  max-width: 42rem;
   color: var(--on-scene-muted);
   font-size: var(--text-body);
   line-height: 1.5;
@@ -1314,7 +1252,7 @@ h2 .answer {
   font-family: var(--font-display);
   font-size: var(--text-body);
 }
-.beat > .checklist {
+.screen > .checklist {
   margin: var(--space-4) 0 0;
 }
 .checklist span {
@@ -1327,15 +1265,6 @@ h2 .answer {
 }
 .checklist .is-missing {
   color: var(--on-scene-muted);
-}
-
-/* The headline over what the forecaster wrote that fortnight. */
-.press-pair {
-  display: grid;
-  gap: var(--space-6);
-}
-.press-pair > :last-child {
-  --drop-delay: 160ms;
 }
 
 /* Rain: the official status is the one thing to read. */
@@ -1355,7 +1284,7 @@ h2 .answer {
   letter-spacing: -0.01em;
 }
 
-/* Region: one panel at a time, each row a short head over its sentence or chart. */
+/* Region: one panel at a time. The three marks sum it up and each part under them gives its data. */
 .region-pick {
   display: grid;
   gap: var(--space-2);
@@ -1376,17 +1305,21 @@ h2 .answer {
 }
 .region-panel {
   display: grid;
-  gap: var(--space-3);
-  max-width: 40rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4) var(--space-8);
   color: var(--on-scene-muted);
   font-size: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.5;
 }
-.beat > .region-panel {
-  margin-top: var(--space-8);
+.region-panel > h3,
+.region-panel > figure {
+  grid-column: 1 / -1;
 }
-.region-panel > * {
-  margin: 0;
+.region-part {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
 }
 .region-panel h3 {
   color: var(--on-scene);
@@ -1396,8 +1329,8 @@ h2 .answer {
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
-.region-panel > h4 {
-  margin-top: var(--space-8);
+.region-part h4 {
+  margin: 0;
   color: var(--on-scene);
   font-family: var(--font-display);
   font-size: var(--text-lead);
@@ -1411,7 +1344,7 @@ h2 .answer {
   flex-wrap: wrap;
   gap: var(--space-3);
 }
-.beat > .actions {
+.screen > .actions {
   margin-top: var(--space-12);
 }
 .actions a {

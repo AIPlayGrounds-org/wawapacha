@@ -100,20 +100,9 @@ describe('IcenTimeline', () => {
   ]
 
   it('draws only the marks whose month is in the series', () => {
-    const wrapper = mount(IcenTimeline, { props: { records, marks, level: null, focus: null } })
+    const wrapper = mount(IcenTimeline, { props: { records, marks, level: null } })
 
     expect(wrapper.findAll('.mark')).toHaveLength(1)
     expect(wrapper.find('.level').exists()).toBe(false)
-  })
-
-  it('brings the focused mark forward and dims the others', () => {
-    const both = [...marks, { id: 'last', start: '1983-07', value: -1.2, label: 'último' }]
-    const wrapper = mount(IcenTimeline, {
-      props: { records, marks: both, level: 4.32, focus: 'last' },
-    })
-
-    expect(wrapper.findAll('.mark--dim')).toHaveLength(1)
-    expect(wrapper.get('.mark--focus').text()).toBe('último')
-    expect(wrapper.find('.level').exists()).toBe(true)
   })
 })

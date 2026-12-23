@@ -131,6 +131,11 @@ export const WALL_FOOTAGE: readonly { year: string; source: string; videos: read
       source: 'Buenos Días Perú, con imágenes de archivo',
       videos: ['KV6zaHYQjU8'],
     },
+    { year: '2026', source: 'TV Perú', videos: ['aMas4WoKwi8'] },
+    { year: '2026', source: 'AP', videos: ['SyyISD13Quc'] },
+    { year: '2026', source: 'Latina Noticias', videos: ['N8UNg6AR9Pw', '51cXMvxm9zU'] },
+    { year: '2026', source: 'El País', videos: ['rI_iwI8XcoA'] },
+    { year: '2026', source: 'El Comercio', videos: ['vYMXUNxyWzQ'] },
   ]
 
 /** The line being spoken `second` seconds into the clip. */
@@ -138,7 +143,7 @@ export const lineAt = (stop: WallStop, second: number) =>
   (stop.lines.findLast(([start]) => start <= second) ?? stop.lines[0]!)[1]
 
 /** The squares of the last row this season has not filled yet. */
-export const EMPTY_CELLS: readonly number[] = Array.from({ length: 11 }, (_, offset) => 61 + offset)
+export const EMPTY_CELLS: readonly number[] = Array.from({ length: 5 }, (_, offset) => 67 + offset)
 
 /** Where a square sits in a wall of 12 or 6 columns. */
 export const place = (cell: number, columns: number) => ({

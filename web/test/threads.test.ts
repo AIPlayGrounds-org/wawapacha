@@ -4,7 +4,7 @@ import ClipCard from '~/components/ClipCard.vue'
 import DrainColumn from '~/components/DrainColumn.vue'
 import ThreadMark from '~/components/ThreadMark.vue'
 import { clipCard } from '~/data/claims'
-import { CLIPS, DRAIN_COLUMN, REELS } from '~/utils/reels'
+import { CLIPS, DRAIN_COLUMN } from '~/utils/clips'
 import { marked, THREADS, type ThreadId } from '~/utils/threads'
 
 const marksOf = (cards: readonly { thread?: ThreadId }[]) =>
@@ -22,30 +22,32 @@ describe('ThreadMark', () => {
 
 describe('ClipCard thread', () => {
   it('shows the mark only on a marked card', () => {
-    const card = clipCard('tv-1983-film-devastador')
+    const card = clipCard('tv-1983-film-pronostico')
     expect(mount(ClipCard, { props: { card } }).find('.thread-mark').exists()).toBe(false)
     const mark = mount(ClipCard, { props: { card: marked(card, 'otraVez') } })
     expect(mark.get('.thread-mark').text()).toContain('«Otra vez»')
   })
 })
 
-describe('reel marks', () => {
-  it('opens every thread on the page: the drain in its column, the others on a card', () => {
-    const all = [...Object.values(REELS).flat(), ...Object.values(CLIPS)]
-    expect(new Set([...marksOf(all), 'dren'])).toEqual(new Set(Object.keys(THREADS)))
+describe('the page clips', () => {
+  it('open every thread: the drain in its column, the others on a clip', () => {
+    expect(new Set([...marksOf(Object.values(CLIPS)), 'dren'])).toEqual(
+      new Set(Object.keys(THREADS)),
+    )
     expect(mount(DrainColumn, { props: { rows: DRAIN_COLUMN } }).html()).toContain(
       THREADS.dren.glyph,
     )
   })
 
-  it('places the marks the script gives each block', () => {
-    expect(marksOf(REELS.panorama2017)).toEqual(['nadie', 'motobombas', 'techo'])
+  it.each(Object.entries(CLIPS))('%s plays footage, with the lifted words in bold', (_, card) => {
+    const wrapper = mount(ClipCard, { props: { card } })
+    expect(wrapper.find('video').exists()).toBe(true)
+    expect(wrapper.get('.quote b').text()).toBe(card.lift)
   })
 })
 
 describe('drain column', () => {
-  it('takes one row per drain card, with words lifted from that card', () => {
-    expect(DRAIN_COLUMN).toHaveLength(6)
+  it('takes words lifted from each drain card', () => {
     for (const row of DRAIN_COLUMN) {
       for (const part of row.words.split(' … ')) expect(row.lift).toContain(part)
     }

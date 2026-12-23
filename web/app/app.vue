@@ -90,12 +90,9 @@ useHead({
   --scene-warm: #ffad78;
   --scene-cold-data: #6fa8dc;
   --scene-ring: #f6f7f4;
-  /* A paper card is newsprint on every ground and in both themes: it is what the press printed. */
-  --clipping: #efe9da;
-  --on-clipping: #1e1c19;
-  --on-clipping-muted: #5a5449;
-  --clipping-rule: #c9bfa8;
-  --shadow-clipping: 0 1px 0 rgb(0 0 0 / 0.08), 0 0.75rem 1.75rem rgb(0 0 0 / 0.35);
+  /* The ground a printed page holds until its image loads. */
+  --newsprint: #efe9da;
+  --shadow-print: 0 1px 0 rgb(0 0 0 / 0.08), 0 0.75rem 1.75rem rgb(0 0 0 / 0.35);
   /* A clip card is a television frame on every ground and in both themes: it is what TV aired. */
   --screen: #0b0e0f;
   --on-screen: #f4f2ea;

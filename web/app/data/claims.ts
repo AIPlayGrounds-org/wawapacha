@@ -367,6 +367,20 @@ const verifiedClaims = {
     'La alerta temprana del río Piura avanza 34 % y la del Ica 38 %, sin sirenas ni planes de evacuación; Tumbes, Lambayeque, La Libertad, Áncash y Lima no tienen una.',
   'elcomercio-2023-04-14-chilcal':
     'Desde 1983, Piura pide un dren pluvial que en 2023 seguía sin existir; en El Chilcal, un vecino dice: «Desde el 83 vivimos esto aquí».',
+  'ciudadycampo-1925-corriente':
+    'La revista limeña Ciudad y Campo y Caminos escribió en 1925 que los hombres de ciencia atribuían esas lluvias a «la invasión de la corriente del Niño», que elevaba la temperatura y traía más evaporación y lluvia.',
+  'ciudadycampo-1925-leccion':
+    'En 1925, la revista Ciudad y Campo y Caminos ya pedía que el desastre sirviera de «útil y benéfica lección para prevenir en el futuro».',
+  'eltiempo-1983-02-06-desbordes':
+    'El 6 de febrero de 1983, la portada de El Tiempo, de Piura, decía «14 muertos por lluvias y desbordes» y «No se hizo dique de defensa».',
+  'elcomercio-2017-03-16-desborda':
+    'El 16 de marzo de 2017, El Comercio abrió su portada con «El Perú se desborda».',
+  'elcomercio-2017-03-26-factura':
+    'El 26 de marzo de 2017, El Comercio llevó a su portada una frase de Martín Vizcarra, entonces primer vicepresidente: «Ahora vamos a pagar la factura por no prevenir».',
+  'elcomercio-2023-03-11-emergencia':
+    'El 11 de marzo de 2023, El Comercio tituló «Emergencia por lluvias». Senamhi esperaba aguaceros inusuales en Lima por el ciclón Yaku.',
+  'elcomercio-2026-12-15-lima':
+    'El 15 de diciembre de 2026, El Comercio tituló en su portada: «Gobierno alerta que Lima corre el mayor riesgo ante El Niño».',
   'tv-elcomercio-2023-lima-drenaje': 'Lima sigue siendo una ciudad sin drenaje para la lluvia.',
   'tv-bdp-2026-sin-drenaje':
     'En 2026, Buenos Días Perú dijo que el país creció, pero también el riesgo: más casas en las riberas y las mismas obras sin drenaje.',
@@ -382,6 +396,23 @@ const verifiedClaims = {
     'En 2017, una vecina de Trujillo dijo: «es la ley de la naturaleza, no podemos hacer nada contra ella».',
   'glantz-2000-peru-lesson':
     'El ciclo de El Niño debe planificarse como un hecho recurrente, en defensa civil, zonificación y normas de construcción, no como una anomalía pasajera.',
+  'tv-piura-1983-prever':
+    'En mayo de 1983, con lluvia todas las noches, Piura evacuaba y reubicaba a las familias inundadas.',
+  'tv-ap-1998-quebro':
+    'En 1998, la lluvia dejó en el desierto de Sechura un lago de 80 por 40 km. Los agricultores que perdieron sus cultivos se pusieron a pescar en él.',
+  'tv-dw-2017-lodo':
+    'Evangelina Chamorro Díaz tenía 32 años. Un huaico la arrastró por un cauce que casi siempre está seco, en la costa de Lima, y sobrevivió.',
+  'tv-latina-2017-combustible':
+    'En marzo de 2017, después de una noche de lluvia, la urbanización Ignacio Merino de Piura amaneció inundada.',
+  'tv-panorama-2023-solucion': 'En marzo de 2023, el ciclón Yaku volvió a inundar la costa.',
+  'tv-tvperu-2026-estudio':
+    'En octubre de 2026, el premier Luis Galarreta habló en Tumbes del drenaje pluvial de la ciudad.',
+  'tv-ap-2026-tumbes-lluvias':
+    'El 2 de noviembre de 2026, el río Zarumilla se desbordó y entró a las casas del asentamiento Puerto Perú, en Tumbes. José Alfredo Valiente vive ahí.',
+  'tv-elcomercio-2026-succion':
+    'El 10 de diciembre de 2026 cayeron 55,4 mm de lluvia en una hora en Castilla, Piura. Esa noche habló el ministro de Defensa, Rafael Belaúnde.',
+  'tv-latina-2026-silbato':
+    'En la avenida 28 de Julio de Chosica, inundada en 1983, los vecinos llevan tres meses organizándose con brigadistas que vivieron ese año.',
 } as const
 
 export type ClaimId = keyof typeof verifiedClaims
@@ -818,6 +849,62 @@ const claimCards = {
       href: 'https://elcomercio.pe/peru/historia-de-un-meganino-40-anos-de-lecciones-no-aprendidas-cuanto-le-afecto-al-peru-lluvias-inundaciones-en-la-costa-politica-de-prevencion-tumbes-piura-noticia/',
     },
   ],
+  'ciudadycampo-1925-corriente': [
+    {
+      outlet: 'Ciudad y Campo y Caminos',
+      published: '1925',
+      lift: 'la invasión de la corriente del Niño',
+      href: 'https://commons.wikimedia.org/wiki/File:Ciudad_y_campo_y_caminos_(6-15)_(v2AoAQAAMAAJ).pdf',
+    },
+  ],
+  'ciudadycampo-1925-leccion': [
+    {
+      outlet: 'Ciudad y Campo y Caminos',
+      published: '1925',
+      lift: 'útil y benéfica lección para prevenir en el futuro',
+      href: 'https://commons.wikimedia.org/wiki/File:Ciudad_y_campo_y_caminos_(6-15)_(v2AoAQAAMAAJ).pdf',
+    },
+  ],
+  'eltiempo-1983-02-06-desbordes': [
+    {
+      outlet: 'El Tiempo',
+      published: '1983-02-06',
+      lift: '14 muertos por lluvias y desbordes',
+      href: 'https://www.udep.edu.pe/hoy/2014/04/tesista-analizo-la-cobertura-fotografica-de-el-nino-en-piura-2/',
+    },
+  ],
+  'elcomercio-2017-03-16-desborda': [
+    {
+      outlet: 'El Comercio',
+      published: '2017-03-16',
+      lift: 'El Perú se desborda',
+      href: 'https://es.kiosko.net/pe/2017-03-16/np/pe_comercio.html',
+    },
+  ],
+  'elcomercio-2017-03-26-factura': [
+    {
+      outlet: 'El Comercio',
+      published: '2017-03-26',
+      lift: 'Ahora vamos a pagar la factura por no prevenir',
+      href: 'https://es.kiosko.net/pe/2017-03-26/np/pe_comercio.html',
+    },
+  ],
+  'elcomercio-2023-03-11-emergencia': [
+    {
+      outlet: 'El Comercio',
+      published: '2023-03-11',
+      lift: 'Emergencia por lluvias',
+      href: 'https://es.kiosko.net/pe/2023-03-11/np/pe_comercio.html',
+    },
+  ],
+  'elcomercio-2026-12-15-lima': [
+    {
+      outlet: 'El Comercio',
+      published: '2026-12-15',
+      lift: 'Gobierno alerta que Lima corre el mayor riesgo ante El Niño',
+      href: 'https://es.kiosko.net/pe/2026-12-15/np/pe_comercio.html',
+    },
+  ],
   'tv-elcomercio-2023-lima-drenaje': [
     {
       outlet: 'El Comercio',
@@ -921,6 +1008,130 @@ const claimCards = {
       published: '2000-10',
       lift: 'The ENSO cycle must be considered by policy makers as a recurrent event in national planning',
       href: 'https://sigrid.cenepred.gob.pe/sigridv3/documento/1128/descargar',
+    },
+  ],
+  'tv-piura-1983-prever': [
+    {
+      outlet: 'Archivo de TV de Piura',
+      published: '1983-05',
+      lift: 'haber previsto estos problemas',
+      href: 'https://www.youtube.com/watch?v=g0xIupGmbiY&t=69',
+      clip: {
+        quote:
+          'Desgraciadamente, en Piura no ha habido un asentamiento ni una habilitación urbana que nos permita, pues, haber previsto estos problemas',
+        video: 'g0xIupGmbiY',
+        start: 69,
+      },
+    },
+  ],
+  'tv-ap-1998-quebro': [
+    {
+      outlet: 'AP',
+      published: '1998-08',
+      lift: 'nos quebró todo',
+      href: 'https://www.youtube.com/watch?v=61VwqwFCox4&t=133',
+      clip: {
+        quote:
+          'el niño vino, nos quebró todo, como se dice. Nos quitó irrigaciones, canaletas, chacras que lo destruyó, casas',
+        video: '61VwqwFCox4',
+        start: 133,
+      },
+    },
+  ],
+  'tv-dw-2017-lodo': [
+    {
+      outlet: 'DW',
+      published: '2017-03-17',
+      lift: 'emergiendo del lodo',
+      href: 'https://www.youtube.com/watch?v=YFuK5GG1v7s',
+      clip: {
+        quote:
+          'Esta mujer, emergiendo del lodo, se convirtió en el símbolo del drama que vive Perú',
+        video: 'YFuK5GG1v7s',
+        start: 0,
+      },
+    },
+  ],
+  'tv-latina-2017-combustible': [
+    {
+      outlet: 'Latina Noticias',
+      published: '2017-03-22',
+      lift: 'no tiene combustible',
+      href: 'https://www.youtube.com/watch?v=AvK4eKeKFmE&t=82',
+      clip: {
+        quote:
+          'tres motobombas, pero que no están funcionando porque no tiene combustible, la municipalidad le sacó el combustible días previos sin saber que llovería anoche',
+        video: 'AvK4eKeKFmE',
+        start: 82,
+      },
+    },
+  ],
+  'tv-panorama-2023-solucion': [
+    {
+      outlet: 'Panorama',
+      published: '2023-03-13',
+      lift: 'ningún gobierno ha podido',
+      href: 'https://www.youtube.com/watch?v=ZfZV0AQNwXo&t=33',
+      clip: {
+        quote:
+          'el problema podría agravarse porque ningún gobierno ha podido hasta el momento ofrecer una solución integral',
+        video: 'ZfZV0AQNwXo',
+        start: 33,
+      },
+    },
+  ],
+  'tv-tvperu-2026-estudio': [
+    {
+      outlet: 'TV Perú',
+      published: '2026-10-29',
+      lift: 'seis años para un estudio',
+      href: 'https://www.youtube.com/watch?v=aMas4WoKwi8&t=267',
+      clip: {
+        quote:
+          'Primero que es una vergüenza que después de seis años recién termine un estudio, ¿no? O sea, seis años para un estudio, eso es inaceptable',
+        video: 'aMas4WoKwi8',
+        start: 267,
+      },
+    },
+  ],
+  'tv-ap-2026-tumbes-lluvias': [
+    {
+      outlet: 'AP',
+      published: '2026-11-02',
+      lift: 'recién estamos comenzando las lluvias',
+      href: 'https://www.youtube.com/watch?v=SyyISD13Quc&t=6',
+      clip: {
+        quote: 'Tantas cosas perdidas en estos momentos y recién estamos comenzando las lluvias',
+        video: 'SyyISD13Quc',
+        start: 6,
+      },
+    },
+  ],
+  'tv-elcomercio-2026-succion': [
+    {
+      outlet: 'El Comercio',
+      published: '2026-12-11',
+      lift: 'una capacidad mayor a la capacidad de succión',
+      href: 'https://www.youtube.com/watch?v=vYMXUNxyWzQ&t=51',
+      clip: {
+        quote: 'lo que ocurre es que llueve, pues, a una capacidad mayor a la capacidad de succión',
+        video: 'vYMXUNxyWzQ',
+        start: 51,
+      },
+    },
+  ],
+  'tv-latina-2026-silbato': [
+    {
+      outlet: 'Latina Noticias',
+      published: '2026-12-15',
+      lift: 'avisar que el río se está desbordando',
+      href: 'https://www.youtube.com/watch?v=51cXMvxm9zU&t=176',
+      clip: {
+        quote:
+          'Sonar tres veces, ¿no? Tres veces fuerte y con el megáfono avisar que el río se está desbordando',
+        video: '51cXMvxm9zU',
+        start: 176,
+      },
     },
   ],
 } as const satisfies Record<string, readonly PaperCard[]>

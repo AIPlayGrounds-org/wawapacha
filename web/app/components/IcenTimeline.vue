@@ -15,8 +15,6 @@ const props = defineProps<{
   marks: TimelineMark[]
   /** Value drawn as a level line across the whole series, such as the latest month. */
   level: number | null
-  /** Id of the mark to bring forward. Null shows every mark alike. */
-  focus: string | null
 }>()
 
 const WIDTH = 1000
@@ -64,7 +62,7 @@ const decades = computed(() =>
 </script>
 
 <template>
-  <div class="timeline" :class="{ 'timeline--focused': focus !== null }">
+  <div class="timeline">
     <div class="plot">
       <svg :viewBox="`0 0 ${WIDTH} ${HEIGHT}`" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -101,8 +99,6 @@ const decades = computed(() =>
         :class="{
           'mark--edge': mark.edge,
           'mark--today': mark.id === 'hoy',
-          'mark--focus': focus === mark.id,
-          'mark--dim': focus !== null && focus !== mark.id,
         }"
         :style="{ left: mark.left, top: mark.top }"
       >
@@ -124,9 +120,9 @@ const decades = computed(() =>
 }
 .plot {
   position: relative;
-  aspect-ratio: var(--timeline-aspect, 16 / 6);
-  min-height: var(--timeline-min-height, 15rem);
-  max-height: var(--timeline-max-height, 60vh);
+  aspect-ratio: 16 / 6;
+  min-height: 15rem;
+  max-height: 60vh;
   width: 100%;
 }
 svg {
@@ -165,9 +161,6 @@ line {
   border: 2px solid var(--deep);
   border-radius: 50%;
   background: var(--on-deep);
-  transition:
-    opacity 200ms ease-out,
-    transform 200ms ease-out;
 }
 .mark-label {
   position: absolute;
@@ -193,16 +186,6 @@ line {
 }
 .mark--today {
   background: var(--mark-today, var(--on-deep));
-}
-.mark--dim {
-  opacity: 0.3;
-}
-.mark--dim .mark-label {
-  visibility: hidden;
-}
-.mark--focus {
-  transform: scale(1.25);
-  background: var(--warm-on-deep);
 }
 .decades {
   position: relative;
