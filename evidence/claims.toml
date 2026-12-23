@@ -1827,8 +1827,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=412"
-locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [06:52]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=425"
+locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [07:05]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "presa de los efectos del devastador fenómeno de 'el niño'"
 outlet = "Documental del Gobierno"
 published = "1983"
@@ -1841,29 +1841,29 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=74"
-locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [01:14]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=104"
+locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [01:44]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "al igual que en 1983 el barrio San José fue el más afectado"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=105"
-locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [01:45]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=117"
+locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [01:57]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "los drenes no funcionaron algunos están inconclusos y otros han sido tapados irresponsablemente con arena y desperdicios"
 outlet = "Latina"
 published = "1997"
 lift = "los drenes no funcionaron"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=306"
-locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [05:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=320"
+locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [05:20]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "algunas familias han tenido que improvisar zanjas para retirar el agua pero es insuficiente defensa civil no les ha brindado motobombas"
 outlet = "Latina"
 published = "1997"
 lift = "defensa civil no les ha brindado motobombas"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=367"
-locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [06:07]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=kE22pgRvCXo&t=372"
+locator = "Fenómeno 'El Niño' de 1997 en Piura: Imágenes inéditas, Latina Noticias, YouTube, uploaded 2024-08-13, [06:12]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "el presidente fujimori estuvo tres veces en tumbes y pala en mano participó en trabajos para reabrir canales y drenes"
 
 [[claim]]
@@ -1887,21 +1887,21 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=274"
-locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [04:34]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=293"
+locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [04:53]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "la cuenca del río piura estaba preparada para soportar 2400 metros cúbicos por segundo"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=338"
-locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [05:38]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=366"
+locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [06:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "la zona costera de nuestro país incluido lima no poseemos un sistema de alcantarillado y de drenaje adecuado para soportar esas lluvias intensas"
 outlet = "TV Perú"
 published = "2017"
 lift = "no poseemos un sistema de alcantarillado y de drenaje adecuado"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=25"
-locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [00:25]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); aired in 2017: at [08:47] it calls 2018 'el próximo año'"
+ref = "https://www.youtube.com/watch?v=IPblSP_dUTQ&t=42"
+locator = "El Niño Costero que dejó miles de damnificados en el 2017, TVPerú Noticias, YouTube, uploaded 2018-01-02, [00:42]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); aired in 2017: at [08:47] it calls 2018 'el próximo año'"
 quote = "el del 83 el del 97 y ahora el del 2017 y este ha sido el más brutal"
 outlet = "TV Perú"
 published = "2017"
@@ -2063,13 +2063,13 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=316"
-locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [05:16]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=338"
+locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [05:38]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "lo que al comienzo se pensó sería una fuerte temporada de lluvias se convirtió luego con el paso de los días en una tragedia de incalculables proporciones"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=349"
-locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [05:49]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=378"
+locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [06:18]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "la lluvia día y noche casi hasta mediados de año contra todo pronóstico siguió cayendo en forma incesante"
 outlet = "Documental del Gobierno"
 published = "1983"
@@ -2082,8 +2082,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=477"
-locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [07:57]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=44kmFwnJUz0&t=483"
+locator = "Primera Dama Violeta Correa de Belaunde - Fenómeno de El Niño 1983, Perú Tv Blanco y Negro, YouTube, uploaded 2018-01-13, [08:03]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "las redes de agua potable y alcantarillado resultaron insuficientes para soportar la presión de estos enormes volúmenes de agua las calles pistas y avenidas se convirtieron en ríos intransitables"
 outlet = "Documental del Gobierno"
 published = "1983"
@@ -2096,21 +2096,21 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=76"
-locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [01:16]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=93"
+locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [01:33]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "buenas noches hoy voy a hablar de algo sumamente grato para el país"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=581"
-locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [09:41]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=594"
+locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [09:54]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "la magna obra de defensa del río piura 60 kilómetros de muros de defensa de piedra es decir una obra realmente meritoria infortunadamente una obra sumamente costosa"
 outlet = "Mensaje de Belaunde"
 published = "1984"
 lift = "60 kilómetros de muros de defensa de piedra"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=425"
-locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [07:05]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=440"
+locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [07:20]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "se está haciendo de nuevo y haciéndose mejor"
 
 [[claim]]
@@ -2273,13 +2273,13 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=Ri9YG5lwtCk&t=30"
-locator = "RPP Noticias 50 años: Fenómeno del Niño, RPP Noticias, YouTube, uploaded 2013-10-07, [00:30]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=Ri9YG5lwtCk&t=44"
+locator = "RPP Noticias 50 años: Fenómeno del Niño, RPP Noticias, YouTube, uploaded 2013-10-07, [00:44]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Cogió desapercibido eh al Perú."
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=Ri9YG5lwtCk&t=30"
-locator = "RPP Noticias 50 años: Fenómeno del Niño, RPP Noticias, YouTube, uploaded 2013-10-07, [00:30]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); the captions read '1982-183'; both speech recognizers hear '1982-1983'"
+ref = "https://www.youtube.com/watch?v=Ri9YG5lwtCk&t=55"
+locator = "RPP Noticias 50 años: Fenómeno del Niño, RPP Noticias, YouTube, uploaded 2013-10-07, [00:55]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); the captions read '1982-183'; both speech recognizers hear '1982-1983'"
 quote = "En 1997-1998 el niño ya se conocía. El país se preparó para el para un evento de la misma envergadura del 1982-1983."
 
 [[claim]]
@@ -2289,13 +2289,13 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=6o-dJBASsWA&t=58"
-locator = "PERU: TUMBES: PRESIDENT FUJIMORI VISITS FLOOD DAMAGE AREAS, AP Archive, YouTube, uploaded 2015-07-21, [00:58]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); the captions read '1580 Met cú por segundoa'; faster-whisper hears '1580 metros cúbicos por segundo'"
+ref = "https://www.youtube.com/watch?v=6o-dJBASsWA&t=74"
+locator = "PERU: TUMBES: PRESIDENT FUJIMORI VISITS FLOOD DAMAGE AREAS, AP Archive, YouTube, uploaded 2015-07-21, [01:14]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper); the captions read '1580 Met cú por segundoa'; faster-whisper hears '1580 metros cúbicos por segundo'"
 quote = "el niño se ha iniciado ya aquí en el departamento de tumbes con inusitada fuerza súbitamente se ha presentado 1580 metros cúbicos por segundo"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=6o-dJBASsWA&t=89"
-locator = "PERU: TUMBES: PRESIDENT FUJIMORI VISITS FLOOD DAMAGE AREAS, AP Archive, YouTube, uploaded 2015-07-21, [01:29]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=6o-dJBASsWA&t=94"
+locator = "PERU: TUMBES: PRESIDENT FUJIMORI VISITS FLOOD DAMAGE AREAS, AP Archive, YouTube, uploaded 2015-07-21, [01:34]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "el sistema de drenaje está funcionando bien las aguas que se acumulan en los campos están siendo evacuados y Esperamos que en 18 horas no quede Campos inundados"
 outlet = "AP"
 published = "1997"
@@ -2308,8 +2308,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=eyfosKwEObQ&t=165"
-locator = "Fenómeno de El Niño en Lima - 1998, Perú Tv Blanco y Negro, YouTube, uploaded 2017-11-17, [02:45]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=eyfosKwEObQ&t=179"
+locator = "Fenómeno de El Niño en Lima - 1998, Perú Tv Blanco y Negro, YouTube, uploaded 2017-11-17, [02:59]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Los pobladores de las primeras cinco cuadras de la avenida Santa Rosa se vieron obligados a refugiarse en los techos de sus casas."
 outlet = "América Televisión"
 published = "1998"
@@ -2322,8 +2322,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=wGb7Z4qDmEE"
-locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [00:00]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=wGb7Z4qDmEE&t=9"
+locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [00:09]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "río piura alcanzó el mayor nivel de su historia destruido puente"
 outlet = "América Noticias"
 published = "1998-03-12"
@@ -2335,8 +2335,8 @@ locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - 
 quote = "un caudal récord de 4.424 metros cúbicos por segundo"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=wGb7Z4qDmEE&t=130"
-locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [02:10]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=wGb7Z4qDmEE&t=146"
+locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [02:26]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "nunca antes en la historia de piura el río del mismo nombre alcanzó un caudal tan alto"
 
 [[claim]]
@@ -2346,16 +2346,16 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=6"
-locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [00:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=30"
+locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [00:30]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Puente Bolognesi en Piura se cayó hoy con decenas de personas y vehículos que lo cruzaban."
 outlet = "América Noticias"
 published = "1998-03-16"
 lift = "Puente Bolognesi en Piura se cayó hoy"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=158"
-locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [02:38]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=186"
+locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [03:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Este es el segundo puente que pierde Piura en tan solo cuatro días."
 
 [[claim]]
@@ -2365,8 +2365,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=hVor54bHayg&t=64"
-locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 2/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [01:04]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=hVor54bHayg&t=72"
+locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 2/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-11-09, [01:12]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "cuando el caudal del río supere los 2300 metros cúbicos por segundo se suspenderá automáticamente el pase"
 
 [[claim]]
@@ -2677,8 +2677,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=_tw3lE7mQac&t=61"
-locator = "Enfen: El Niño costero se iniciaría en marzo y se prolongaría hasta noviembre, TVPerú Noticias, YouTube, uploaded 2026-02-16, [01:01]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=_tw3lE7mQac&t=70"
+locator = "Enfen: El Niño costero se iniciaría en marzo y se prolongaría hasta noviembre, TVPerú Noticias, YouTube, uploaded 2026-02-16, [01:10]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "nos indican que e la la eh es casi inminente la la presencia de un niño a partir del mes de marzo, ¿no? Que puede estar durando hasta noviembre."
 outlet = "TV Perú"
 published = "2026-02-16"
@@ -2838,8 +2838,8 @@ locator = "Caida del Puente Viejo de Piura - 12 /marzo /1998, Piura Nostalgia - 
 quote = "buenas noches bienvenidos a la edición central america noticias estos son nuestros titulares río piura alcanzó el mayor nivel de su historia"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=6"
-locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [00:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0t5f-Di-jpo&t=24"
+locator = "Piura - Caída del Puente Bolognesi - 16/03/1998 ( 1/2 ), Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [00:24]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "Buenas noches. Muy buenas noches. Bienvenidos a la edición central de América Noticias, estos son nuestros titulares. Puente Bolognesi en Piura se cayó hoy"
 
 [[claim]]
@@ -2860,8 +2860,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=138"
-locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [02:18]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=0oT-y-vRdTM&t=141"
+locator = "Reconstrucción del Norte Peruano - 1984, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2022-04-24, [02:21]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "se le echa la culpa a las autoridades hasta de los embates de la naturaleza"
 
 [[claim]]
@@ -3020,8 +3020,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=bvdnUF8USL4&t=127"
-locator = "EL DILUVIO QUE INUNDÓ LIMA EN 1976: UNA HISTORIA QUE RESUENA EN 2026 | Cuenta la Historia | EP. 8, Diario El Comercio, YouTube, uploaded 2023-10-17, [02:07]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=bvdnUF8USL4&t=139"
+locator = "EL DILUVIO QUE INUNDÓ LIMA EN 1976: UNA HISTORIA QUE RESUENA EN 2026 | Cuenta la Historia | EP. 8, Diario El Comercio, YouTube, uploaded 2023-10-17, [02:19]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "hasta hoy es una ciudad sin drenaje para la lluvia"
 outlet = "El Comercio"
 published = "2023"
@@ -3042,8 +3042,8 @@ status = "verified"
 date_checked = "2026-11-25"
 
 [[claim.source]]
-ref = "https://www.youtube.com/watch?v=KV6zaHYQjU8&t=124"
-locator = "¿Cómo golpeó el fenómeno “El Niño” de 1983 el PBI del país?, Buenos Días Perú, YouTube, uploaded 2026-08-19, [02:04]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+ref = "https://www.youtube.com/watch?v=KV6zaHYQjU8&t=134"
+locator = "¿Cómo golpeó el fenómeno “El Niño” de 1983 el PBI del país?, Buenos Días Perú, YouTube, uploaded 2026-08-19, [02:14]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
 quote = "El Perú creció, pero también creció el riesgo. Hoy hay más casas en las riberas, más gente expuesta y las mismas obras sin drenaje."
 outlet = "Buenos Días Perú"
 published = "2026"
