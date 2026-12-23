@@ -26,10 +26,19 @@ describe('ClipCard', () => {
     expect(day.get('time').text()).toBe('12 de marzo de 1998')
   })
 
-  it('plays no video on the page: the footage stays on YouTube', async () => {
+  it('plays the footage we hold in place of the lifted words', () => {
+    const card = clipCard('tv-america-1998-03-12-historia')
+    const wrapper = mount(ClipCard, { props: { card } })
+    expect(wrapper.get('video').attributes('src')).toContain('historia-1998')
+    expect(wrapper.find('.lift').exists()).toBe(false)
+    expect(wrapper.get('.quote').text()).toBe(card.clip.quote)
+    expect(wrapper.get('figcaption a').attributes('href')).toBe(card.href)
+  })
+
+  it('keeps footage we do not hold on YouTube', async () => {
     const wrapper = mount(ClipCard, { props: { card: clipCard('tv-1983-film-devastador') } })
     await wrapper.vm.$nextTick()
-    expect(wrapper.find('iframe').exists()).toBe(false)
+    expect(wrapper.find('iframe, video').exists()).toBe(false)
     expect(wrapper.find('button').exists()).toBe(false)
   })
 })

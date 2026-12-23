@@ -3,7 +3,7 @@ import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TvWall from '~/components/TvWall.vue'
-import { WALL_FOOTAGE, WALL_STOPS } from '~/utils/tvWall'
+import { between, WALL_FOOTAGE, WALL_STOPS } from '~/utils/tvWall'
 
 const props = { opening: { text: 'Inicio' }, closing: { text: 'Final' }, skipTo: '#home-title' }
 const SCREEN = 800
@@ -54,9 +54,7 @@ beforeEach(() => {
   ) {
     playing.delete(this)
   })
-  vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => {
-    scrollPage(y)
-  }) as typeof window.scrollTo)
+  vi.spyOn(window, 'scrollTo')
   Object.defineProperty(window, 'innerHeight', { value: SCREEN, configurable: true })
   scrollPage(0)
 })
@@ -120,6 +118,29 @@ describe('wall stops', () => {
   })
 })
 
+describe('between', () => {
+  const whole = { x: 500, y: 300, zoom: 1 }
+  const near = { x: 100, y: 50, zoom: 9 }
+  const far = { x: 900, y: 550, zoom: 9 }
+
+  it('rests on each stop and pulls back on the way to the next', () => {
+    expect(between(near, far, 0.2)).toEqual(near)
+    expect(between(near, far, 0.8)).toMatchObject({ x: far.x, y: far.y })
+    expect(between(near, far, 0.8).zoom).toBeCloseTo(far.zoom)
+    expect(between(near, far, 0.5).zoom).toBeLessThan(3)
+  })
+
+  it('zooms into a square around one fixed point of the wall', () => {
+    expect(between(whole, near, 0)).toEqual(whole)
+    const middle = between(whole, near, 0.5)
+    // Every pose draws the fixed point at the same place on the screen.
+    const point = (near.x * near.zoom - whole.x) / (near.zoom - 1)
+    const drawn = (pose: typeof whole) => (point - pose.x) * pose.zoom
+    expect(drawn(middle)).toBeCloseTo(drawn(whole))
+    expect(drawn(near)).toBeCloseTo(drawn(whole))
+  })
+})
+
 describe('TvWall', () => {
   it('gives every quote, credit and link in the server HTML', async () => {
     const html = await renderToString(createSSRApp(TvWall, props))
@@ -131,36 +152,46 @@ describe('TvWall', () => {
     }
   })
 
-  it('moves on by itself, one clip after another, with the page scroll behind it', async () => {
+  it('plays every square in turn on the opening, and never scrolls the page', async () => {
     const { wrapper, film, seek } = await wall()
-    expect(wrapper.get('.line').text()).toBe('Inicio')
+    expect(wrapper.get('.line').text()).toContain('Inicio')
+    expect(playing.has(film)).toBe(false)
 
-    await vi.advanceTimersByTimeAsync(6000)
-    expect(window.scrollY).toBe(SCREEN)
-    expect(wrapper.get('.credit').text()).toContain('Documental del Gobierno')
-
-    await vi.advanceTimersByTimeAsync(1100)
-    expect(playing.has(film)).toBe(true)
-    expect(wrapper.get('.voice').classes()).toContain('is-on')
-    await seek(6)
-    expect(wrapper.get('.line').text()).toBe(WALL_STOPS[0]!.lines[1]![1])
-
-    await seek(WALL_STOPS[0]!.to)
-    expect(window.scrollY).toBe(SCREEN * 2)
-    expect(wrapper.get('.credit').text()).toContain('Belaunde')
+    await vi.advanceTimersByTimeAsync(2600)
+    for (const stop of WALL_STOPS) {
+      await vi.advanceTimersByTimeAsync(40)
+      expect(playing.has(film)).toBe(true)
+      expect(wrapper.get('.line').text()).toContain('Inicio')
+      expect(wrapper.get('.said').text()).toContain(stop.lines[0]![1])
+      expect(wrapper.get('.credit').text()).toContain(stop.source)
+      await seek(stop.to)
+    }
+    expect(window.scrollTo).not.toHaveBeenCalled()
   })
 
-  it('follows the reader, and plays that clip twice before it moves on', async () => {
-    const { wrapper, seek } = await wall()
+  it('follows the reader, and repeats the clip in place for as long as they stay', async () => {
+    const { wrapper, film, seek } = await wall()
     const latina = WALL_STOPS[3]!
     scrollPage(SCREEN * 4)
     await vi.advanceTimersByTimeAsync(1100)
-    expect(wrapper.get('.credit').text()).toContain('Latina Noticias')
+    expect(wrapper.get('.voice').classes()).toContain('is-on')
+    await seek(latina.from + 3)
+    expect(wrapper.get('.line').text()).toBe(latina.lines[1]![1])
 
     await seek(latina.to)
+    expect(film.currentTime).toBeCloseTo(latina.from, 1)
     expect(wrapper.get('.credit').text()).toContain('Latina Noticias')
-    await seek(latina.to)
-    expect(wrapper.get('.credit').text()).toContain('América Noticias')
+    expect(window.scrollTo).not.toHaveBeenCalled()
+  })
+
+  it('holds the clip while the camera travels', async () => {
+    const { film } = await wall()
+    scrollPage(SCREEN * 4)
+    await vi.advanceTimersByTimeAsync(1100)
+    expect(playing.has(film)).toBe(true)
+    scrollPage(SCREEN * 4.45)
+    await vi.advanceTimersByTimeAsync(600)
+    expect(playing.has(film)).toBe(false)
   })
 
   it('never shows one channel under the credit of another', async () => {
@@ -172,37 +203,41 @@ describe('TvWall', () => {
     expect(playing.has(film)).toBe(false)
   })
 
-  it('leaves the page alone once the wall is out of view', async () => {
+  it('stops once the wall is out of view', async () => {
     const { film } = await wall()
-    await vi.advanceTimersByTimeAsync(7100)
+    await vi.advanceTimersByTimeAsync(3000)
     expect(playing.has(film)).toBe(true)
     observed?.([{ isIntersecting: false }])
+    await vi.advanceTimersByTimeAsync(1000)
     expect(playing.size).toBe(0)
-    scrollPage(SCREEN * 14)
-    await vi.advanceTimersByTimeAsync(60_000)
-    expect(window.scrollY).toBe(SCREEN * 14)
   })
 
   it('waits for a press when the reader asked for less motion', async () => {
     reducedMotion = true
     const { wrapper, film } = await wall()
     await vi.advanceTimersByTimeAsync(20_000)
-    expect(window.scrollY).toBe(0)
     expect(playing.size).toBe(0)
 
     await button(wrapper, 'Reproducir').trigger('click')
     await vi.advanceTimersByTimeAsync(100)
-    expect(window.scrollY).toBe(SCREEN)
     expect(playing.has(film)).toBe(true)
   })
 
-  it('starts the clip again, with its voice, when the reader turns the sound on', async () => {
+  it('starts the clip again, with its voice, and plays it once', async () => {
     const { wrapper, film, seek } = await wall()
-    await vi.advanceTimersByTimeAsync(7100)
+    const [first] = WALL_STOPS
+    scrollPage(SCREEN)
+    await vi.advanceTimersByTimeAsync(1100)
     await seek(7)
     await button(wrapper, 'Activar sonido').trigger('click')
     expect(film.muted).toBe(false)
     expect(film.currentTime).toBeLessThan(0.1)
-    expect(button(wrapper, 'Quitar sonido').exists()).toBe(true)
+
+    await seek(first!.to)
+    expect(playing.has(film)).toBe(false)
+    await button(wrapper, 'Ver otra vez').trigger('click')
+    await vi.advanceTimersByTimeAsync(40)
+    expect(film.currentTime).toBeLessThan(0.1)
+    expect(playing.has(film)).toBe(true)
   })
 })

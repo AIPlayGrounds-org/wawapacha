@@ -50,6 +50,8 @@ import SeaMap, { type SeaPanel, type SeaRing } from '~/components/SeaMap.vue'
 import SeasonChart, { type SeasonLine } from '~/components/SeasonChart.vue'
 import TvWall from '~/components/TvWall.vue'
 import UnitGrid from '~/components/UnitGrid.vue'
+import WallRows from '~/components/WallRows.vue'
+import { WALL_YEARS, type WallYear } from '~/utils/tvWall'
 
 const story = messages.story
 const reelLabels = messages.newsReel.labels
@@ -332,6 +334,15 @@ const activeStep = useActiveId(
 )
 const focus = computed(() => (activeStep.value ? activeStep.value.slice(stepId('').length) : null))
 
+// The rows of the opening wall each step talks about.
+const STEP_ROWS: Readonly<Record<string, readonly WallYear[]>> = {
+  '1982-83': ['1983', '1984'],
+  '1997-98': ['1997', '1998'],
+  '2017': ['2017'],
+  hoy: ['2026'],
+}
+const litRows = computed(() => STEP_ROWS[focus.value ?? '1982-83'] ?? [])
+
 // The three conditions, scored for each event and for this season.
 const conditions = story.score.conditions
 const todayMarks: MarkState[] = [
@@ -481,24 +492,28 @@ useSiteSeo({
       <div class="masthead"><SiteHeader /></div>
       <main id="main-content">
         <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#home-title" />
-        <section class="apertura beat" aria-labelledby="home-title">
+        <section class="apertura beat split" aria-labelledby="home-title">
+          <div class="apertura-text">
+            <h1 id="home-title">
+              <span class="answer">{{ story.apertura.question }}</span>
+            </h1>
+            <p class="lead">{{ story.apertura.headlines }}</p>
+            <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
+          </div>
           <div class="clippings">
             <PaperCard :card="paperCard('apoyo-2026-trajectory')" />
             <PaperCard :card="paperCard('infobae-2026-11-17-tumbes')" />
           </div>
-          <p class="lead">{{ story.apertura.headlines }}</p>
-          <h1 id="home-title">
-            <span class="answer">{{ story.apertura.question }}</span>
-          </h1>
-          <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
         </section>
-        <section class="hero beat" aria-labelledby="hero-title">
-          <h2 id="hero-title">
-            <span class="ask">{{ story.hero.question }}</span>
-            <span class="answer">{{ heroAnswer }}</span>
-          </h2>
-          <p v-if="heroLead" class="lead">{{ heroLead }}</p>
-          <p v-if="peakLine" class="lead">{{ peakLine }}</p>
+        <section class="hero beat split" aria-labelledby="hero-title">
+          <div class="hero-text">
+            <h2 id="hero-title">
+              <span class="ask">{{ story.hero.question }}</span>
+              <span class="answer">{{ heroAnswer }}</span>
+            </h2>
+            <p v-if="heroLead" class="lead">{{ heroLead }}</p>
+            <p v-if="peakLine" class="lead">{{ peakLine }}</p>
+          </div>
           <div v-if="accentLine" class="figure">
             <ChartShell bare :dataset="weekly" :summary="story.hero.chartSummary">
               <SeasonChart
@@ -524,13 +539,15 @@ useSiteSeo({
     </div>
 
     <section id="calor" class="scene" aria-labelledby="calor-title">
-      <div class="beat">
-        <h2 id="calor-title">
-          <span class="ask">{{ story.calor.question }}</span>
-          <span class="answer">{{ calorAnswer }}</span>
-        </h2>
-        <p v-if="calorLead" class="lead">{{ calorLead }}</p>
-        <div class="figure figure--map">
+      <div class="beat split">
+        <div class="beat-text">
+          <h2 id="calor-title">
+            <span class="ask">{{ story.calor.question }}</span>
+            <span class="answer">{{ calorAnswer }}</span>
+          </h2>
+          <p v-if="calorLead" class="lead">{{ calorLead }}</p>
+        </div>
+        <div class="figure">
           <ChartShell bare :dataset="oisst" :summary="seaSummary">
             <SeaMap :panels="seaPanels" />
           </ChartShell>
@@ -540,15 +557,17 @@ useSiteSeo({
 
     <section id="porque" class="scene" aria-labelledby="porque-title">
       <div class="beat">
-        <h2 id="porque-title">
-          <span class="ask">{{ story.porque.question }}</span>
-          <span class="answer">{{ story.porque.answer }}</span>
-        </h2>
-        <p class="lead">
-          {{ story.porque.physicist }} {{ story.porque.stable }}
-          {{ story.porque.threshold }}
-          {{ story.porque.season }}
-        </p>
+        <div class="head">
+          <h2 id="porque-title">
+            <span class="ask">{{ story.porque.question }}</span>
+            <span class="answer">{{ story.porque.answer }}</span>
+          </h2>
+          <p class="lead">
+            {{ story.porque.physicist }} {{ story.porque.stable }}
+            {{ story.porque.threshold }}
+            {{ story.porque.season }}
+          </p>
+        </div>
         <div v-if="accentLine" class="figure">
           <ChartShell bare :dataset="weekly" :summary="thresholdSummary">
             <SeasonChart
@@ -582,6 +601,7 @@ useSiteSeo({
         </h2>
         <div v-if="latestIcen" class="scrolly">
           <div class="scrolly-chart">
+            <WallRows :years="WALL_YEARS" :lit="litRows" />
             <ChartShell bare :dataset="icen" :summary="story.historia.chartSummary">
               <IcenTimeline
                 :records="icen.records"
@@ -659,7 +679,7 @@ useSiteSeo({
               </template>
               <template v-if="step.id === '2017'">
                 <NewsReel fast :cards="REELS.panorama2017" :label="reelLabels.panorama2017" />
-                <ClipCard :card="CLIPS.terceraVez2017" />
+                <ClipCard :card="CLIPS.brutal2017" />
                 <figure class="units-figure">
                   <IcenOverlay
                     :records="icen.records"
@@ -701,12 +721,15 @@ useSiteSeo({
 
     <section id="palabra" class="scene" aria-labelledby="palabra-title">
       <div class="beat">
-        <h2 id="palabra-title">
-          <span class="ask">{{ story.palabra.question }}</span>
-          <span class="answer">{{ story.palabra.answer }}</span>
-        </h2>
-        <p class="lead">{{ story.palabra.intro }}</p>
+        <div class="head">
+          <h2 id="palabra-title">
+            <span class="ask">{{ story.palabra.question }}</span>
+            <span class="answer">{{ story.palabra.answer }}</span>
+          </h2>
+          <p class="lead">{{ story.palabra.intro }}</p>
+        </div>
         <!-- The figure holds the steps too, so its caption leaves the sticky chart small. -->
+        <WallRows class="press-row" :years="['2017']" />
         <ChartShell
           v-if="palabra2017.weeks.length"
           bare
@@ -759,6 +782,7 @@ useSiteSeo({
         <p class="lead">{{ story.palabra.ranking }}</p>
         <p class="lead">{{ story.palabra.prevention }} {{ story.palabra.credibility }}</p>
         <p class="punch">{{ story.palabra.open2026 }}</p>
+        <WallRows class="press-row" :years="['2026']" />
         <ChartShell
           v-if="palabra2026.weeks.length"
           bare
@@ -811,30 +835,32 @@ useSiteSeo({
 
     <section id="lluvia" class="scene" aria-labelledby="lluvia-title">
       <div class="beat">
-        <h2 id="lluvia-title">
-          <span class="ask">{{ story.lluvia.question }}</span>
-          <span class="answer">{{ forecastTitle }}</span>
-        </h2>
-        <template v-if="enfenRecord">
-          <p class="lead">
-            {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
-          </p>
-          <p class="source">
-            <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
-            <a :href="enfenRecord.url" target="_blank" rel="noopener">
-              {{
-                messages.page.forecastSource(
-                  enfenRecord.number,
-                  enfenRecord.year,
-                  formatDay(enfenRecord.start),
-                )
-              }}<span class="sr-only">{{ messages.page.newTab }}</span>
-            </a>
-          </p>
-          <p v-if="enfenRecord.stale" class="source" role="status">
-            {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
-          </p>
-        </template>
+        <div class="head">
+          <h2 id="lluvia-title">
+            <span class="ask">{{ story.lluvia.question }}</span>
+            <span class="answer">{{ forecastTitle }}</span>
+          </h2>
+          <div v-if="enfenRecord" class="beat-text">
+            <p class="lead">
+              {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
+            </p>
+            <p class="source">
+              <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
+              <a :href="enfenRecord.url" target="_blank" rel="noopener">
+                {{
+                  messages.page.forecastSource(
+                    enfenRecord.number,
+                    enfenRecord.year,
+                    formatDay(enfenRecord.start),
+                  )
+                }}<span class="sr-only">{{ messages.page.newTab }}</span>
+              </a>
+            </p>
+            <p v-if="enfenRecord.stale" class="source" role="status">
+              {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -845,44 +871,56 @@ useSiteSeo({
           <span class="answer">{{ story.listos.answer }}</span>
         </h2>
         <DrainColumn :rows="DRAIN_COLUMN" />
-        <ClipCard :card="CLIPS.nuncaAprendemos" />
-        <NewsReel :cards="REELS.machines" :label="reelLabels.machines" />
-        <p class="lead">{{ story.listos.rebuilt }}</p>
-        <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
-        <figure class="units-figure units-figure--narrow">
-          <UnitGrid
-            shape="square"
-            :rows="story.listos.bridges.rows"
-            :unit="story.listos.bridges.unit"
-            :cols="17"
-          />
-          <figcaption>{{ story.listos.after1983 }}</figcaption>
-        </figure>
-        <figure class="units-figure units-figure--narrow">
-          <UnitGrid
-            shape="square"
-            :rows="story.listos.works.rows"
-            :unit="story.listos.works.unit"
-            :cols="20"
-          />
-          <figcaption>{{ story.listos.reconstruction }}</figcaption>
-        </figure>
-        <p class="lead">{{ story.listos.alertIntro }}</p>
-        <ul class="checklist">
-          <li
-            v-for="part in story.listos.alert"
-            :key="part.id"
-            :class="part.ready ? 'is-ready' : 'is-missing'"
-          >
-            <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
-            {{ part.label }}:
-            <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
-          </li>
-        </ul>
-        <p class="lead">{{ story.listos.sat }}</p>
-        <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
+        <div class="pair">
+          <ClipCard :card="CLIPS.nuncaAprendemos" />
+          <NewsReel :cards="REELS.machines" :label="reelLabels.machines" />
+        </div>
+        <div class="pair">
+          <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
+          <div class="beat-text">
+            <p class="lead">{{ story.listos.rebuilt }}</p>
+            <figure class="units-figure units-figure--narrow">
+              <UnitGrid
+                shape="square"
+                :rows="story.listos.bridges.rows"
+                :unit="story.listos.bridges.unit"
+                :cols="17"
+              />
+              <figcaption>{{ story.listos.after1983 }}</figcaption>
+            </figure>
+            <figure class="units-figure units-figure--narrow">
+              <UnitGrid
+                shape="square"
+                :rows="story.listos.works.rows"
+                :unit="story.listos.works.unit"
+                :cols="20"
+              />
+              <figcaption>{{ story.listos.reconstruction }}</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="beat-text">
+            <p class="lead">{{ story.listos.alertIntro }}</p>
+            <ul class="checklist">
+              <li
+                v-for="part in story.listos.alert"
+                :key="part.id"
+                :class="part.ready ? 'is-ready' : 'is-missing'"
+              >
+                <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
+                {{ part.label }}:
+                <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
+              </li>
+            </ul>
+          </div>
+          <div class="beat-text">
+            <p class="lead">{{ story.listos.sat }}</p>
+            <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
+          </div>
+        </div>
         <ScoreRow :title="story.score.today" :labels="conditions" :states="scoredMarks" />
-        <div class="press-pair">
+        <div class="pair">
           <PaperCard :card="paperCard('elcomercio-2023-04-14-chilcal')" />
           <PaperCard :card="paperCard('apoyo-2026-piura-works')" />
         </div>
@@ -892,11 +930,13 @@ useSiteSeo({
 
     <section id="region" class="scene" aria-labelledby="region-title">
       <div class="beat">
-        <h2 id="region-title">
-          <span class="ask">{{ story.region.question }}</span>
-          <span class="answer">{{ regionAnswer }}</span>
-        </h2>
-        <p class="lead">{{ story.region.lead }}</p>
+        <div class="head">
+          <h2 id="region-title">
+            <span class="ask">{{ story.region.question }}</span>
+            <span class="answer">{{ regionAnswer }}</span>
+          </h2>
+          <p class="lead">{{ story.region.lead }}</p>
+        </div>
         <!-- Without JavaScript every region shows; the picker only narrows it to one. -->
         <label v-if="mounted" class="region-pick">
           <span>{{ story.region.pick }}</span>
@@ -959,16 +999,23 @@ useSiteSeo({
           <span class="ask">{{ story.cierre.question }}</span>
           <span class="answer">{{ story.cierre.answer }}</span>
         </h2>
-        <NewsReel slow :cards="REELS.lessons" :label="reelLabels.lessons" />
-        <p class="lead">{{ story.cierre.belaunde }}</p>
-        <p class="lead">{{ story.cierre.vecina }}</p>
-        <p class="lead">{{ story.cierre.neither }}</p>
-        <p class="lead">{{ story.cierre.un }}</p>
-        <PaperCard
-          :card="paperCard('glantz-2000-peru-lesson')"
-          :translation="story.cierre.lesson"
-          lang="en"
-        />
+        <div class="pair">
+          <NewsReel slow :cards="REELS.lessons" :label="reelLabels.lessons" />
+          <div class="beat-text">
+            <p class="lead">{{ story.cierre.belaunde }}</p>
+            <p class="lead">{{ story.cierre.vecina }}</p>
+            <p class="lead">{{ story.cierre.neither }}</p>
+          </div>
+        </div>
+        <div class="pair">
+          <p class="lead">{{ story.cierre.un }}</p>
+          <PaperCard
+            :card="paperCard('glantz-2000-peru-lesson')"
+            :translation="story.cierre.lesson"
+            lang="en"
+          />
+        </div>
+        <WallRows :years="WALL_YEARS" />
         <p class="lead">{{ story.cierre.sea(scoredMarks[0] === 'filled') }}</p>
         <p class="punch">
           {{ story.cierre.last }}
@@ -978,12 +1025,14 @@ useSiteSeo({
 
     <section id="hacer" class="scene" aria-labelledby="hacer-title">
       <div class="beat">
-        <h2 id="hacer-title">
-          <span class="ask">{{ story.hacer.question }}</span>
-          <span class="answer">{{ messages.page.actionTitle }}</span>
-        </h2>
-        <p v-if="actionLead" class="lead">{{ actionLead }}</p>
-        <p class="lead">{{ messages.page.notShown }}</p>
+        <div class="head">
+          <h2 id="hacer-title">
+            <span class="ask">{{ story.hacer.question }}</span>
+            <span class="answer">{{ messages.page.actionTitle }}</span>
+          </h2>
+          <p v-if="actionLead" class="lead">{{ actionLead }}</p>
+          <p class="lead">{{ messages.page.notShown }}</p>
+        </div>
         <div class="actions">
           <a :href="ENFEN_COMUNICADOS" target="_blank" rel="noopener">
             {{ messages.page.enfenLink }}<span class="sr-only">{{ messages.page.newTab }}</span>
@@ -1073,7 +1122,6 @@ p {
 .hero {
   padding-top: 0;
 }
-
 /* Press clippings, side by side, the second a beat after the first. */
 .clippings {
   display: grid;
@@ -1097,13 +1145,48 @@ p {
   }
 }
 .beat > * + *,
+.apertura-text > * + *,
+.hero-text > * + *,
 .beat-text > * + * {
   margin-top: var(--space-8);
 }
 .beat > .figure,
 .beat > .scrolly,
-.beat > .press-figure {
+.beat > .press-row {
   margin-top: var(--space-16);
+}
+.beat > .press-figure {
+  margin-top: var(--space-6);
+}
+
+/* A wide window sets each text beside what it talks about. */
+@media (min-width: 1000px) {
+  .split,
+  .head,
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8) var(--space-16);
+    align-items: center;
+  }
+  .head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .beat.split > *,
+  .head > *,
+  .pair > * {
+    margin-top: 0;
+  }
+}
+@media (max-width: 999px) {
+  .head > * + *,
+  .pair > * + * {
+    margin-top: var(--space-8);
+  }
 }
 
 /* Two voices: the reader's question in a light serif, the answer in a heavy grotesque. */
@@ -1151,10 +1234,6 @@ h2 .answer {
 .figure {
   min-width: 0;
 }
-/* Both days stay in one screen on a laptop: each map is close to square. */
-.figure--map {
-  max-width: 58rem;
-}
 
 /* History: the steps scroll past one chart. */
 .scrolly {
@@ -1163,7 +1242,7 @@ h2 .answer {
   gap: var(--space-12);
 }
 .scrolly-chart {
-  --timeline-aspect: 3 / 2;
+  --timeline-aspect: 2 / 1;
   position: sticky;
   top: var(--space-12);
   grid-column: 2;
@@ -1400,7 +1479,7 @@ h2 .answer {
   }
   .scrolly-chart {
     --timeline-aspect: 16 / 9;
-    --timeline-max-height: 32vh;
+    --timeline-max-height: 22vh;
     z-index: 2;
     top: 0;
     grid-column: 1;
@@ -1411,6 +1490,8 @@ h2 .answer {
   }
   .scrolly-steps {
     grid-row: 2;
+    /* Keeps the cards of a step under the chart they scroll past. */
+    isolation: isolate;
   }
 }
 @media (scripting: enabled) {

@@ -7,7 +7,17 @@ import posterWide from '~/assets/tv/wall-wide.jpg'
 import wallWide from '~/assets/tv/wall-wide.mp4'
 import { messages } from '~/messages'
 import { formatPublished } from '~/utils/format'
-import { lineAt, screenAt, WALL_FOOTAGE, WALL_STOPS, WALL_YEARS } from '~/utils/tvWall'
+import {
+  between,
+  EMPTY_CELLS,
+  lineAt,
+  place,
+  progressAt,
+  WALL_FOOTAGE,
+  WALL_STOPS,
+  WALL_YEARS,
+  type Pose,
+} from '~/utils/tvWall'
 
 /** What the first and the last screen say. Both show the whole wall. */
 interface WholeWall {
@@ -23,8 +33,12 @@ const props = defineProps<{
 
 const SCREENS = WALL_STOPS.length + 2
 const LAST = SCREENS - 1
-const OPENING_MS = 6000
-const TRAVEL_MS = 1000
+/** How long the opening shows the title alone before its squares speak in turn. */
+const TITLE_MS = 2500
+/** How fast the camera closes in on the reader's scroll: it smooths the steps of a mouse wheel. */
+const EASE_MS = 90
+/** How far from a stop, in screens, its clip still plays and its words still show in full. */
+const REACH = 0.3
 // Just inside the clip: a seek to the exact cut can land on the last frame of the clip before.
 const SEEK_IN = 0.01
 const TALL = '(max-width: 700px)'
@@ -33,240 +47,283 @@ const copy = messages.tvWall
 const root = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
 const view = ref<HTMLElement | null>(null)
+const world = ref<HTMLElement | null>(null)
 const mosaic = ref<HTMLElement | null>(null)
 const wall = ref<HTMLVideoElement | null>(null)
 const voice = ref<HTMLVideoElement | null>(null)
 
-// The server HTML is the poster, the first text and the open transcript. The tour starts on mount.
+// The server HTML is the poster, the first text and the open transcript.
 const live = ref(false)
 const screen = ref(0)
+/** The stop whose square speaks while the reader stays on the opening. */
+const turn = ref(0)
 const playing = ref(false)
 const sound = ref(false)
-const speaking = ref(false)
+const shown = ref(false)
+/** With sound on, a clip plays once and waits for a press. */
+const ended = ref(false)
 const second = ref(0)
-const camera = ref('none')
+const columns = ref(12)
+const preload = ref<'none' | 'auto'>('none')
 const wallSrc = ref<string>()
 
-const stop = computed(() => WALL_STOPS[screen.value - 1])
+const index = computed(() => (screen.value === 0 ? turn.value : screen.value - 1))
+const stop = computed(() => (screen.value === LAST ? undefined : WALL_STOPS[index.value]))
+const spoken = computed(() =>
+  stop.value ? lineAt(stop.value, second.value - stop.value.from) : '',
+)
 const whole = computed(() => (screen.value === 0 ? props.opening : props.closing))
-const line = computed(() =>
-  stop.value ? lineAt(stop.value, second.value - stop.value.from) : whole.value.text,
-)
+const isWhole = computed(() => screen.value === 0 || screen.value === LAST)
+const credited = computed(() => (screen.value > 0 || shown.value ? stop.value : undefined))
 const playLabel = computed(() =>
-  screen.value === LAST ? copy.replay : playing.value ? copy.pause : copy.play,
+  ended.value ? copy.replay : playing.value ? copy.pause : copy.play,
 )
-const when = (index: number) => {
-  const { card, place } = WALL_STOPS[index]!
-  return [formatPublished(card.published), place].filter(Boolean).join(', ')
+const square = computed(() => {
+  const { column, row } = place(stop.value?.cell ?? 0, columns.value)
+  const rows = columns.value === 12 ? 6 : 12
+  return {
+    '--column': column,
+    '--line': row,
+    // A lifted square grows toward the middle of the wall, so it never leaves it.
+    transformOrigin: `${(column / (columns.value - 1)) * 100}% ${(row / (rows - 1)) * 100}%`,
+  }
+})
+const when = (at: number) => {
+  const { card, place: town } = WALL_STOPS[at]!
+  return [formatPublished(card.published), town].filter(Boolean).join(', ')
 }
 
+/** Where the camera is, in screens from the opening. It follows the scroll and never sets it. */
+let at = 0
 let still = false
 let inView = false
-/** The camera has reached the stop, so its clip may show. */
-let arrived = false
-let byHand = false
-let plays = 0
-/** Where the tour itself scrolled to, so its own scroll event is not read as the reader's. */
-let expectedY = Number.NaN
-let timer: ReturnType<typeof setTimeout> | undefined
+let blocked = false
+let titleUntil = 0
+let last = 0
 let frame = 0
+let poses: Pose[] = []
+let center = { x: 0, y: 0 }
 let sight: IntersectionObserver | undefined
 let size: ResizeObserver | undefined
 let tall: MediaQueryList | undefined
 
-const active = () => playing.value && inView && !document.hidden
-const top = () => root.value!.getBoundingClientRect().top + window.scrollY
-const screenHeight = () => stage.value!.clientHeight || window.innerHeight
-const scrollToScreen = () => {
-  expectedY = Math.round(top() + screen.value * screenHeight())
-  window.scrollTo(0, expectedY)
-}
-const wait = (then: () => void, ms: number) => {
-  clearTimeout(timer)
-  timer = setTimeout(then, ms)
+const progress = () => {
+  const p = progressAt(
+    window.scrollY - (root.value!.getBoundingClientRect().top + window.scrollY),
+    stage.value!.clientHeight || window.innerHeight,
+    SCREENS,
+  )
+  return still ? Math.round(p) : p
 }
 
-/** Zooms the wall until the stop's square lies under the clip's frame. */
-const aim = () => {
+/** Measures where the camera stands at each screen: the whole wall, or one square framed. */
+const measure = () => {
+  const frameOf = view.value
   const grid = mosaic.value
-  const film = voice.value
-  if (!stop.value || !grid || !film) {
-    camera.value = 'none'
-    return
-  }
-  const columns = tall?.matches ? 6 : 12
-  const width = grid.offsetWidth / columns
-  const height = (width * 9) / 16
-  const zoom = film.offsetWidth / width
-  const x = film.offsetLeft - (grid.offsetLeft + width * (stop.value.cell % columns)) * zoom
-  const y =
-    film.offsetTop - (grid.offsetTop + height * Math.floor(stop.value.cell / columns)) * zoom
-  camera.value = `translate(${x}px, ${y}px) scale(${zoom})`
+  if (!frameOf || !grid) return
+  const { clientWidth: width, clientHeight: height } = frameOf
+  center = { x: width / 2, y: height / 2 }
+  const cell = grid.offsetWidth / columns.value || 1
+  const tallness = (cell * 9) / 16
+  const share = tall?.matches ? 1 : 0.8
+  const zoom = Math.max(1, Math.min(width * share, (height * 0.86 * 16) / 9) / cell)
+  const all: Pose = { ...center, zoom: 1 }
+  poses = [
+    all,
+    ...WALL_STOPS.map((item) => {
+      const { column, row } = place(item.cell, columns.value)
+      return {
+        x: grid.offsetLeft + cell * (column + 0.5),
+        y: grid.offsetTop + tallness * (row + 0.5),
+        zoom,
+      }
+    }),
+    all,
+  ]
+}
+const draw = () => {
+  const from = Math.min(LAST - 1, Math.floor(at))
+  const pose = between(poses[from]!, poses[from + 1]!, at - from)
+  const x = center.x - pose.x * pose.zoom
+  const y = center.y - pose.y * pose.zoom
+  world.value!.style.transform = `translate(${x}px, ${y}px) scale(${pose.zoom})`
+  const near = Math.log(pose.zoom) / Math.log(Math.max(poses[1]!.zoom, 1.01))
+  const away = Math.abs(at - Math.round(at))
+  stage.value!.style.setProperty('--near', near.toFixed(3))
+  stage.value!.style.setProperty('--text', Math.min(1, (0.5 - away) / (0.5 - REACH)).toFixed(3))
+  stage.value!.style.setProperty('--end', Math.max(0, 1 - (LAST - at) * 2).toFixed(3))
 }
 
 const speak = () => {
   const film = voice.value!
-  film.play().catch(() => {
-    // The browser refuses sound without a press. The clip then plays muted, with its text.
-    if (film.muted) return
+  film.play().catch((error: unknown) => {
+    // A pause or a seek also rejects. Only a refusal means the browser wants a press first.
+    if ((error as DOMException).name !== 'NotAllowedError') return
+    if (film.muted) {
+      blocked = true
+      return
+    }
     film.muted = true
     sound.value = false
-    film.play().catch(() => {})
   })
 }
 const rewind = () => {
-  voice.value!.currentTime = stop.value!.from + SEEK_IN
+  ended.value = false
+  if (!stop.value) return
+  second.value = stop.value.from
+  if (preload.value === 'auto') voice.value!.currentTime = stop.value.from + SEEK_IN
 }
-const arrive = () => {
-  arrived = true
-  if (active()) speak()
-}
-
-/** Plays the current screen while the reader can see it, and stops everything while they cannot. */
-const sync = () => {
-  clearTimeout(timer)
-  if (stop.value && !arrived) wait(arrive, still ? 0 : TRAVEL_MS)
-  if (!active()) {
-    wall.value!.pause()
-    voice.value!.pause()
-    return
-  }
-  wall.value!.play().catch(() => {})
-  if (stop.value && arrived) speak()
-  else if (screen.value === 0) wait(next, OPENING_MS)
-}
-
-const show = (index: number) => {
-  screen.value = index
-  arrived = false
-  plays = 0
-  speaking.value = false
+const enter = (to: number) => {
+  screen.value = to
+  shown.value = false
   voice.value!.pause()
-  if (stop.value) {
-    second.value = stop.value.from
+  rewind()
+}
+const finish = () => {
+  if (screen.value === 0) {
+    shown.value = false
+    turn.value = (turn.value + 1) % WALL_STOPS.length
+    // One round with sound is the whole tour. A muted one goes on behind the title.
+    if (sound.value && turn.value === 0) playing.value = false
+    rewind()
+  } else if (sound.value) {
+    ended.value = true
+  } else {
     rewind()
   }
-  aim()
-  sync()
-}
-function next() {
-  if (!active() || screen.value >= LAST) return
-  show(screen.value + 1)
-  scrollToScreen()
 }
 
-/** Follows the clip frame by frame: `timeupdate` comes too late to stop before the next clip. */
-const follow = () => {
-  frame = requestAnimationFrame(follow)
-  const film = voice.value
-  const now = stop.value
-  if (!film || !now || !arrived) return
+/** Keeps the film on the current stop. `timeupdate` comes too late to stop before the next clip. */
+const follow = (now: number, elapsed: number) => {
+  const film = voice.value!
+  const clip = stop.value
+  if (!clip) return
+  const here =
+    screen.value === 0 ? at < REACH && now >= titleUntil : Math.abs(at - screen.value) < REACH
   const time = film.currentTime
   // A server without byte ranges leaves the film on another channel's clip, which must never show
-  // under this credit. The wall stays and the text holds for as long as the clip would.
-  if (time < now.from - 0.1 || time > now.to + 0.1) {
-    speaking.value = false
-    if (film.seeking || film.paused) return
+  // under this credit. The wall stays and the words go on for as long as the clip would.
+  const inside = time >= clip.from - 0.1 && time <= clip.to + 0.1
+  if (!inside || film.readyState < 2) shown.value = false
+  else if (!film.seeking && (screen.value > 0 || here)) shown.value = true
+  if (screen.value === 0 && !here) shown.value = false
+  if (!playing.value || !here || ended.value || blocked) {
+    if (!film.paused) film.pause()
+    return
+  }
+  if (inside) {
+    if (film.paused) speak()
+    if (!film.seeking) second.value = time
+  } else if (!film.seeking) {
     film.pause()
-    wait(next, (now.to - now.from) * 1000)
+    second.value += elapsed / 1000
+  }
+  if (second.value >= clip.to - 0.06) finish()
+}
+
+const tick = (now: number) => {
+  frame = requestAnimationFrame(tick)
+  const elapsed = Math.min(100, now - last)
+  last = now
+  const target = progress()
+  // After a jump the camera shows the last leg of the way, not every stop between.
+  if (Math.abs(target - at) > 1.5) at = target - Math.sign(target - at)
+  at += (target - at) * (still ? 1 : 1 - Math.exp(-elapsed / EASE_MS))
+  if (Math.abs(target - at) < 0.001) at = target
+  draw()
+  if (Math.round(at) !== screen.value) enter(Math.round(at))
+  follow(now, elapsed)
+}
+
+/** Runs the wall only while the reader can see it. */
+const sync = () => {
+  cancelAnimationFrame(frame)
+  if (!inView || document.hidden) {
+    wall.value?.pause()
+    voice.value?.pause()
     return
   }
-  if (!film.seeking && film.readyState >= 2) speaking.value = true
-  if (film.paused) return
-  second.value = time
-  if (time < now.to - 0.06) return
-  plays += 1
-  // A reader who scrolled here gets the clip twice before the tour goes on.
-  if (byHand && plays < 2) return rewind()
-  byHand = false
-  film.pause()
-  next()
+  if (playing.value) wall.value!.play().catch(() => {})
+  else wall.value!.pause()
+  last = performance.now()
+  frame = requestAnimationFrame(tick)
 }
 
-const onScroll = () => {
-  if (Math.abs(window.scrollY - expectedY) < 4) return
-  expectedY = Number.NaN
-  const index = screenAt(window.scrollY - top(), screenHeight(), SCREENS)
-  if (index === screen.value) return
-  byHand = true
-  show(index)
+/** A press is the reader's leave to load the film, whatever their settings. */
+const press = () => {
+  blocked = false
+  titleUntil = 0
+  if (preload.value === 'auto') return
+  preload.value = 'auto'
+  rewind()
 }
-
 const toggle = () => {
-  if (screen.value === LAST) {
-    playing.value = true
-    show(0)
-    scrollToScreen()
-    return
-  }
-  playing.value = !playing.value
-  // A press asks for the clip now, not after the camera settles or the first text has held.
-  if (stop.value) arrived = true
+  press()
+  if (ended.value) rewind()
+  else playing.value = !playing.value
   sync()
-  if (screen.value === 0) next()
 }
 const toggleSound = () => {
+  press()
   const film = voice.value!
   sound.value = !sound.value
   film.muted = !sound.value
-  if (!sound.value) return
-  if (stop.value) {
-    rewind()
-    arrived = true
+  if (sound.value) {
     playing.value = true
-    sync()
-    return
+    rewind()
+    // Playing during the press is what lets the browser keep the sound on for the clips ahead.
+    if (stop.value) speak()
   }
-  // Playing during the press is what lets the browser keep the sound on for the clips ahead.
-  film
-    .play()
-    .then(() => {
-      if (!stop.value) film.pause()
-    })
-    .catch(() => {})
-  if (!playing.value || screen.value === LAST) toggle()
+  sync()
 }
 
 const pickWall = () => {
+  columns.value = tall?.matches ? 6 : 12
   wallSrc.value = tall?.matches ? wallTall : wallWide
   void nextTick(() => {
-    aim()
+    measure()
+    draw()
     sync()
   })
 }
 
 onMounted(() => {
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } }
+  const saving = Boolean(connection?.saveData)
   still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  playing.value = !still && !connection?.saveData
+  playing.value = !still && !saving
+  preload.value = saving ? 'none' : 'auto'
   live.value = true
+  titleUntil = performance.now() + TITLE_MS
   tall = window.matchMedia(TALL)
   tall.addEventListener('change', pickWall)
+  at = progress()
+  screen.value = Math.round(at)
+  measure()
+  draw()
+  rewind()
   pickWall()
   sight = new IntersectionObserver(
     ([entry]) => {
       if (!entry || entry.isIntersecting === inView) return
       inView = entry.isIntersecting
-      cancelAnimationFrame(frame)
-      if (inView) frame = requestAnimationFrame(follow)
       sync()
     },
     { threshold: 0.5 },
   )
   sight.observe(stage.value!)
-  size = new ResizeObserver(aim)
+  size = new ResizeObserver(() => {
+    measure()
+    draw()
+  })
   size.observe(view.value!)
-  window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('visibilitychange', sync)
-  onScroll()
 })
 onBeforeUnmount(() => {
-  clearTimeout(timer)
   cancelAnimationFrame(frame)
   sight?.disconnect()
   size?.disconnect()
   tall?.removeEventListener('change', pickWall)
-  window.removeEventListener('scroll', onScroll)
   document.removeEventListener('visibilitychange', sync)
 })
 </script>
@@ -275,8 +332,8 @@ onBeforeUnmount(() => {
   <section class="tv-wall" :aria-label="copy.label">
     <div ref="root" class="tour" :class="{ 'is-live': live }" :style="{ '--screens': SCREENS }">
       <div ref="stage" class="stage">
-        <div ref="view" class="view" :class="{ 'is-near': stop }">
-          <div class="world" :style="{ transform: camera }">
+        <div ref="view" class="view">
+          <div ref="world" class="world">
             <div class="years" aria-hidden="true">
               <span v-for="year in WALL_YEARS" :key="year">{{ year }}</span>
             </div>
@@ -287,6 +344,7 @@ onBeforeUnmount(() => {
               </picture>
               <video
                 ref="wall"
+                class="wall"
                 :src="wallSrc"
                 muted
                 loop
@@ -294,29 +352,48 @@ onBeforeUnmount(() => {
                 aria-hidden="true"
                 tabindex="-1"
               />
+              <div class="empty" aria-hidden="true">
+                <span
+                  v-for="cell in EMPTY_CELLS"
+                  :key="cell"
+                  :style="{
+                    '--column': place(cell, columns).column,
+                    '--line': place(cell, columns).row,
+                  }"
+                />
+              </div>
+              <div class="shade" />
+              <video
+                ref="voice"
+                class="voice"
+                :class="{ 'is-on': shown, 'is-lifted': shown && screen === 0 }"
+                :style="square"
+                :src="clips"
+                :preload="preload"
+                muted
+                playsinline
+                :aria-label="copy.label"
+              />
             </div>
           </div>
-          <div class="shade" />
-          <video
-            ref="voice"
-            class="voice"
-            :class="{ 'is-on': speaking }"
-            :src="clips"
-            :preload="playing ? 'auto' : 'none'"
-            muted
-            playsinline
-            :aria-label="copy.label"
-          />
         </div>
         <div class="panel">
-          <p class="line">{{ line }}</p>
+          <p class="line">
+            <template v-if="isWhole">
+              <span>{{ whole.text }}</span>
+              <span v-if="screen === 0" class="said">{{
+                shown ? `«${spoken}»` : live ? copy.hint : ''
+              }}</span>
+            </template>
+            <span v-else>{{ spoken }}</span>
+          </p>
           <div class="bar">
-            <p v-if="stop" class="credit">
-              <b>{{ when(screen - 1) }}</b>
+            <p v-if="credited" class="credit">
+              <b>{{ when(index) }}</b>
               <span
-                ><a :href="stop.card.href" target="_blank" rel="noopener"
-                  >{{ stop.source }}<span class="sr-only">{{ messages.page.newTab }}</span></a
-                ><template v-if="stop.note">, {{ stop.note }}</template></span
+                ><a :href="credited.card.href" target="_blank" rel="noopener"
+                  >{{ credited.source }}<span class="sr-only">{{ messages.page.newTab }}</span></a
+                ><template v-if="credited.note">, {{ credited.note }}</template></span
               >
             </p>
             <p v-else class="credit">{{ whole.credit }}</p>
@@ -341,12 +418,15 @@ onBeforeUnmount(() => {
     <details class="transcript" :open="!live">
       <summary>{{ copy.transcript }}</summary>
       <ol>
-        <li v-for="(item, index) in WALL_STOPS" :key="item.from">
+        <li v-for="(item, position) in WALL_STOPS" :key="item.from">
           <blockquote :cite="item.card.href">
             {{ item.lines.map(([, text]) => text).join(' ') }}
           </blockquote>
           <p>
-            <b>{{ when(index) }}.</b>&#32;<a :href="item.card.href" target="_blank" rel="noopener"
+            <b>{{ when(position) }}.</b>&#32;<a
+              :href="item.card.href"
+              target="_blank"
+              rel="noopener"
               >{{ item.source }}<span class="sr-only">{{ messages.page.newTab }}</span></a
             ><template v-if="item.note">, {{ item.note }}</template>
           </p>
@@ -358,10 +438,10 @@ onBeforeUnmount(() => {
           <b>{{ item.year }}</b
           >&#32;<span>{{ item.source }}</span
           >:
-          <template v-for="(video, position) in item.videos" :key="video"
-            ><template v-if="position">, </template
+          <template v-for="(video, order) in item.videos" :key="video"
+            ><template v-if="order">, </template
             ><a :href="`https://www.youtube.com/watch?v=${video}`" target="_blank" rel="noopener"
-              >{{ copy.video(position + 1, item.videos.length)
+              >{{ copy.video(order + 1, item.videos.length)
               }}<span class="sr-only">{{ messages.page.newTab }}</span></a
             ></template
           >
@@ -422,7 +502,7 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   transform-origin: 0 0;
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
 }
 .mosaic {
   position: absolute;
@@ -432,7 +512,7 @@ onBeforeUnmount(() => {
   height: var(--height);
 }
 .mosaic img,
-.mosaic video {
+.wall {
   position: absolute;
   inset: 0;
   display: block;
@@ -450,33 +530,43 @@ onBeforeUnmount(() => {
   font-size: calc(var(--cell) * 0.2);
   font-variant-numeric: tabular-nums;
   line-height: calc(var(--cell) * 9 / 16);
-  transition: opacity 400ms;
+  opacity: calc(1 - var(--near, 0) * 3);
 }
-.is-near .years {
-  opacity: 0;
+/* The squares still to be filmed: outlines that show when the camera pulls back at the end. */
+.empty {
+  opacity: var(--end, 0);
+}
+.empty span,
+.voice {
+  position: absolute;
+  top: calc(var(--cell) * 9 / 16 * var(--line));
+  left: calc(var(--cell) * var(--column));
+  width: var(--cell);
+  aspect-ratio: 16 / 9;
+}
+.empty span {
+  border: 1px dashed var(--on-screen-muted);
 }
 .shade {
   position: absolute;
   inset: 0;
   background: var(--screen);
-  opacity: 0;
-  transition: opacity 1s;
+  opacity: calc(var(--near, 0) * 0.6);
   pointer-events: none;
 }
-.is-near .shade {
-  opacity: 0.72;
-}
+/* The clip lies on its own square inside the wall, so the camera carries both. */
 .voice {
-  position: absolute;
-  inset: 0;
-  width: min(100cqw, 92cqh * 16 / 9);
-  aspect-ratio: 16 / 9;
-  margin: auto;
   opacity: 0;
-  transition: opacity 250ms;
+  transition:
+    opacity 200ms,
+    scale 300ms ease-out;
 }
 .voice.is-on {
   opacity: 1;
+}
+.voice.is-lifted {
+  scale: 3;
+  outline: 1px solid var(--on-screen);
 }
 .panel {
   display: grid;
@@ -488,13 +578,20 @@ onBeforeUnmount(() => {
   display: grid;
   align-content: center;
   width: min(100%, 46rem);
-  min-height: 5em;
+  gap: var(--space-2);
+  min-height: 6em;
   margin: 0;
   font-size: clamp(1.3125rem, 2.3vw, 1.75rem);
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
+  opacity: var(--text, 1);
+}
+.said {
+  color: var(--on-screen-muted);
+  font-size: var(--text-body);
+  font-weight: 400;
 }
 .bar {
   display: flex;
@@ -512,6 +609,7 @@ onBeforeUnmount(() => {
   margin: 0;
   color: var(--on-screen-muted);
   font-size: var(--text-meta);
+  opacity: var(--text, 1);
 }
 b {
   color: var(--on-screen);
@@ -594,9 +692,6 @@ blockquote {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .world,
-  .years,
-  .shade,
   .voice {
     transition: none;
   }
