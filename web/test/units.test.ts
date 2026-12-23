@@ -49,9 +49,6 @@ describe('history units', () => {
     const rain = historia.rain1983.texts.join(' ')
     for (const bar of historia.rain1983.bars) expect(rain).toContain(formatCount(bar.value))
     for (const row of historia.dead1983.rows) expect(row.text).toContain(formatCount(row.count))
-    const river = historia.river.texts.join(' ')
-    for (const bar of historia.river.bars) expect(river).toContain(formatCount(bar.value))
-    expect(river).toContain(formatCount(historia.river.line.value))
   })
 })
 
@@ -88,7 +85,14 @@ describe('UnitGrid', () => {
 describe('ScaleBars', () => {
   it('sizes every bar on one scale and marks the line', () => {
     const wrapper = mount(ScaleBars, {
-      props: { bars: historia.river.bars, unit: historia.river.unit, lines: [historia.river.line] },
+      props: {
+        bars: [
+          { id: '1983', label: '1983', value: 3200 },
+          { id: '1998', label: '1998', value: 4424 },
+        ],
+        unit: 'm³/s',
+        lines: [{ value: 2300, label: 'puentes cerrados' }],
+      },
     })
     const fills = wrapper.findAll('.fill').map((fill) => fill.attributes('style'))
     expect(fills).toEqual(['width: 72.33%;', 'width: 100.00%;'])

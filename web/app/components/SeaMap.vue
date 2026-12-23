@@ -372,7 +372,15 @@ const legend = computed(() => {
   left: 50%;
   color: var(--on-deep);
 }
+/* Two maps are read against each other, so both fit one screen: side by side, or stacked on a
+   phone. */
+.sea-panel:not(:only-child) {
+  max-width: calc((100vh - 18rem) * 0.9);
+}
 @media (max-width: 520px) {
+  .sea-panel:not(:only-child) {
+    max-width: calc((100vh - 23rem) * 0.45);
+  }
   .place {
     font-size: 0.6875rem;
   }

@@ -3061,6 +3061,114 @@ locator = "El Comercio, \"Historia de un Meganiño: 40 años de lecciones no apr
 quote = "Desde el 83 vivimos esto aquí."
 
 [[claim]]
+id = "ciudadycampo-1925-corriente"
+claim_es = "La revista limeña Ciudad y Campo y Caminos escribió en 1925 que los hombres de ciencia atribuían esas lluvias a «la invasión de la corriente del Niño», que elevaba la temperatura y traía más evaporación y lluvia."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://commons.wikimedia.org/wiki/File:Ciudad_y_campo_y_caminos_(6-15)_(v2AoAQAAMAAJ).pdf"
+locator = "Ciudad y Campo y Caminos (Lima), no. 6, March-April 1925, p. 6 (PDF p. 15), \"La Reciente Catástrofe Habida en el País\", column 3, paragraph beginning \"Estos cataclismos\"; transcribed from the page image, the date is on the cover of the issue"
+quote = "este fenómeno obedece a una causa que los hombres de ciencia creen haber descubierto, al atribuirlo a la invasión de la corriente del Niño a latitudes más australes que el de sus límites habituales, interponiéndose entre la costa del Perú y la corriente Humboldt, ocasionando un notable cambio atmosférico, elevando la temperatura, y consiguiendo mayor evaporación y precipitación"
+outlet = "Ciudad y Campo y Caminos"
+published = "1925"
+lift = "la invasión de la corriente del Niño"
+
+[[claim]]
+id = "ciudadycampo-1925-leccion"
+claim_es = "En 1925, la revista Ciudad y Campo y Caminos ya pedía que el desastre sirviera de «útil y benéfica lección para prevenir en el futuro»."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://commons.wikimedia.org/wiki/File:Ciudad_y_campo_y_caminos_(6-15)_(v2AoAQAAMAAJ).pdf"
+locator = "Ciudad y Campo y Caminos (Lima), no. 6, March-April 1925, p. 6 (PDF p. 15), \"La Reciente Catástrofe Habida en el País\", column 3, paragraph beginning \"Estos cataclismos\"; transcribed from the page image, the date is on the cover of the issue"
+quote = "Estos cataclismos, deben servirnos de útil y benéfica lección para prevenir en el futuro, hasta donde sea posible, las consecuencias funestas de estos huaicos que suelen producirse en forma periódica en la costa del Perú."
+outlet = "Ciudad y Campo y Caminos"
+published = "1925"
+lift = "útil y benéfica lección para prevenir en el futuro"
+
+[[claim]]
+id = "eltiempo-1983-02-06-desbordes"
+claim_es = "El 6 de febrero de 1983, la portada de El Tiempo, de Piura, decía «14 muertos por lluvias y desbordes» y «No se hizo dique de defensa»."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.udep.edu.pe/hoy/2014/04/tesista-analizo-la-cobertura-fotografica-de-el-nino-en-piura-2/"
+locator = "El Tiempo (Piura), front page of Sunday 6 February 1983, photographed from the bound volume and published by the Universidad de Piura; transcribed from the image, whose smudged last digit of the year the caption confirms"
+quote = "14 muertos por lluvias y desbordes"
+outlet = "El Tiempo"
+published = "1983-02-06"
+lift = "14 muertos por lluvias y desbordes"
+
+[[claim.source]]
+ref = "https://www.udep.edu.pe/hoy/2014/04/tesista-analizo-la-cobertura-fotografica-de-el-nino-en-piura-2/"
+locator = "The same front page, lower headline; transcribed from the image"
+quote = "NO SE HIZO DIQUE DE DEFENSA"
+
+[[claim]]
+id = "elcomercio-2017-03-16-desborda"
+claim_es = "El 16 de marzo de 2017, El Comercio abrió su portada con «El Perú se desborda»."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://es.kiosko.net/pe/2017-03-16/np/pe_comercio.html"
+locator = "El Comercio, front page of Thursday 16 March 2017, main headline, under the tag \"El Niño costero\"; transcribed from the image"
+quote = "El Perú se desborda"
+outlet = "El Comercio"
+published = "2017-03-16"
+lift = "El Perú se desborda"
+
+[[claim]]
+id = "elcomercio-2017-03-26-factura"
+claim_es = "El 26 de marzo de 2017, El Comercio llevó a su portada una frase de Martín Vizcarra, entonces primer vicepresidente: «Ahora vamos a pagar la factura por no prevenir»."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://es.kiosko.net/pe/2017-03-26/np/pe_comercio.html"
+locator = "El Comercio, front page of Sunday 26 March 2017, headline under \"MARTÍN VIZCARRA CORNEJO, PRIMER VICEPRESIDENTE DE LA REPÚBLICA Y MINISTRO DE TRANSPORTES Y COMUNICACIONES\"; transcribed from the image"
+quote = "Ahora vamos a pagar la factura por no prevenir"
+outlet = "El Comercio"
+published = "2017-03-26"
+lift = "Ahora vamos a pagar la factura por no prevenir"
+
+[[claim]]
+id = "elcomercio-2023-03-11-emergencia"
+claim_es = "El 11 de marzo de 2023, El Comercio tituló «Emergencia por lluvias». Senamhi esperaba aguaceros inusuales en Lima por el ciclón Yaku."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://es.kiosko.net/pe/2023-03-11/np/pe_comercio.html"
+locator = "El Comercio, front page of Saturday 11 March 2023, main headline; transcribed from the image"
+quote = "Emergencia por lluvias"
+outlet = "El Comercio"
+published = "2023-03-11"
+lift = "Emergencia por lluvias"
+
+[[claim.source]]
+ref = "https://es.kiosko.net/pe/2023-03-11/np/pe_comercio.html"
+locator = "The same front page, second column under the headline, beginning \"En la capital\"; transcribed from the image"
+quote = "Senamhi prevé inusuales aguaceros debido al ciclón Yaku."
+
+[[claim]]
+id = "elcomercio-2026-12-15-lima"
+claim_es = "El 15 de diciembre de 2026, El Comercio tituló en su portada: «Gobierno alerta que Lima corre el mayor riesgo ante El Niño»."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://es.kiosko.net/pe/2026-12-15/np/pe_comercio.html"
+locator = "El Comercio, front page of Tuesday 15 December 2026, main headline; transcribed from the image"
+quote = "Gobierno alerta que Lima corre el mayor riesgo ante El Niño"
+outlet = "El Comercio"
+published = "2026-12-15"
+lift = "Gobierno alerta que Lima corre el mayor riesgo ante El Niño"
+
+[[claim]]
 id = "tv-elcomercio-2023-lima-drenaje"
 claim_es = "Lima sigue siendo una ciudad sin drenaje para la lluvia."
 status = "verified"
@@ -3179,3 +3287,164 @@ quote = "The ENSO cycle must be considered by policy makers as a recurrent event
 outlet = "PNUMA"
 published = "2000-10"
 lift = "The ENSO cycle must be considered by policy makers as a recurrent event in national planning"
+
+[[claim]]
+id = "tv-piura-1983-prever"
+claim_es = "En mayo de 1983, con lluvia todas las noches, Piura evacuaba y reubicaba a las familias inundadas."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=g0xIupGmbiY&t=69"
+locator = "Fenómeno de El Niño 1983 - Destrucción de Piura, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-10-22, [01:09]; dated \"Mayo 1983\" on screen; the speaker is not named; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Desgraciadamente, en Piura no ha habido un asentamiento ni una habilitación urbana que nos permita, pues, haber previsto estos problemas"
+outlet = "Archivo de TV de Piura"
+published = "1983-05"
+lift = "haber previsto estos problemas"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=g0xIupGmbiY&t=30"
+locator = "The same recording, [00:30] to [01:08]; quote from YouTube's automatic Spanish captions"
+quote = "todas las noches llueve […] Muchas de estas familias han evacuado ya a zonas altas y otras las hemos reubicado en una zona que no reviste estos problemas"
+
+[[claim]]
+id = "tv-ap-1998-quebro"
+claim_es = "En 1998, la lluvia dejó en el desierto de Sechura un lago de 80 por 40 km. Los agricultores que perdieron sus cultivos se pusieron a pescar en él."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=61VwqwFCox4&t=133"
+locator = "PERU: EL NINO WEATHER PHENOMENON CAUSES TORRENTIAL RAIN, AP Archive, YouTube, story of 29 August 1998, uploaded 2015-07-21, [02:13]; the speaker, on a boat, is not named with certainty; words from a speech recognizer (faster-whisper), compared with YouTube's automatic Spanish captions"
+quote = "el niño vino, nos quebró todo, como se dice. Nos quitó irrigaciones, canaletas, chacras que lo destruyó, casas"
+outlet = "AP"
+published = "1998-08"
+lift = "nos quebró todo"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=61VwqwFCox4"
+locator = "The same video, AP's own story text in its description"
+quote = "The farmers of this region, left destitute by the rains, have turned to fishing in a bid to survive. […] a lake that spans 80 kilometres (50 miles) by 40 kilometres (25 miles)"
+
+[[claim]]
+id = "tv-dw-2017-lodo"
+claim_es = "Evangelina Chamorro Díaz tenía 32 años. Un huaico la arrastró por un cauce que casi siempre está seco, en la costa de Lima, y sobrevivió."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=YFuK5GG1v7s"
+locator = "La mujer que salió del lodo, DW Español, YouTube, uploaded 2017-03-17, [00:00]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Esta mujer, emergiendo del lodo, se convirtió en el símbolo del drama que vive Perú"
+outlet = "DW"
+published = "2017-03-17"
+lift = "emergiendo del lodo"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=YFuK5GG1v7s&t=6"
+locator = "The same report, [00:06]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Evangelina Chamorro Díaz, de 32 años, sobrevivió milagrosamente. Fue arrastrada […] por un cauce normalmente seco en las costas del Pacífico. En Lima"
+
+[[claim]]
+id = "tv-latina-2017-combustible"
+claim_es = "En marzo de 2017, después de una noche de lluvia, la urbanización Ignacio Merino de Piura amaneció inundada."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=AvK4eKeKFmE&t=82"
+locator = "Miles de casas están bajo el agua en Piura, Latina Noticias, YouTube, uploaded 2017-03-22, [01:22]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "tres motobombas, pero que no están funcionando porque no tiene combustible, la municipalidad le sacó el combustible días previos sin saber que llovería anoche"
+outlet = "Latina Noticias"
+published = "2017-03-22"
+lift = "no tiene combustible"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=AvK4eKeKFmE"
+locator = "The same report, [00:00]; quote from YouTube's automatic Spanish captions"
+quote = "el nivel del agua al que ha llegado aquí la Urbanización Ignacio Merino en la segunda etapa debido a las Fuertes lluvias que azotaron la ciudad de piura anoche"
+
+[[claim]]
+id = "tv-panorama-2023-solucion"
+claim_es = "En marzo de 2023, el ciclón Yaku volvió a inundar la costa."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=ZfZV0AQNwXo&t=33"
+locator = "El despiadado Yaku inunda la costa del país, Panorama, YouTube, uploaded 2023-03-13, [00:33]; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "el problema podría agravarse porque ningún gobierno ha podido hasta el momento ofrecer una solución integral"
+outlet = "Panorama"
+published = "2023-03-13"
+lift = "ningún gobierno ha podido"
+
+[[claim]]
+id = "tv-tvperu-2026-estudio"
+claim_es = "En octubre de 2026, el premier Luis Galarreta habló en Tumbes del drenaje pluvial de la ciudad."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=aMas4WoKwi8&t=267"
+locator = "Premier Galarreta supervisa prevención en Tumbes y anuncia prioridad para obras de drenaje pluvial, TVPerú Noticias, YouTube, uploaded 2026-10-29, [04:27]; repeated words left out; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Primero que es una vergüenza que después de seis años recién termine un estudio, ¿no? O sea, seis años para un estudio, eso es inaceptable"
+outlet = "TV Perú"
+published = "2026-10-29"
+lift = "seis años para un estudio"
+
+[[claim]]
+id = "tv-ap-2026-tumbes-lluvias"
+claim_es = "El 2 de noviembre de 2026, el río Zarumilla se desbordó y entró a las casas del asentamiento Puerto Perú, en Tumbes. José Alfredo Valiente vive ahí."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=SyyISD13Quc&t=6"
+locator = "Settlement in northern Peru floods after heavy rains during El Niño climate event, AP Archive, YouTube, filmed 2 November 2026, uploaded 2026-11-08, [00:06]; quote from YouTube's automatic Spanish captions; faster-whisper hears 'recientemente comenzando la lluvia'; AP's subtitle, 'the rains have only just begun', settles the sense"
+quote = "Tantas cosas perdidas en estos momentos y recién estamos comenzando las lluvias"
+outlet = "AP"
+published = "2026-11-02"
+lift = "recién estamos comenzando las lluvias"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=SyyISD13Quc"
+locator = "The same video, AP's own story text in its description"
+quote = "Dozens of families in the Puerto Perú settlement in northern Peru lost their belongings to flooding after the Zarumilla River overflowed on Monday."
+
+[[claim]]
+id = "tv-elcomercio-2026-succion"
+claim_es = "El 10 de diciembre de 2026 cayeron 55,4 mm de lluvia en una hora en Castilla, Piura. Esa noche habló el ministro de Defensa, Rafael Belaúnde."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=vYMXUNxyWzQ&t=51"
+locator = "Piura: así fue la tormenta eléctrica que dejó a Sullana y Castilla bajo el agua, Diario El Comercio, YouTube, uploaded 2026-12-11, [00:51]; the clip goes on for a few words the recognizers do not agree on; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "lo que ocurre es que llueve, pues, a una capacidad mayor a la capacidad de succión"
+outlet = "El Comercio"
+published = "2026-12-11"
+lift = "una capacidad mayor a la capacidad de succión"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=vYMXUNxyWzQ"
+locator = "The same video, its description; the narration dates the storm to Thursday 10 December, [00:00]"
+quote = "Según el Senamhi, Castilla registró 55,4 milímetros de lluvia en apenas una hora."
+
+[[claim]]
+id = "tv-latina-2026-silbato"
+claim_es = "En la avenida 28 de Julio de Chosica, inundada en 1983, los vecinos llevan tres meses organizándose con brigadistas que vivieron ese año."
+status = "verified"
+date_checked = "2026-12-23"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=51cXMvxm9zU&t=176"
+locator = "\"Se vinieron casas abajo en el '83\": Vecinos de Lurigancho-Chosica se preparan ante El Niño, Latina Noticias, YouTube, uploaded 2026-12-15, [02:56]; she blows a whistle between the two sentences; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Sonar tres veces, ¿no? Tres veces fuerte y con el megáfono avisar que el río se está desbordando"
+outlet = "Latina Noticias"
+published = "2026-12-15"
+lift = "avisar que el río se está desbordando"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=51cXMvxm9zU"
+locator = "The same video, its description"
+quote = "vecinos de la avenida 28 de Julio , concurrida zona comercial de Lurigancho-Chosica, vienen organizándose desde hace tres meses con el apoyo de brigadistas locales que vivieron en carne propia la tragedia de 1983, cuando el desborde del río Rímac inundó por completo el sector"

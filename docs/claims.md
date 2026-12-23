@@ -46,7 +46,7 @@ and a repeated `id`, is an error when the registry is read.
 ### Paper cards
 
 A press source can carry a paper card: the outlet, the date and the phrase the
-site prints when it quotes that source. Three optional fields on a `[[claim.source]]` entry define it.
+site quotes from that source. Three optional fields on a `[[claim.source]]` entry define it.
 
 | Field       | Rule                                                                                                     |
 | ----------- | -------------------------------------------------------------------------------------------------------- |

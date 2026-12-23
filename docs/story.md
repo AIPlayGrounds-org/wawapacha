@@ -2,10 +2,10 @@
 
 The home page answers one question: how worried should the coast be about this
 Niño. It opens on what the press said, then answers in short beats. Each beat
-opens with the question a reader would ask and answers it in the heading. One
-chart or one line of evidence follows. What the press and officials said sits on
-paper cards; what the measurements say sits on the scene's ground. The page does
-not show everything the project knows. Sources, chart method and limits belong
+opens with the question a reader would ask and answers it in the heading. The
+evidence follows, one piece per screen: a chart, a television clip or a scanned
+newspaper page. Television and the press tell what happened; the measurements
+say how much. The page does not show everything the project knows. Sources, chart method and limits belong
 to `/metodologia`, "Cómo lo sabemos".
 
 ## How a beat is built
@@ -14,7 +14,11 @@ A beat has three parts, in this order:
 
 1. The question, in the reader's words.
 2. The answer, as a sentence built from the data at build time.
-3. One chart, or one sentence with its official source.
+3. The evidence, one idea per screen. A sentence shares a screen with a chart, a
+   clip or a page only when it says what the reader is looking at: who speaks,
+   where and when.
+
+A screen that needs a second idea is two screens.
 
 Answers fall back to a neutral sentence when their dataset is empty. Copy taken
 from an ENFEN communiqué is keyed to that communiqué's number and year in
@@ -26,16 +30,13 @@ communiqué's forecast as the current one.
 
 Three conditions frame the story: the sea passes 26 °C, it does so in summer,
 and it meets a country that is not ready. A row of three marks, `ScoreRow`,
-scores them wherever the page judges an event:
+carries them:
 
 - The frame, in the beat on why Lima stays dry, with no state.
-- Each history step. 1982-83 and 2017 fill all three. 1997-98 fills the sea and
-  the summer and half the third, because the country mobilised,
-  [glantz-2000-peru-mobilised](../evidence/claims.toml).
-- Today, built from the data. The sea mark fills above 26 °C. The summer mark
-  waits, dashed, until a week from December to March passes 26 °C, and turns
-  empty in April if none did. The third mark is "?" in history, where the page
-  says the readiness beat answers it, and half there and in the closing.
+- Today, at the end of the readiness beat, built from the data. The sea mark
+  fills above 26 °C. The summer mark waits, dashed, until a week from December
+  to March passes 26 °C, and turns empty in April if none did. The third mark is
+  half, [apoyo-2026-readiness](../evidence/claims.toml).
 - Each region, against its own rows: the sea anomaly above 2 °C, the river above
   its lowest official threshold, and the rain above normal. A region with no
   threshold to cite gets "?" and says why.
@@ -62,23 +63,20 @@ how fresh the story is.
 
 ## Threads and hand-offs
 
-Six threads run through the page, so the beats read as one story and not as
-chapters: «Nadie lo esperaba», the river against the wall, the drain that never
-comes, «Envíen motobombas», on the roof and «Otra vez». A thread is marked on a
-clip card, as its glyph and name, the first time it appears in a beat.
-`marked()` in `web/app/utils/reels.ts` attaches each mark; paper cards carry
-none.
+Five threads run through the page, so the beats read as one story: «Nadie lo
+esperaba», the river against the wall, the drain that never comes, «Envíen
+motobombas» and «Otra vez». A thread is marked on a clip card, as its glyph and
+name, the first time it appears in a block. `marked()` in
+`web/app/utils/clips.ts` attaches each mark; printed pages carry none.
 
 The drain thread collects instead, because the opening wall already plays its
-clips. In the 2017 step the 1983, 1997 and 2017 drain words stack into a column.
-In the readiness beat the full column runs from 1983 to 2026. Each row is the
-wall square of the broadcast, the year of a drain card and words lifted verbatim
-from that card's lift. A source with no square on the wall leaves the box empty.
+clips. In the readiness beat its words of 1983, 1997, 2017 and 2026 stack into a
+column. Each row is the wall square of the broadcast, the year of a drain card
+and words lifted verbatim from that card's lift.
 
 The wall itself is the other thing that carries through. Its rows return at the
-start of each history step, with the years that step talks about; over the 2017
-and 2026 charts of the words and the water; and whole at the close, with the empty
-squares of 2026 outlined.
+start of each history step, with the years that step talks about, and whole at
+the close, with the empty squares of 2026 outlined.
 
 A beat ends on its evidence, not on a sentence that announces the next one: the
 next question opens itself. Only the history steps keep a hand-off, because they
@@ -88,7 +86,7 @@ with a number or a name, not aphorisms.
 ## Opening: ¿Qué tanto hay que preocuparse?
 
 The page opens on a wall of television, 72 squares with one row per year from
-1983 to 2026. The last row is almost empty, because this season is still to be
+1983 to 2026. The last squares are empty, because this season is still to be
 filmed. It is a one-minute interactive video that plays by itself. It goes in to
 seven clips, one after another, that argue about one thing, the water that has
 nowhere to go: the sewers that failed in 1983,
@@ -104,10 +102,10 @@ and this week's sea temperature. `web/app/utils/tvWall.ts` holds the stops,
 their lines and every video the squares come from.
 
 Under the wall the text names a Panamericana headline,
-[panamericana-2026-09-16-devastador](../evidence/claims.toml), and two paper
-cards fall in: the APOYO trajectory,
-[apoyo-2026-trajectory](../evidence/claims.toml), and the Tumbes river past its
-orange threshold, [infobae-2026-11-17-tumbes](../evidence/claims.toml). The text
+[panamericana-2026-09-16-devastador](../evidence/claims.toml), the APOYO
+trajectory, [apoyo-2026-trajectory](../evidence/claims.toml), and the Tumbes
+river past its orange threshold,
+[infobae-2026-11-17-tumbes](../evidence/claims.toml), each linked. The text
 names the channel as the author of the headline, not ENFEN: no 2026 ENFEN
 communiqué says "devastador". The page heading is the question, and under it a
 line says the date of the newest data and communiqué behind the story. The beat
@@ -148,45 +146,53 @@ The answer is that the sea is cold. The lead quotes an IGP physicist:
 [igp-woodman-2014-season](../evidence/claims.toml). The season chart returns
 with the 26 °C line, and the normal brightens only where it reaches the line.
 Its summary names the months a normal year passes 26 °C and the month this
-season did. A 1925 press quote,
-[elcomercio-1925-alisio](../evidence/claims.toml), sits on its paper card and
-shows that the explanation of the time left the sea out. The beat ends on the
-three conditions, their unscored marks, and the punch line: in the summer of
-1983 all three came together.
+season did. A magazine page of 1925 shows that the press already blamed the Niño
+current, [ciudadycampo-1925-corriente](../evidence/claims.toml). The beat ends
+on the three conditions, their unscored marks, and the punch line: in the summer
+of 1983 all three came together.
 
 ## ¿Es como 1983, 1998 o 2017?
 
-The timeline stays on screen while four steps scroll past it: 1982-83, 1997-98,
-2017 and the latest month. Each step brings its mark forward and says what the
-index does not: what happened on land. Each step ends on its score.
+The timeline draws the index from 1950 to today with its three past peaks. Four
+chapters follow: 1982-83, 1997-98, 2017 and the latest month. A chapter opens on
+its year, its rows of the wall and the peak of the index. Then television and the
+press show what the index cannot: what happened on land.
 
-The 1982-83 step draws the rain of 1983 in Piura beside a normal year on one
-scale, 2 400 mm against 60,
-[igp-woodman-2014-piura-1983](../evidence/claims.toml). It then asks how many
-died and answers with two counts, one dot per person: 512 by the government in
-July 1983, [elperuano-2023-1983-cronica](../evidence/claims.toml), and 380 by a
-preliminary PAHO table, [impact-1983-paho-deaths](../evidence/claims.toml),
-drawn muted. The two counts stay side by side; the page does not pick one.
+1982-83 opens with the forecast that failed,
+[tv-1983-film-pronostico](../evidence/claims.toml), and the front page that
+counts its dead, [eltiempo-1983-02-06-desbordes](../evidence/claims.toml). It
+draws the rain of 1983 in Piura beside a normal year on one scale, 2 400 mm
+against 60, [igp-woodman-2014-piura-1983](../evidence/claims.toml), and goes to
+the flooded city, [tv-piura-1983-prever](../evidence/claims.toml). It then asks
+how many died and answers with two counts, one dot per person: 512 by the
+government in July 1983,
+[elperuano-2023-1983-cronica](../evidence/claims.toml), and 380 by a preliminary
+PAHO table, [impact-1983-paho-deaths](../evidence/claims.toml), drawn muted. The
+two counts stay side by side; the page does not pick one.
 
-The 1997-98 step opens in July 1997: the sea was already 4 °C above normal,
-[igp-woodman-1997-4c](../evidence/claims.toml), and the IGP wrote that it was
-«lejos» of 1983, [igp-woodman-1997-lejos](../evidence/claims.toml), on a paper
-card. Below it, 1997-98 is drawn over 1982-83 month by month, with a pin on July
-1997, so the reader sees how soon the forecast was overtaken. The step then says
-how high 1983 went and compares the damage of the two great events,
-[impact-8283-9798-caf-comparison](../evidence/claims.toml), and draws the Piura
-river's peak flow in each, 3 200 and 4 424 m³/s,
-[uni-sanchez-piura-1983](../evidence/claims.toml) and
-[uni-sanchez-piura-1998](../evidence/claims.toml), against the 2 300 m³/s at
-which the bridges closed, [tv-america-1998-03-16-2300](../evidence/claims.toml).
-A UN agencies' report says the country mobilised before the peak,
-[glantz-2000-peru-mobilised](../evidence/claims.toml), so the third condition
-was met only by half. The 2017 step draws 2016-17 over 1982-83 the same way and
-says the share: 2017's peak was under a third of 1983's. The page says "menos de
-un tercio" only while the data makes it true. It then shows that the low index
-came with heavy damage: [impact-2017-people](../evidence/claims.toml). The beat
-ends on the number the reader should keep: the lowest of the three peaks,
-2017's, left 159 dead.
+1997-98 opens in Tumbes, where the pumps do not come,
+[tv-latina-1997-drenes](../evidence/claims.toml). In July 1997 the IGP wrote that
+the event was «lejos» of 1983,
+[igp-woodman-1997-lejos](../evidence/claims.toml). Under those words 1997-98 is
+drawn over 1982-83 month by month, with a pin on July 1997, so the reader sees
+how soon the forecast was overtaken. The Piura river takes its bridge,
+[tv-america-1998-03-12-historia](../evidence/claims.toml), and farmers who lost
+their crops fish on the lake the rain left in the desert,
+[tv-ap-1998-quebro](../evidence/claims.toml).
+
+2017 is drawn over 1982-83 the same way, with its share: 2017's peak was under a
+third of 1983's. The page says "menos de un tercio" only while the data makes it
+true. Then comes the damage: the woman who walked out of the mud,
+[tv-dw-2017-lodo](../evidence/claims.toml), the front page of 16 March,
+[elcomercio-2017-03-16-desborda](../evidence/claims.toml), the pumps without
+fuel, [tv-latina-2017-combustible](../evidence/claims.toml), and the bill for not
+preventing, [elcomercio-2017-03-26-factura](../evidence/claims.toml). The chapter
+ends on the number the reader should keep: the lowest of the three peaks, 2017's,
+left 159 dead, [impact-2017-people](../evidence/claims.toml).
+
+Today opens on the Tumbes river past its red threshold in February and goes to a
+house the Zarumilla river flooded in November,
+[tv-ap-2026-tumbes-lluvias](../evidence/claims.toml).
 
 ## Si los Niños se pronostican, ¿por qué siempre nos sorprenden?
 
@@ -210,24 +216,18 @@ above the line, or a death count at its cut date, below it:
 Each step leads with the sea and its normal that week. The beat then says that
 in ENFEN's scale débil and moderada describe how warm the sea gets, and lands
 the punch line: the word came after the water. The ranking,
-[impact-2017-plain](../evidence/claims.toml), and the reason not to believe,
-[bausate-2017-2015-prevention](../evidence/claims.toml) and
-[ramirez-2017-credibility](../evidence/claims.toml), follow.
+[impact-2017-plain](../evidence/claims.toml), sits under it.
 
-A turn line opens 2026: the words came before the water. A second chart runs
-January to September 2026. ENFEN's words climb from débil to fuerte and
+A second chart runs January to September 2026, and its first step says the turn:
+the words came before the water. ENFEN's words climb from débil to fuerte and
 extraordinaria, from one claim with three cards,
-[enfen-2026-coast-magnitude-wording](../evidence/claims.toml). Between them,
-television and Andina raise the alarm in February,
-[tv-tvperu-2026-02-16-inminente](../evidence/claims.toml),
-[andina-2026-02-19-tumbes-rojo](../evidence/claims.toml) and
-[tv-rpp-2026-02-24-alerta](../evidence/claims.toml). The last step pairs the
+[enfen-2026-coast-magnitude-wording](../evidence/claims.toml). Between them the
+Tumbes river reaches its red threshold,
+[andina-2026-02-19-tumbes-rojo](../evidence/claims.toml). The last steps pair the
 Panamericana headline,
 [panamericana-2026-09-16-devastador](../evidence/claims.toml), with what ENFEN
 wrote the same fortnight,
-[enfen-it17-ai-model-e-index](../evidence/claims.toml), while the sea line
-falls. The beat hands off to the rain beat: ENFEN has one word, and the press
-chooses the one that reaches the house.
+[enfen-it17-ai-model-e-index](../evidence/claims.toml).
 
 ## ¿Va a llover donde vivo?
 
@@ -235,32 +235,36 @@ The answer is the title of the current communiqué's forecast. The lead quotes
 it; for N°22-2026 that is
 [enfen-co22-coast-extraordinaria-mar2027](../evidence/claims.toml). One line
 names the official status and links the communiqué. A stale communiqué adds when
-the next one was due.
+the next one was due. The front page of the same day says where the government
+sees the most risk, [elcomercio-2026-12-15-lima](../evidence/claims.toml).
 
 ## ¿Se arregló lo que se rompió en 2017?
 
 This beat answers the third condition. The answer is that more than one work in
-four was not finished. Rebuilt works do not always hold: a Caretas card,
-[caretas-1998-13-puentes](../evidence/claims.toml), and a grid of 68 squares
-show that 13 bridges lost in 1998 were built after 1983. A second grid of 100
-squares shows the 73 % of the Reconstrucción con Cambios works finished when it
-closed in 2023, [elbuho-2024-reconstruction](../evidence/claims.toml).
+four was not finished. A grid of 100 squares shows the 73 % of the
+Reconstrucción con Cambios works finished when it closed in 2023,
+[elbuho-2024-reconstruction](../evidence/claims.toml).
+
+The drain column ties its thread to Piura's drainage works, near zero in 2026,
+[apoyo-2026-piura-works](../evidence/claims.toml). The people in charge follow,
+each on one screen: six years for a study of the Tumbes drains,
+[tv-tvperu-2026-estudio](../evidence/claims.toml); the emergency of March 2023,
+[elcomercio-2023-03-11-emergencia](../evidence/claims.toml), and the solution no
+government gave, [tv-panorama-2023-solucion](../evidence/claims.toml); and the
+minister in Piura on 10 December 2026, when the rain passed what the pumps could
+take, [tv-elcomercio-2026-succion](../evidence/claims.toml).
 
 APOYO's review of the Piura river's early warning comes next as a checklist: the
 radar works; the sirens, the activation thresholds and the evacuation plans are
-missing, [apoyo-2026-sat](../evidence/claims.toml). APOYO's readiness finding,
-[apoyo-2026-readiness](../evidence/claims.toml), sets today's third mark at
-half. The drain thread ties off on two cards: Piura's 40-year wait for a storm
-drain, [elcomercio-2023-04-14-chilcal](../evidence/claims.toml), beside its
-drainage works near zero in 2026,
-[apoyo-2026-piura-works](../evidence/claims.toml). The beat ends on today's
-score; the region beat follows without a hand-off.
+missing, [apoyo-2026-sat](../evidence/claims.toml). The beat ends on today's
+score.
 
 ## ¿Y en mi región?
 
 The answer names the coastal regions where the last month's rain passed its
-normal. A picker narrows the beat to one region; without JavaScript every region
-shows. Each region has three rows:
+normal. A picker on the next screen narrows the beat to one region; without
+JavaScript every region shows. Each panel opens on the region's score and gives
+the data behind its three marks:
 
 - The sea: the latest OISST anomaly at the sea cell nearest a point on its
   coast.
@@ -277,52 +281,37 @@ shows. Each region has three rows:
 
 Callao is left out: its CHIRPS area would repeat Lima's sea and add no rain of
 its own. Modelled GloFAS flows stay off the beat: they have no threshold to
-cite. Each panel ends on the region's score.
+cite.
 
 ## ¿Qué aprendimos?
 
-The closing sets two lessons people drew after a Niño side by side: Belaúnde's
-in 1985, [tv-1985-belaunde-leccion](../evidence/claims.toml), and a neighbour's
-in 2017, [tv-panorama-2017-ley-naturaleza](../evidence/claims.toml). Belaúnde
-concluded that the people react to adversity; the neighbour from Trujillo, that
-nothing can be done. Neither spoke of preparing before. The UN agencies' lesson
-for Peru, [glantz-2000-peru-lesson](../evidence/claims.toml), follows on a card
-in our Spanish, with the English original under it. The beat ends on something
-the reader can do: ask their municipality for its plan.
+The answer is that somebody draws a lesson after every Niño. In 1925 a magazine
+asked for the disaster to serve as one,
+[ciudadycampo-1925-leccion](../evidence/claims.toml); in 2023 El Comercio says
+that we never learn,
+[tv-elcomercio-2023-lima-drenaje](../evidence/claims.toml). Then the neighbours
+of Chosica, flooded in 1983, rehearse three whistles to warn that the river is
+overflowing, [tv-latina-2026-silbato](../evidence/claims.toml). The wall returns
+whole, with this season's empty squares, and the beat ends on something the
+reader can do: ask their municipality for its plan.
 
 ## Television
 
 Below the wall, television speaks only where it adds something the wall did not
-show. A clip card is a dark frame with the year, the footage or the lifted
-words, a chyron with the outlet and the transcript line, and a link to the cited
-second on YouTube. `web/app/utils/films.ts` lists the cards with footage. A
-reel cuts through several cards and holds on the last. `web/app/utils/reels.ts`
-holds every reel and lone clip in page order:
+show. A clip card is a dark frame with the footage, a chyron with the outlet, the
+date and the transcript line, and a link to the cited second on YouTube. A
+sentence above the card says who, where and when if the clip does not.
 
-- 1982–83: the forecast that failed,
-  [tv-1983-film-pronostico](../evidence/claims.toml).
-- 1997–98: the pumps in Tumbes,
-  [tv-latina-1997-drenes](../evidence/claims.toml); and the Piura river,
-  [tv-america-1998-03-12-historia](../evidence/claims.toml).
-- 2017: a Panorama reel of the same week,
-  [tv-panorama-2017-inesperadamente](../evidence/claims.toml),
-  [tv-panorama-2017-huarmey](../evidence/claims.toml),
-  [tv-panorama-2017-motobombas](../evidence/claims.toml) and
-  [tv-panorama-2017-techos](../evidence/claims.toml); «el más brutal» on TV Perú,
-  [tv-tvperu-2017-2400](../evidence/claims.toml).
-- Today: whether the country is ready,
-  [tv-elcomercio-2026-11-21-preparado](../evidence/claims.toml).
-- ¿Estamos listos?: Lima in 2023, «nunca aprendemos»,
-  [tv-elcomercio-2023-lima-drenaje](../evidence/claims.toml); then the machines
-  that arrive late, [tv-rpp-2023-yaku-maquinaria](../evidence/claims.toml) and
-  [tv-rpp-2026-clamado](../evidence/claims.toml).
-- ¿Qué aprendimos?: the two lessons, in one reel.
+`web/app/utils/clips.ts` holds every clip in page order and
+`web/app/utils/films.ts` the footage of each. A clip without footage fails the
+build.
 
-Each card of a reel stays as long as its words take to read. A reel starts when
-it scrolls into view, stops when it leaves, and stops for good when the reader
-steps or pauses. Without JavaScript, or with reduced
-motion, every card shows in a column. The cards of a reel show words only, so
-nothing cuts away from footage while it plays.
+## Newspapers
+
+A newspaper or magazine shows as a scan of its page, with its date and headline
+in text beside it and a link to where the scan comes from. The page quotes the
+press as text only on the chart steps, where the word matters more than the page.
+`web/app/utils/prints.ts` holds every page.
 
 ## ¿Qué hago ahora?
 

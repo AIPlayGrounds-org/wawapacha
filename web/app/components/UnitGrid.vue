@@ -108,6 +108,7 @@ const placed = props.rows.map(layout)
 .units {
   display: grid;
   gap: var(--space-4);
+  max-width: 42rem;
 }
 .row {
   display: grid;

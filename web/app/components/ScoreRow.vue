@@ -47,6 +47,7 @@ const wordAt = (index: number) =>
 .score {
   display: grid;
   gap: var(--space-3);
+  max-width: 42rem;
   margin: 0;
 }
 figcaption {

@@ -15,8 +15,6 @@ export type PressStep = {
   word?: string
   toll?: string
   texts: readonly string[]
-  /** What the forecaster wrote the same fortnight, set beside the card. */
-  report?: { card: PaperCard; text: string }
 }
 
 const words = messages.story.palabra
@@ -52,8 +50,14 @@ export const STEPS_2017: readonly PressStep[] = [
 ]
 
 export const STEPS_2026: readonly PressStep[] = [
-  { id: 'debil', date: fromCard(debil2026!), card: debil2026, word: s26.debil.word, texts: [] },
-  { id: 'alerta', date: '2026-02-24', texts: s26.alerta.texts },
+  {
+    id: 'debil',
+    date: fromCard(debil2026!),
+    card: debil2026,
+    word: s26.debil.word,
+    texts: [s26.debil.text],
+  },
+  { id: 'alerta', date: '2026-02-24', texts: [s26.alerta.text] },
   {
     id: 'fuerte',
     date: fromCard(fuerte2026!),
@@ -74,7 +78,13 @@ export const STEPS_2026: readonly PressStep[] = [
     card: paperCard('panamericana-2026-09-16-devastador'),
     word: s26.titular.word,
     texts: [s26.titular.text],
-    report: { card: paperCard('enfen-it17-ai-model-e-index'), text: s26.titular.report },
+  },
+  // The report covers data to 25 September; its card dates it by month only.
+  {
+    id: 'informe',
+    date: '2026-09-25',
+    card: paperCard('enfen-it17-ai-model-e-index'),
+    texts: [s26.informe.text],
   },
 ]
 

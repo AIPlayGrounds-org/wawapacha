@@ -185,21 +185,13 @@ describe('format helpers', () => {
     expect(formatDegrees(-0.54)).toBe('−0,5')
   })
 
-  it('scores the frame, each event, today and every region', async () => {
+  it('scores this season and every region, and leaves the frame unscored', async () => {
     const wrapper = await mountHome()
     const marks = (score: { findAll: (selector: string) => { classes: () => string[] }[] }) =>
       score.findAll('li').map((item) => item.classes()[0])
 
     expect(wrapper.get('#porque').find('.score .state').exists()).toBe(false)
-    expect(marks(wrapper.get('#historia-1997-98 .score'))).toEqual([
-      'mark--filled',
-      'mark--filled',
-      'mark--half',
-    ])
     // The seed's last week is 25,4 °C in September, so the sea is under 26 °C and summer waits.
-    const today = wrapper.get('#historia-hoy .score')
-    expect(marks(today)).toEqual(['mark--empty', 'mark--pending', 'mark--unknown'])
-    expect(today.text()).toContain(messages.story.score.below)
     expect(marks(wrapper.get('#listos .score'))).toEqual([
       'mark--empty',
       'mark--pending',

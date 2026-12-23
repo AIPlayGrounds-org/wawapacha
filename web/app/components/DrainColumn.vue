@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useReveal } from '~/composables/useReveal'
 import { messages } from '~/messages'
-import { THREADS } from '~/utils/threads'
+import ThreadMark from '~/components/ThreadMark.vue'
 import { place } from '~/utils/tvWall'
 
 const props = defineProps<{
@@ -11,7 +11,7 @@ const props = defineProps<{
     readonly year: string
     readonly words: string
     /** The square of the opening wall the words come from. */
-    readonly cell: number | null
+    readonly cell: number
   }[]
 }>()
 
@@ -27,23 +27,23 @@ const label = messages.threads.column(props.rows[0]?.year ?? '', props.rows.at(-
 </script>
 
 <template>
-  <ol ref="root" class="drain-column" :class="{ 'is-placed': placed }" :aria-label="label">
-    <li v-for="(row, position) in rows" :key="row.year + row.words" :style="{ '--row': position }">
-      <span
-        class="square"
-        :class="{ 'is-filmed': row.cell !== null }"
-        :style="row.cell === null ? undefined : squareOf(row.cell)"
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 24 24"><path :d="THREADS.dren.glyph" /></svg>
-      </span>
-      <span class="year">{{ row.year }}</span>
-      <span class="words">«{{ row.words }}»</span>
-    </li>
-  </ol>
+  <div class="drain">
+    <ThreadMark thread="dren" />
+    <ol ref="root" class="drain-column" :class="{ 'is-placed': placed }" :aria-label="label">
+      <li v-for="(row, position) in rows" :key="row.year" :style="{ '--row': position }">
+        <span class="square" :style="squareOf(row.cell)" aria-hidden="true" />
+        <span class="year">{{ row.year }}</span>
+        <span class="words">«{{ row.words }}»</span>
+      </li>
+    </ol>
+  </div>
 </template>
 
 <style scoped>
+.drain {
+  display: grid;
+  gap: var(--space-4);
+}
 .drain-column {
   display: grid;
   gap: var(--space-3);
@@ -67,27 +67,9 @@ li {
   translate: 0 0.5rem;
 }
 .square {
-  display: grid;
-  place-items: center;
   aspect-ratio: 16 / 9;
-  border: 1px dashed var(--on-scene-muted);
-}
-.square.is-filmed {
-  border: 0;
   background: url('~/assets/tv/wall-wide.jpg') calc(var(--column) * 100% / 11)
     calc(var(--line) * 100% / 5) / 1200% 600%;
-}
-.is-filmed svg {
-  display: none;
-}
-svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: none;
-  stroke: var(--accent);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.75;
 }
 .year {
   font-family: var(--font-display);
@@ -116,7 +98,7 @@ svg {
     grid-column: 2;
     align-self: start;
   }
-  .square.is-filmed {
+  .square {
     background: url('~/assets/tv/wall-tall.jpg') calc(var(--tall-column) * 100% / 5)
       calc(var(--tall-line) * 100% / 11) / 600% 1200%;
   }

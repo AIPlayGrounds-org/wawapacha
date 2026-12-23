@@ -373,7 +373,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 class="round"
-                :aria-label="messages.newsReel.previous"
+                :aria-label="copy.previous"
                 :disabled="scene === 0"
                 @click="jump(scene - 1)"
               >
@@ -393,7 +393,7 @@ onBeforeUnmount(() => {
               <button
                 type="button"
                 class="round"
-                :aria-label="messages.newsReel.next"
+                :aria-label="copy.next"
                 :disabled="scene === LAST"
                 @click="jump(scene + 1)"
               >

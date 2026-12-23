@@ -111,9 +111,28 @@ export const messages = {
     senamhiLink: 'Avisos meteorológicos de SENAMHI',
     methodologyLink: 'Cómo lo sabemos',
   },
-  paperCard: {
+  pressQuote: {
     read: (outlet: string) => `Leer en ${outlet}`,
-    translated: 'Traducción nuestra. El original, en inglés:',
+  },
+  printPage: {
+    source: 'Ver de dónde sale esta página',
+    /** What a reader who cannot see the page needs from it: its headline and its picture. */
+    alt: {
+      corriente1925:
+        'Página de revista con el título «La Reciente Catástrofe Habida en el País» y tres fotos de líneas férreas destruidas por el agua.',
+      desbordes1983:
+        'Portada de periódico en blanco y negro: «14 muertos por lluvias y desbordes», «No se hizo dique de defensa» y «Nerviosa espera en Piura», con fotos de la inundación.',
+      desborda2017:
+        'Portada de periódico: «El Perú se desborda», con la foto de una persona cubierta de lodo entre maderas arrastradas por el huaico.',
+      factura2017:
+        'Portada de periódico: «Ahora vamos a pagar la factura por no prevenir», con la foto de un niño y sus dos hermanos en una calle con lodo.',
+      emergencia2023:
+        'Portada de periódico: «Emergencia por lluvias», con la foto de vecinos que empujan un auto por una calle inundada.',
+      lima2026:
+        'Portada de periódico: «Gobierno alerta que Lima corre el mayor riesgo ante El Niño», con la foto de un auditorio lleno.',
+      leccion1925:
+        'Recorte de la revista: «Estos cataclismos, deben servirnos de útil y benéfica lección para prevenir en el futuro, hasta donde sea posible, las consecuencias funestas de estos huaicos».',
+    },
   },
   clipCard: {
     watch: (time: string) => `Ver en YouTube, ${time}`,
@@ -126,7 +145,6 @@ export const messages = {
       rio: 'El río contra el muro',
       dren: 'El dren que no llega',
       motobombas: '«Envíen motobombas»',
-      techo: 'En el techo',
       otraVez: '«Otra vez»',
     },
     column: (from: string, to: string) => `El dren que no llega, de ${from} a ${to}`,
@@ -143,6 +161,8 @@ export const messages = {
     pause: 'Pausar',
     play: 'Reproducir',
     replay: 'Ver otra vez',
+    previous: 'Anterior',
+    next: 'Siguiente',
     kind: 'Video interactivo, 1 minuto. Avanza solo, o elige un año.',
     soundStart: 'Ver con sonido',
     soundOn: 'Activar sonido',
@@ -152,25 +172,41 @@ export const messages = {
     footage: 'Todos los videos del mosaico',
     video: (position: number, total: number) => (total > 1 ? `video ${position}` : 'video'),
   },
-  newsReel: {
-    roledescription: 'noticiero',
-    previous: 'Anterior',
-    next: 'Siguiente',
-    pause: 'Pausa',
-    play: 'Seguir',
-    replay: 'Repetir',
-    position: (current: number, total: number) => `${current} de ${total}`,
-    labels: {
-      panorama2017: 'Panorama, marzo de 2017',
-      alerta2026: 'La televisión en febrero de 2026',
-      machines: 'Las máquinas, en 2023 y 2026',
-      lessons: 'Dos lecciones',
-    },
-  },
   story: {
+    /** Who, where and when, said over a clip whose own words do not say it. */
+    clips: {
+      ciudad1983: claim('tv-piura-1983-prever'),
+      quebro1998: claim('tv-ap-1998-quebro'),
+      lodo2017: claim('tv-dw-2017-lodo'),
+      combustible2017: claim('tv-latina-2017-combustible'),
+      lluvias2026: claim('tv-ap-2026-tumbes-lluvias'),
+      estudio2026: claim('tv-tvperu-2026-estudio'),
+      gobierno2023: claim('tv-panorama-2023-solucion'),
+      succion2026: claim('tv-elcomercio-2026-succion'),
+      silbato2026: claim('tv-latina-2026-silbato'),
+    },
     apertura: {
-      headlines:
-        '«El Niño sería más devastador que el de 1997». Así lo tituló un canal de televisión en septiembre. Una consultora escribió que el mar «sigue una trayectoria muy similar a la del FEN 1997-1998». En noviembre, el río Tumbes pasó el umbral naranja.',
+      /** What the press said, each phrase linked to the claim that holds its source. */
+      said: [
+        {
+          before: '',
+          words: '«El Niño sería más devastador que el de 1997»',
+          after: '. Así lo tituló un canal de televisión en septiembre. ',
+          source: 'panamericana-2026-09-16-devastador',
+        },
+        {
+          before: 'Una consultora escribió que el mar ',
+          words: '«sigue una trayectoria muy similar a la del FEN 1997-1998»',
+          after: '. ',
+          source: 'apoyo-2026-trajectory',
+        },
+        {
+          before: 'En noviembre, ',
+          words: 'el río Tumbes pasó el umbral naranja',
+          after: '.',
+          source: 'infobae-2026-11-17-tumbes',
+        },
+      ] as const,
       question: '¿Qué tanto hay que preocuparse?',
       updated: (date: string) => `Con los datos y comunicados publicados hasta el ${date}.`,
     },
@@ -223,14 +259,12 @@ export const messages = {
           : `En un año normal, el mar pasa de 26\u00a0°C solo en ${conjunction.format(months)}.`,
       seasonAbove: (season: string, month: string) =>
         `En ${season}, el mar ya lo pasó en ${month}.`,
-      press1925: claim('elcomercio-1925-alisio'),
-      seaAbsent: 'En esa explicación, el mar no aparece.',
       conditions:
         'Son dos de las condiciones: un mar sobre 26\u00a0°C y que pase en verano. La tercera es si el país está preparado.',
       punch: 'En el verano de 1983 se juntaron las tres.',
       table: 'Temperatura del mar en Niño 1+2 por semana, con la línea de 26\u00a0°C.',
     },
-    /** The frame every event is scored against, in the order of its three marks. */
+    /** The frame this season is scored against, in the order of its three marks. */
     score: {
       frame: 'Las tres condiciones',
       conditions: ['El mar pasa de 26\u00a0°C', 'Pasa en verano', 'Encuentra al país sin preparar'],
@@ -241,9 +275,7 @@ export const messages = {
         pending: 'todavía no',
         unknown: 'por ver',
       },
-      event: (name: string) => `Las tres condiciones en ${name}`,
       today: 'Las tres condiciones en 2026, hasta hoy',
-      below: 'más abajo',
       /** A region has no absolute sea temperature, so its first row reads the map's anomaly. */
       region: [
         'El mar, a más de 2\u00a0°C sobre lo normal',
@@ -334,24 +366,7 @@ export const messages = {
           },
         ],
       },
-      river: {
-        unit: 'm³/s',
-        bars: [
-          { id: '1983', label: 'El río Piura en 1983', value: 3200 },
-          { id: '1998', label: 'En 1998', value: 4424 },
-        ],
-        line: { value: 2300, label: 'se cierran los puentes' },
-        texts: [
-          claim('uni-sanchez-piura-1983'),
-          claim('uni-sanchez-piura-1998'),
-          claim('tv-america-1998-03-16-2300'),
-        ],
-      },
-      damage8298: claim('impact-8283-9798-caf-comparison'),
-      mobilised: `Un informe de agencias de la ONU sobre ese Niño lo vio así: ${claim('glantz-2000-peru-mobilised')}`,
-      thirdHalf: 'Por eso la tercera condición se cumplió solo a medias.',
-      thirdBelow: 'La tercera, si el país está preparado, la vemos más abajo.',
-      woodman: claim('igp-woodman-1997-4c'),
+      woodman: claim('igp-woodman-1997-lejos'),
       overlay: {
         band: 'normal',
         lejos: '«lejos»',
@@ -359,7 +374,6 @@ export const messages = {
         table: (first: string, second: string) => `El índice de ${first} y de ${second}, mes a mes`,
         caption: 'El índice mes a mes, de abril del primer año a diciembre del segundo.',
       },
-      before1983: (value: string) => `El de 1983 había llegado a ${degrees(value)}.`,
       /** The share is said only when the data bears it out. */
       third2017: (value: string, value1983: string, underThird: boolean) =>
         underThird
@@ -367,15 +381,19 @@ export const messages = {
           : `${degrees(value)}, frente a ${degrees(value1983)} en 1983.`,
       low2017: 'En el gráfico casi no se ve.',
       /**
-       * The sentence that ends a step and opens the next one. The years are the gaps between the
+       * The sentence that opens an event after the one before it. The years are the gaps between the
        * events; tv-america-1998-03-12-historia and tv-panorama-2017-inesperadamente say the rest.
+       * The first stands on elperuano-2023-1983-cronica and the last on the red alert of
+       * andina-2026-02-19-tumbes-rojo.
        */
-      handoffs: {
-        '1982-83': 'Quince años después, el mismo río volvió a crecer.',
-        '1997-98': 'Diecinueve años después, llegó uno que nadie esperaba.',
+      openings: {
+        '1982-83': 'Empezó a llover a fines de noviembre de 1982.',
+        '1997-98': 'Quince años después, el mismo río volvió a crecer.',
+        '2017': 'Diecinueve años después, llegó uno que nadie esperaba.',
+        hoy: 'Nueve años después, el río Tumbes ya pasó su umbral rojo en febrero.',
       } as Record<string, string>,
       todayStep: (value: string, month: string) =>
-        `Hoy: ${degrees(value)} en ${month}. La línea punteada lleva ese nivel hacia atrás.`,
+        `El índice está en ${degrees(value)} (${month}).`,
       people: claim('impact-2017-people'),
       punch: 'El pico más bajo de los tres, el de 2017, dejó 159 muertos.',
       chartSummary: 'El mismo índice, con los picos de 1982–83, 1997–98 y 2017.',
@@ -403,25 +421,18 @@ export const messages = {
       scale: 'En la escala del ENFEN, «débil» y «moderada» describen cuánto se calienta el mar.',
       punch: 'La palabra llegó después que el agua.',
       ranking: claim('impact-2017-plain'),
-      prevention: claim('bausate-2017-2015-prevention'),
-      credibility: claim('ramirez-2017-credibility'),
-      open2026: 'En 2026, las palabras llegaron antes que el agua.',
       steps2026: {
-        debil: { word: 'débil' },
+        debil: { word: 'débil', text: 'En 2026, las palabras llegaron antes que el agua.' },
         alerta: {
-          texts: [
-            claim('tv-tvperu-2026-02-16-inminente'),
-            claim('andina-2026-02-19-tumbes-rojo'),
-            claim('tv-rpp-2026-02-24-alerta'),
-          ],
+          text: claim('andina-2026-02-19-tumbes-rojo'),
         },
         fuerte: { word: 'fuerte', text: 'Y la palabra siguió subiendo.' },
         extraordinaria: { word: 'extraordinaria' },
         titular: {
           word: 'más devastador',
           text: 'Lo que el ENFEN escribió esa quincena fue otra cosa.',
-          report: claim('enfen-it17-ai-model-e-index'),
         },
+        informe: { text: claim('enfen-it17-ai-model-e-index') },
       },
       sst: 'el mar',
       chart2017:
@@ -437,21 +448,6 @@ export const messages = {
     listos: {
       question: '¿Se arregló lo que se rompió en 2017?',
       answer: 'Más de una de cada cuatro obras no se terminó',
-      rebuilt: 'En 1998 también se cayeron puentes nuevos.',
-      /** 13 and 68 are the numbers in caretas-1998-13-puentes. */
-      bridges: {
-        unit: 'Cada cuadrado, un puente.',
-        rows: [
-          {
-            id: 'nuevos',
-            count: 13,
-            total: 68,
-            label: 'de 68 puentes dañados en 1998 tenían 14 años o menos',
-            rest: 'más antiguos',
-          },
-        ],
-      },
-      after1983: 'Eran obras hechas después de 1983.',
       reconstruction: claim('elbuho-2024-reconstruction'),
       /** 73 is the 73,2 % of elbuho-2024-reconstruction, rounded down to whole squares. */
       works: {
@@ -466,7 +462,6 @@ export const messages = {
           },
         ],
       },
-      piura: claim('apoyo-2026-piura-works'),
       alertIntro: 'Para el río Piura, APOYO revisó qué tiene su alerta temprana:',
       /** The four parts apoyo-2026-sat names, and whether it says each one works. */
       alert: [
@@ -480,8 +475,7 @@ export const messages = {
       sat: claim('apoyo-2026-sat'),
       readiness: claim('apoyo-2026-readiness'),
       thirdHalf: 'Hoy, la tercera condición está a medias.',
-      drain:
-        'Lo que Piura pide desde el 83 es un dren. En 2026, sus obras de drenaje van casi en cero.',
+      drains: claim('apoyo-2026-piura-works'),
     },
     region: {
       question: '¿Y en mi región?',
@@ -542,18 +536,10 @@ export const messages = {
     cierre: {
       question: '¿Qué aprendimos?',
       answer: 'Después de cada Niño, alguien saca una lección.',
-      belaunde: claim('tv-1985-belaunde-leccion'),
-      vecina: claim('tv-panorama-2017-ley-naturaleza'),
-      neither:
-        'Belaunde concluyó que el pueblo reacciona ante la adversidad. La vecina de Trujillo, que no se puede hacer nada. Ninguno habló de prepararse antes.',
-      un: 'Un informe de agencias de la ONU sobre 1997–98 dejó otra lección para el Perú:',
-      /** Our Spanish for the lift of glantz-2000-peru-lesson. */
-      lesson:
-        'Quienes hacen políticas deben considerar el ciclo de El Niño como un hecho recurrente en la planificación nacional',
       sea: (met: boolean) =>
         met
-          ? 'El mar ya pasó de 26\u00a0°C. Faltan el verano y lo que se prepare antes.'
-          : 'El mar todavía no pasa de 26\u00a0°C. Faltan el verano y lo que se prepare antes.',
+          ? 'El mar ya pasó de 26\u00a0°C. Falta saber cuánto lloverá y quién se preparó.'
+          : 'El mar todavía no pasa de 26\u00a0°C. Falta saber cuánto lloverá y quién se preparó.',
       last: 'Pregúntale a tu municipalidad cuál es su plan.',
     },
     hacer: {
