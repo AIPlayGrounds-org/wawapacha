@@ -61,7 +61,7 @@ describe('SeaMap', () => {
     const places = today!.findAll('.place').map((place) => place.text())
 
     expect(wrapper.findAll('.legend')).toHaveLength(1)
-    expect(today!.get('.ring-label').text()).toBe('+8,1 °C')
+    expect(today!.get('.ring-label').text()).toBe(ring.label)
     expect(before!.get('.ring').classes()).toContain('ring--muted')
     expect(places).toEqual(['Tumbes', 'Lima'])
     expect(today!.find('.locator').exists()).toBe(true)

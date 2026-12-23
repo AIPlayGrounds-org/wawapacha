@@ -341,7 +341,6 @@ const STEP_ROWS: Readonly<Record<string, readonly WallYear[]>> = {
   '2017': ['2017'],
   hoy: ['2026'],
 }
-const litRows = computed(() => STEP_ROWS[focus.value ?? '1982-83'] ?? [])
 
 // The three conditions, scored for each event and for this season.
 const conditions = story.score.conditions
@@ -492,29 +491,25 @@ useSiteSeo({
       <div class="masthead"><SiteHeader /></div>
       <main id="main-content">
         <TvWall :opening="wallOpening" :closing="wallClosing" skip-to="#home-title" />
-        <section class="apertura beat split" aria-labelledby="home-title">
-          <div class="apertura-text">
-            <h1 id="home-title">
-              <span class="answer">{{ story.apertura.question }}</span>
-            </h1>
-            <p class="lead">{{ story.apertura.headlines }}</p>
-            <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
-          </div>
-          <div class="clippings">
+        <section class="apertura beat" aria-labelledby="home-title">
+          <h1 id="home-title">
+            <span class="answer">{{ story.apertura.question }}</span>
+          </h1>
+          <p class="lead">{{ story.apertura.headlines }}</p>
+          <p v-if="updatedOn" class="updated">{{ story.apertura.updated(updatedOn) }}</p>
+          <div class="wide duo">
             <PaperCard :card="paperCard('apoyo-2026-trajectory')" />
             <PaperCard :card="paperCard('infobae-2026-11-17-tumbes')" />
           </div>
         </section>
-        <section class="hero beat split" aria-labelledby="hero-title">
-          <div class="hero-text">
-            <h2 id="hero-title">
-              <span class="ask">{{ story.hero.question }}</span>
-              <span class="answer">{{ heroAnswer }}</span>
-            </h2>
-            <p v-if="heroLead" class="lead">{{ heroLead }}</p>
-            <p v-if="peakLine" class="lead">{{ peakLine }}</p>
-          </div>
-          <div v-if="accentLine" class="figure">
+        <section class="hero beat" aria-labelledby="hero-title">
+          <h2 id="hero-title">
+            <span class="ask">{{ story.hero.question }}</span>
+            <span class="answer">{{ heroAnswer }}</span>
+          </h2>
+          <p v-if="heroLead" class="lead">{{ heroLead }}</p>
+          <p v-if="peakLine" class="lead">{{ peakLine }}</p>
+          <div v-if="accentLine" class="wide figure">
             <ChartShell bare :dataset="weekly" :summary="story.hero.chartSummary">
               <SeasonChart
                 :normal="normal"
@@ -539,15 +534,14 @@ useSiteSeo({
     </div>
 
     <section id="calor" class="scene" aria-labelledby="calor-title">
-      <div class="beat split">
-        <div class="beat-text">
-          <h2 id="calor-title">
-            <span class="ask">{{ story.calor.question }}</span>
-            <span class="answer">{{ calorAnswer }}</span>
-          </h2>
-          <p v-if="calorLead" class="lead">{{ calorLead }}</p>
-        </div>
-        <div class="figure">
+      <div class="beat">
+        <h2 id="calor-title">
+          <span class="ask">{{ story.calor.question }}</span>
+          <span class="answer">{{ calorAnswer }}</span>
+        </h2>
+        <p v-if="calorLead" class="lead">{{ calorLead }}</p>
+        <!-- One map alone fits the text column; two need the page. -->
+        <div class="figure" :class="{ wide: seaPanels.length > 1 }">
           <ChartShell bare :dataset="oisst" :summary="seaSummary">
             <SeaMap :panels="seaPanels" />
           </ChartShell>
@@ -557,18 +551,16 @@ useSiteSeo({
 
     <section id="porque" class="scene" aria-labelledby="porque-title">
       <div class="beat">
-        <div class="head">
-          <h2 id="porque-title">
-            <span class="ask">{{ story.porque.question }}</span>
-            <span class="answer">{{ story.porque.answer }}</span>
-          </h2>
-          <p class="lead">
-            {{ story.porque.physicist }} {{ story.porque.stable }}
-            {{ story.porque.threshold }}
-            {{ story.porque.season }}
-          </p>
-        </div>
-        <div v-if="accentLine" class="figure">
+        <h2 id="porque-title">
+          <span class="ask">{{ story.porque.question }}</span>
+          <span class="answer">{{ story.porque.answer }}</span>
+        </h2>
+        <p class="lead">
+          {{ story.porque.physicist }} {{ story.porque.stable }}
+          {{ story.porque.threshold }}
+          {{ story.porque.season }}
+        </p>
+        <div v-if="accentLine" class="wide figure">
           <ChartShell bare :dataset="weekly" :summary="thresholdSummary">
             <SeasonChart
               :normal="normal"
@@ -581,10 +573,8 @@ useSiteSeo({
             />
           </ChartShell>
         </div>
-        <div class="press1925">
-          <PaperCard :card="paperCard('elcomercio-1925-alisio')" />
-          <p class="lead">{{ story.porque.press1925 }} {{ story.porque.seaAbsent }}</p>
-        </div>
+        <PaperCard :card="paperCard('elcomercio-1925-alisio')" />
+        <p class="lead">{{ story.porque.press1925 }} {{ story.porque.seaAbsent }}</p>
         <p class="lead">{{ story.porque.conditions }}</p>
         <ScoreRow :title="story.score.frame" :labels="conditions" />
         <p class="punch">
@@ -599,39 +589,39 @@ useSiteSeo({
           <span class="ask">{{ story.historia.question }}</span>
           <span class="answer">{{ historiaAnswer }}</span>
         </h2>
-        <div v-if="latestIcen" class="scrolly">
-          <div class="scrolly-chart">
-            <WallRows :years="WALL_YEARS" :lit="litRows" />
-            <ChartShell bare :dataset="icen" :summary="story.historia.chartSummary">
-              <IcenTimeline
-                :records="icen.records"
-                :marks="marks"
-                :level="latestIcen.icen"
-                :focus="focus"
-                :band-label="story.historia.overlay.band"
-              />
-            </ChartShell>
+        <!-- The figure holds the chapters too, so its caption leaves the sticky chart small. -->
+        <ChartShell
+          v-if="latestIcen"
+          bare
+          class="wide figure"
+          :dataset="icen"
+          :summary="story.historia.chartSummary"
+        >
+          <div class="history-chart">
+            <IcenTimeline
+              :records="icen.records"
+              :marks="marks"
+              :level="latestIcen.icen"
+              :focus="focus"
+            />
           </div>
-          <ol class="scrolly-steps">
-            <li
-              v-for="step in steps"
-              :id="stepId(step.id)"
-              :key="step.id"
-              class="scrolly-step"
-              :class="{ 'is-active': activeStep === stepId(step.id) }"
-            >
+          <ol class="chapters">
+            <li v-for="step in steps" :id="stepId(step.id)" :key="step.id" class="chapter">
+              <WallRows class="wide" :years="STEP_ROWS[step.id] ?? []" />
               <p class="step-lead">{{ step.lead }}</p>
               <template v-if="step.id === '1982-83'">
-                <ClipCard :card="CLIPS.pronostico1983" />
-                <figure class="units-figure">
-                  <ScaleBars
-                    :bars="story.historia.rain1983.bars"
-                    :unit="story.historia.rain1983.unit"
-                  />
-                  <figcaption>
-                    {{ story.historia.rain1983.texts.join(' ') }}
-                  </figcaption>
-                </figure>
+                <div class="wide duo">
+                  <ClipCard :card="CLIPS.pronostico1983" />
+                  <figure class="units-figure">
+                    <ScaleBars
+                      :bars="story.historia.rain1983.bars"
+                      :unit="story.historia.rain1983.unit"
+                    />
+                    <figcaption>
+                      {{ story.historia.rain1983.texts.join(' ') }}
+                    </figcaption>
+                  </figure>
+                </div>
                 <p>{{ story.historia.dead1983.question }}</p>
                 <figure class="units-figure">
                   <UnitGrid
@@ -645,9 +635,13 @@ useSiteSeo({
                 </figure>
               </template>
               <template v-if="step.id === '1997-98'">
-                <ClipCard :card="CLIPS.motobombas1997" />
-                <p>{{ story.historia.woodman }}</p>
-                <PaperCard :card="paperCard('igp-woodman-1997-lejos')" />
+                <div class="wide duo">
+                  <ClipCard :card="CLIPS.motobombas1997" />
+                  <div class="stack">
+                    <p>{{ story.historia.woodman }}</p>
+                    <PaperCard :card="paperCard('igp-woodman-1997-lejos')" />
+                  </div>
+                </div>
                 <figure class="units-figure">
                   <IcenOverlay
                     :records="icen.records"
@@ -665,21 +659,25 @@ useSiteSeo({
                 </figure>
                 <p v-if="before1983">{{ before1983 }}</p>
                 <p>{{ story.historia.damage8298 }}</p>
-                <ClipCard :card="CLIPS.historia1998" />
-                <figure class="units-figure">
-                  <ScaleBars
-                    :bars="story.historia.river.bars"
-                    :unit="story.historia.river.unit"
-                    :lines="[story.historia.river.line]"
-                  />
-                  <figcaption>
-                    {{ story.historia.river.texts.join(' ') }}
-                  </figcaption>
-                </figure>
+                <div class="wide duo">
+                  <ClipCard :card="CLIPS.historia1998" />
+                  <figure class="units-figure">
+                    <ScaleBars
+                      :bars="story.historia.river.bars"
+                      :unit="story.historia.river.unit"
+                      :lines="[story.historia.river.line]"
+                    />
+                    <figcaption>
+                      {{ story.historia.river.texts.join(' ') }}
+                    </figcaption>
+                  </figure>
+                </div>
               </template>
               <template v-if="step.id === '2017'">
-                <NewsReel fast :cards="REELS.panorama2017" :label="reelLabels.panorama2017" />
-                <ClipCard :card="CLIPS.brutal2017" />
+                <div class="wide duo">
+                  <NewsReel :cards="REELS.panorama2017" :label="reelLabels.panorama2017" />
+                  <ClipCard :card="CLIPS.brutal2017" />
+                </div>
                 <figure class="units-figure">
                   <IcenOverlay
                     :records="icen.records"
@@ -712,7 +710,7 @@ useSiteSeo({
               </p>
             </li>
           </ol>
-        </div>
+        </ChartShell>
         <p class="punch">
           {{ story.historia.punch }}
         </p>
@@ -721,19 +719,16 @@ useSiteSeo({
 
     <section id="palabra" class="scene" aria-labelledby="palabra-title">
       <div class="beat">
-        <div class="head">
-          <h2 id="palabra-title">
-            <span class="ask">{{ story.palabra.question }}</span>
-            <span class="answer">{{ story.palabra.answer }}</span>
-          </h2>
-          <p class="lead">{{ story.palabra.intro }}</p>
-        </div>
-        <!-- The figure holds the steps too, so its caption leaves the sticky chart small. -->
-        <WallRows class="press-row" :years="['2017']" />
+        <h2 id="palabra-title">
+          <span class="ask">{{ story.palabra.question }}</span>
+          <span class="answer">{{ story.palabra.answer }}</span>
+        </h2>
+        <p class="lead">{{ story.palabra.intro }}</p>
+        <WallRows class="wide figure" :years="['2017']" />
         <ChartShell
           v-if="palabra2017.weeks.length"
           bare
-          class="press-figure"
+          class="wide press-figure"
           :dataset="weekly"
           :summary="story.palabra.chart2017"
         >
@@ -767,9 +762,7 @@ useSiteSeo({
                 <p v-if="step.toll" class="step-lead">
                   {{ story.palabra.toll(step.toll) }}
                 </p>
-                <p v-if="step.lead" :class="step.toll ? null : 'step-lead'">
-                  {{ step.lead }}
-                </p>
+                <p v-if="step.lead" class="step-sea">{{ step.lead }}</p>
                 <p v-for="text in step.texts" :key="text">{{ text }}</p>
               </li>
             </ol>
@@ -782,11 +775,11 @@ useSiteSeo({
         <p class="lead">{{ story.palabra.ranking }}</p>
         <p class="lead">{{ story.palabra.prevention }} {{ story.palabra.credibility }}</p>
         <p class="punch">{{ story.palabra.open2026 }}</p>
-        <WallRows class="press-row" :years="['2026']" />
+        <WallRows class="wide figure" :years="['2026']" />
         <ChartShell
           v-if="palabra2026.weeks.length"
           bare
-          class="press-figure"
+          class="wide press-figure"
           :dataset="weekly"
           :summary="story.palabra.chart2026"
         >
@@ -818,7 +811,7 @@ useSiteSeo({
                   <PaperCard :card="step.report.card" />
                 </div>
                 <PaperCard v-else-if="step.card" :card="step.card" />
-                <p v-if="step.lead" class="step-lead">{{ step.lead }}</p>
+                <p v-if="step.lead" class="step-sea">{{ step.lead }}</p>
                 <p v-for="text in step.texts" :key="text">{{ text }}</p>
                 <NewsReel
                   v-if="step.id === 'alerta'"
@@ -835,32 +828,30 @@ useSiteSeo({
 
     <section id="lluvia" class="scene" aria-labelledby="lluvia-title">
       <div class="beat">
-        <div class="head">
-          <h2 id="lluvia-title">
-            <span class="ask">{{ story.lluvia.question }}</span>
-            <span class="answer">{{ forecastTitle }}</span>
-          </h2>
-          <div v-if="enfenRecord" class="beat-text">
-            <p class="lead">
-              {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
-            </p>
-            <p class="source">
-              <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
-              <a :href="enfenRecord.url" target="_blank" rel="noopener">
-                {{
-                  messages.page.forecastSource(
-                    enfenRecord.number,
-                    enfenRecord.year,
-                    formatDay(enfenRecord.start),
-                  )
-                }}<span class="sr-only">{{ messages.page.newTab }}</span>
-              </a>
-            </p>
-            <p v-if="enfenRecord.stale" class="source" role="status">
-              {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
-            </p>
-          </div>
-        </div>
+        <h2 id="lluvia-title">
+          <span class="ask">{{ story.lluvia.question }}</span>
+          <span class="answer">{{ forecastTitle }}</span>
+        </h2>
+        <template v-if="enfenRecord">
+          <p class="lead">
+            {{ messages.page.homeLead(enfenRecord.number, enfenRecord.year) }}
+          </p>
+          <p class="source">
+            <strong class="status">{{ enfenRecord.status }}.</strong>{{ ' ' }}
+            <a :href="enfenRecord.url" target="_blank" rel="noopener">
+              {{
+                messages.page.forecastSource(
+                  enfenRecord.number,
+                  enfenRecord.year,
+                  formatDay(enfenRecord.start),
+                )
+              }}<span class="sr-only">{{ messages.page.newTab }}</span>
+            </a>
+          </p>
+          <p v-if="enfenRecord.stale" class="source" role="status">
+            {{ messages.page.nextDueStale(formatDay(enfenRecord.end)) }}
+          </p>
+        </template>
       </div>
     </section>
 
@@ -871,56 +862,48 @@ useSiteSeo({
           <span class="answer">{{ story.listos.answer }}</span>
         </h2>
         <DrainColumn :rows="DRAIN_COLUMN" />
-        <div class="pair">
+        <div class="wide duo">
           <ClipCard :card="CLIPS.nuncaAprendemos" />
           <NewsReel :cards="REELS.machines" :label="reelLabels.machines" />
         </div>
-        <div class="pair">
-          <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
-          <div class="beat-text">
-            <p class="lead">{{ story.listos.rebuilt }}</p>
-            <figure class="units-figure units-figure--narrow">
-              <UnitGrid
-                shape="square"
-                :rows="story.listos.bridges.rows"
-                :unit="story.listos.bridges.unit"
-                :cols="17"
-              />
-              <figcaption>{{ story.listos.after1983 }}</figcaption>
-            </figure>
-            <figure class="units-figure units-figure--narrow">
-              <UnitGrid
-                shape="square"
-                :rows="story.listos.works.rows"
-                :unit="story.listos.works.unit"
-                :cols="20"
-              />
-              <figcaption>{{ story.listos.reconstruction }}</figcaption>
-            </figure>
-          </div>
+        <PaperCard :card="paperCard('caretas-1998-13-puentes')" />
+        <p class="lead">{{ story.listos.rebuilt }}</p>
+        <div class="wide duo">
+          <figure class="units-figure">
+            <UnitGrid
+              shape="square"
+              :rows="story.listos.bridges.rows"
+              :unit="story.listos.bridges.unit"
+              :cols="17"
+            />
+            <figcaption>{{ story.listos.after1983 }}</figcaption>
+          </figure>
+          <figure class="units-figure">
+            <UnitGrid
+              shape="square"
+              :rows="story.listos.works.rows"
+              :unit="story.listos.works.unit"
+              :cols="20"
+            />
+            <figcaption>{{ story.listos.reconstruction }}</figcaption>
+          </figure>
         </div>
-        <div class="pair">
-          <div class="beat-text">
-            <p class="lead">{{ story.listos.alertIntro }}</p>
-            <ul class="checklist">
-              <li
-                v-for="part in story.listos.alert"
-                :key="part.id"
-                :class="part.ready ? 'is-ready' : 'is-missing'"
-              >
-                <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
-                {{ part.label }}:
-                <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
-              </li>
-            </ul>
-          </div>
-          <div class="beat-text">
-            <p class="lead">{{ story.listos.sat }}</p>
-            <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
-          </div>
-        </div>
+        <p class="lead">{{ story.listos.alertIntro }}</p>
+        <ul class="checklist">
+          <li
+            v-for="part in story.listos.alert"
+            :key="part.id"
+            :class="part.ready ? 'is-ready' : 'is-missing'"
+          >
+            <span aria-hidden="true">{{ part.ready ? '✓' : '—' }}</span>
+            {{ part.label }}:
+            <strong>{{ part.ready ? story.listos.ready : story.listos.missing }}</strong>
+          </li>
+        </ul>
+        <p class="lead">{{ story.listos.sat }}</p>
+        <p class="lead">{{ story.listos.readiness }} {{ story.listos.thirdHalf }}</p>
         <ScoreRow :title="story.score.today" :labels="conditions" :states="scoredMarks" />
-        <div class="pair">
+        <div class="wide duo">
           <PaperCard :card="paperCard('elcomercio-2023-04-14-chilcal')" />
           <PaperCard :card="paperCard('apoyo-2026-piura-works')" />
         </div>
@@ -930,13 +913,11 @@ useSiteSeo({
 
     <section id="region" class="scene" aria-labelledby="region-title">
       <div class="beat">
-        <div class="head">
-          <h2 id="region-title">
-            <span class="ask">{{ story.region.question }}</span>
-            <span class="answer">{{ regionAnswer }}</span>
-          </h2>
-          <p class="lead">{{ story.region.lead }}</p>
-        </div>
+        <h2 id="region-title">
+          <span class="ask">{{ story.region.question }}</span>
+          <span class="answer">{{ regionAnswer }}</span>
+        </h2>
+        <p class="lead">{{ story.region.lead }}</p>
         <!-- Without JavaScript every region shows; the picker only narrows it to one. -->
         <label v-if="mounted" class="region-pick">
           <span>{{ story.region.pick }}</span>
@@ -999,23 +980,21 @@ useSiteSeo({
           <span class="ask">{{ story.cierre.question }}</span>
           <span class="answer">{{ story.cierre.answer }}</span>
         </h2>
-        <div class="pair">
-          <NewsReel slow :cards="REELS.lessons" :label="reelLabels.lessons" />
-          <div class="beat-text">
+        <div class="wide duo">
+          <NewsReel :cards="REELS.lessons" :label="reelLabels.lessons" />
+          <div class="stack">
             <p class="lead">{{ story.cierre.belaunde }}</p>
             <p class="lead">{{ story.cierre.vecina }}</p>
             <p class="lead">{{ story.cierre.neither }}</p>
           </div>
         </div>
-        <div class="pair">
-          <p class="lead">{{ story.cierre.un }}</p>
-          <PaperCard
-            :card="paperCard('glantz-2000-peru-lesson')"
-            :translation="story.cierre.lesson"
-            lang="en"
-          />
-        </div>
-        <WallRows :years="WALL_YEARS" />
+        <p class="lead">{{ story.cierre.un }}</p>
+        <PaperCard
+          :card="paperCard('glantz-2000-peru-lesson')"
+          :translation="story.cierre.lesson"
+          lang="en"
+        />
+        <WallRows class="wide figure" :years="WALL_YEARS" />
         <p class="lead">{{ story.cierre.sea(scoredMarks[0] === 'filled') }}</p>
         <p class="punch">
           {{ story.cierre.last }}
@@ -1025,14 +1004,12 @@ useSiteSeo({
 
     <section id="hacer" class="scene" aria-labelledby="hacer-title">
       <div class="beat">
-        <div class="head">
-          <h2 id="hacer-title">
-            <span class="ask">{{ story.hacer.question }}</span>
-            <span class="answer">{{ messages.page.actionTitle }}</span>
-          </h2>
-          <p v-if="actionLead" class="lead">{{ actionLead }}</p>
-          <p class="lead">{{ messages.page.notShown }}</p>
-        </div>
+        <h2 id="hacer-title">
+          <span class="ask">{{ story.hacer.question }}</span>
+          <span class="answer">{{ messages.page.actionTitle }}</span>
+        </h2>
+        <p v-if="actionLead" class="lead">{{ actionLead }}</p>
+        <p class="lead">{{ messages.page.notShown }}</p>
         <div class="actions">
           <a :href="ENFEN_COMUNICADOS" target="_blank" rel="noopener">
             {{ messages.page.enfenLink }}<span class="sr-only">{{ messages.page.newTab }}</span>
@@ -1047,7 +1024,6 @@ useSiteSeo({
     <footer class="scene">
       <div class="site-footer">
         <NuxtLink class="brand" to="/">{{ messages.page.brand }}</NuxtLink>
-        <span>{{ messages.page.officialSources }}</span>
         <NuxtLink to="/metodologia">{{ messages.page.methodologyLink }}</NuxtLink>
       </div>
     </footer>
@@ -1089,13 +1065,28 @@ h2,
 p {
   margin: 0;
 }
+/* Text runs down one centred column; a chart, a wall row or a pair of cards breaks out of it. */
+.beat,
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38rem) minmax(0, 1fr);
+}
+.beat > *,
+.chapter > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.beat > .wide,
+.chapter > .wide {
+  grid-column: 1 / -1;
+}
 .beat {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: clamp(4rem, 3rem + 3vw, 6rem) var(--gutter);
+  padding: clamp(4rem, 3rem + 3vw, 7rem) var(--gutter);
 }
 /* The header lies over the wall's first screen, on the wall's ground in both themes. The wall
-   leaves it `--headroom`: its one row, or its two on a phone. */
+   leaves it `--headroom`, the height of its row. */
 .scene:has(> .masthead) {
   --headroom: 4.8125rem;
 }
@@ -1108,11 +1099,6 @@ p {
   z-index: 1;
   inset: 0 0 auto;
 }
-@media (max-width: 700px) {
-  .scene:has(> .masthead) {
-    --headroom: 8.3125rem;
-  }
-}
 #home-title {
   scroll-margin-top: var(--space-8);
 }
@@ -1122,70 +1108,36 @@ p {
 .hero {
   padding-top: 0;
 }
-/* Press clippings, side by side, the second a beat after the first. */
-.clippings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 26rem));
-  gap: var(--space-8) var(--space-12);
-  align-items: start;
-}
-.clippings > :nth-child(2) {
-  --drop-delay: 160ms;
-}
-.press1925 {
-  display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 36rem);
-  gap: var(--space-12);
-  align-items: center;
-}
-@media (max-width: 860px) {
-  .clippings,
-  .press1925 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 .beat > * + *,
-.apertura-text > * + *,
-.hero-text > * + *,
-.beat-text > * + * {
+.chapter > * + *,
+.stack > * + * {
   margin-top: var(--space-8);
 }
 .beat > .figure,
-.beat > .scrolly,
-.beat > .press-row {
-  margin-top: var(--space-16);
+.beat > .duo,
+.chapter > .duo,
+.beat > .duo + *,
+.chapter > .duo + *,
+.beat > .figure + *,
+.chapter > .units-figure {
+  margin-top: var(--space-12);
 }
 .beat > .press-figure {
   margin-top: var(--space-6);
 }
 
-/* A wide window sets each text beside what it talks about. */
-@media (min-width: 1000px) {
-  .split,
-  .head,
-  .pair {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-8) var(--space-16);
-    align-items: center;
-  }
-  .head {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-  }
-  .pair {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .beat.split > *,
-  .head > *,
-  .pair > * {
-    margin-top: 0;
-  }
+/* Two things read side by side, the second landing a beat after the first. */
+.duo {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+  align-items: start;
 }
-@media (max-width: 999px) {
-  .head > * + *,
-  .pair > * + * {
-    margin-top: var(--space-8);
+.duo > :nth-child(2) {
+  --drop-delay: 160ms;
+}
+@media (min-width: 1000px) {
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1199,10 +1151,12 @@ p {
   font-size: clamp(1.375rem, 1rem + 1.5vw, 2.25rem);
   font-weight: 300;
   line-height: 1.2;
+  text-wrap: balance;
 }
 .answer {
-  max-width: 17ch;
+  max-width: 20ch;
   margin-top: var(--space-4);
+  text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -1235,16 +1189,46 @@ h2 .answer {
   min-width: 0;
 }
 
-/* History: the steps scroll past one chart. */
+/* History: each event is a chapter under one thin chart, which marks the event being read. */
+.history-chart {
+  --timeline-aspect: auto;
+  --timeline-min-height: clamp(7rem, 20vh, 12rem);
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: var(--space-8) var(--gutter) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  background: var(--ground);
+}
+.chapters {
+  /* Keeps the cards of a chapter under the chart they scroll past. */
+  isolation: isolate;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chapter {
+  padding: var(--space-16) 0;
+}
+.chapter p:not([class]) {
+  color: var(--on-scene-muted);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+/* The word and the water: the steps scroll past one chart. */
 .scrolly {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: var(--space-12);
 }
 .scrolly-chart {
-  --timeline-aspect: 2 / 1;
   position: sticky;
-  top: var(--space-12);
+  top: 0;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
   grid-column: 2;
   grid-row: 1;
   align-self: start;
@@ -1262,7 +1246,7 @@ h2 .answer {
   align-content: center;
   gap: var(--space-4);
   max-width: 30rem;
-  min-height: 36vh;
+  min-height: 56vh;
   padding: var(--space-8) 0;
   color: var(--on-scene-muted);
   font-size: var(--text-lead);
@@ -1276,6 +1260,14 @@ h2 .answer {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.12;
+  text-wrap: balance;
+}
+/* The week's sea, beside the word it is read against. */
+.step-sea {
+  color: var(--on-scene);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
 }
 .punch {
   max-width: 24ch;
@@ -1284,6 +1276,7 @@ h2 .answer {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.12;
+  text-wrap: balance;
 }
 .beat > .punch {
   margin-top: var(--space-12);
@@ -1308,23 +1301,21 @@ h2 .answer {
 }
 .units-figure figcaption {
   color: var(--on-scene-muted);
-  font-size: var(--text-meta);
-  line-height: 1.45;
-}
-/* A grid of under a hundred squares reads as a count, not a field, at about a phone's width. */
-.units-figure--narrow {
-  max-width: 20rem;
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
 
 /* What the early-warning system has and lacks, one part per line. */
 .checklist {
   display: grid;
   gap: var(--space-2);
-  margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-display);
   font-size: var(--text-body);
+}
+.beat > .checklist {
+  margin: var(--space-4) 0 0;
 }
 .checklist span {
   display: inline-block;
@@ -1472,16 +1463,20 @@ h2 .answer {
   letter-spacing: -0.03em;
   text-decoration: none;
 }
+@media (max-width: 520px) {
+  .actions a {
+    padding: 0 var(--space-4);
+    font-size: var(--text-body);
+  }
+}
 @media (max-width: 860px) {
   .scrolly {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .scrolly-chart {
-    --timeline-aspect: 16 / 9;
-    --timeline-max-height: 22vh;
     z-index: 2;
-    top: 0;
+    min-height: 0;
     grid-column: 1;
     margin: 0 calc(var(--gutter) * -1);
     padding: var(--space-6) var(--gutter) var(--space-3);

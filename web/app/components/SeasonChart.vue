@@ -43,7 +43,7 @@ const WEEK = 7
 
 const root = ref<HTMLElement | null>(null)
 const { width, drawn } = useChartFrame(root)
-const height = computed(() => Math.round(Math.min(520, Math.max(280, width.value * 0.52))))
+const height = computed(() => Math.round(Math.min(440, Math.max(280, width.value * 0.52))))
 const narrow = computed(() => width.value < 480)
 
 const allValues = computed(() => [
@@ -97,33 +97,91 @@ const normalPeak = computed(() =>
 )
 const accent = computed(() => props.lines.find((line) => line.tone === 'accent') ?? null)
 const accentEnd = computed(() => accent.value?.points.at(-1) ?? null)
-/** The end value reads away from the nearer edge, so early in the season it clears the y ticks. */
-const endAnchor = computed(() =>
-  accentEnd.value && accentEnd.value.day < SEASON_DAYS / 2
-    ? { x: x(accentEnd.value.day) - 6, anchor: 'start' as const }
-    : { x: x(accentEnd.value?.day ?? 0) + 6, anchor: 'end' as const },
-)
+// The width of the end value, the widest label beside the season's last point.
+const END_WIDTH = 120
+/** The end value reads back over the season, clear of the gap and the arrow, once it fits there. */
+const endAnchor = computed(() => {
+  const at = x(accentEnd.value?.day ?? 0)
+  return at - END_WIDTH < MARGIN.left
+    ? { x: at - 6, anchor: 'start' as const }
+    : { x: at - 4, anchor: 'end' as const }
+})
 const pastEnds = computed(() =>
   props.lines.flatMap((line) => {
     const end = line.tone === 'past' ? line.points.at(-1) : undefined
     return end ? [{ id: line.id, label: line.label, end }] : []
   }),
 )
+// A 14px bold serif averages about 7.5px a character; the server has no text metrics.
+const LABEL_CHAR = 7.5
+const LABEL_HEIGHT = 14
+const LABEL_LINE = 17
+/** Every point a label must not cover. */
+const drawnPoints = computed(() =>
+  [...props.normal, ...props.lines.flatMap((line) => line.points)].map((point) => ({
+    x: x(point.day),
+    y: y(point.value),
+  })),
+)
+const isClear = (box: { x0: number; x1: number; y0: number; y1: number }) =>
+  !drawnPoints.value.some(
+    (point) => point.x >= box.x0 && point.x <= box.x1 && point.y >= box.y0 && point.y <= box.y1,
+  )
+// The gap is set at 20px in the display face.
+const GAP_CHAR = 11
+const GAP_HALF = 14
 const gapBracket = computed(() => {
   if (!props.gap) return null
   const end = props.lines.find((line) => line.id === props.gap!.lineId)?.points.at(-1)
   const normal = end ? pointAt(props.normal, end.day) : null
   if (!end || !normal) return null
-  return {
-    x: x(end.day) + 14,
-    top: y(Math.max(end.value, normal.value)),
-    bottom: y(Math.min(end.value, normal.value)),
-    label: props.gap.label,
-  }
+  const at = x(end.day) + 14
+  const top = y(Math.max(end.value, normal.value))
+  const bottom = y(Math.min(end.value, normal.value))
+  const labelWidth = props.gap.label.length * GAP_CHAR
+  const heights = [0.3, 0.5, 0.7, 0.85].map((share) => top + Math.max(12, (bottom - top) * share))
+  // The value reads after the bracket, or before it where a season's line runs behind it.
+  const places = [
+    ...heights.map((middle) => ({ x: at + 8, y: middle, anchor: 'start' as const })),
+    ...heights.map((middle) => ({ x: at - 12, y: middle, anchor: 'end' as const })),
+  ]
+  const label =
+    places.find((place) => {
+      const left = place.anchor === 'start' ? place.x : place.x - labelWidth
+      return isClear({
+        x0: left,
+        x1: left + labelWidth,
+        y0: place.y - GAP_HALF,
+        y1: place.y + GAP_HALF,
+      })
+    }) ?? places[0]!
+  return { x: at, top, bottom, label }
 })
-// A 14px bold serif averages about 7.5px a character; the server has no text metrics.
-const LABEL_CHAR = 7.5
-const LABEL_HEIGHT = 14
+/** A narrow chart breaks the threshold label at its comma. */
+const thresholdLines = computed(() => {
+  const label = props.threshold?.label ?? ''
+  const comma = label.indexOf(', ')
+  return narrow.value && comma > 0 ? [label.slice(0, comma + 1), label.slice(comma + 2)] : [label]
+})
+/** The normal's name sits under its curve, as near its peak as the lines and the level allow. */
+const normalPlace = computed(() => {
+  const peak = { x: x(normalPeak.value?.day ?? 0), y: y(normalPeak.value?.value ?? 0) + 32 }
+  const half = (props.normalLabel.length * LABEL_CHAR) / 2
+  const level = props.threshold ? y(props.threshold.value) : Number.NEGATIVE_INFINITY
+  for (const drop of [0, 14, 28, 42]) {
+    for (const shift of [0, 12, -12, 24, -24, 36, -36]) {
+      const place = { x: peak.x + shift, y: peak.y + drop }
+      const box = {
+        x0: place.x - half - 4,
+        x1: place.x + half + 4,
+        y0: place.y - LABEL_HEIGHT - 4,
+        y1: place.y + 6,
+      }
+      if (isClear(box) && !(level > box.y0 && level < box.y1)) return place
+    }
+  }
+  return peak
+})
 /**
  * The threshold label sits just above or below its line at the first place no series
  * crosses, then higher above it on a narrow chart, so it stays clear as the season's line
@@ -131,39 +189,43 @@ const LABEL_HEIGHT = 14
  */
 const thresholdLabel = computed(() => {
   if (!props.threshold) return null
-  const labelWidth = props.threshold.label.length * LABEL_CHAR
+  const labelWidth = Math.max(...thresholdLines.value.map((line) => line.length)) * LABEL_CHAR
+  const extra = (thresholdLines.value.length - 1) * LABEL_LINE
   const level = y(props.threshold.value)
-  const points = [...props.normal, ...props.lines.flatMap((line) => line.points)].map((point) => ({
-    x: x(point.day),
-    y: y(point.value),
-  }))
   const end = accentEnd.value ? { x: x(accentEnd.value.day), y: y(accentEnd.value.value) } : null
   const clear = (left: number, baseline: number) => {
     const box = {
       x0: left - 8,
       x1: left + labelWidth + 8,
       y0: baseline - LABEL_HEIGHT - 6,
-      y1: baseline + 6,
+      y1: baseline + extra + 6,
     }
-    const inside = (point: { x: number; y: number }, pad = 0) =>
-      point.x >= box.x0 - pad &&
-      point.x <= box.x1 + pad &&
-      point.y >= box.y0 - pad &&
-      point.y <= box.y1 + pad
-    return !points.some((point) => inside(point)) && !(end && inside(end, 24))
+    const nearEnd =
+      end &&
+      end.x >= box.x0 - 24 &&
+      end.x <= box.x1 + 24 &&
+      end.y >= box.y0 - 24 &&
+      end.y <= box.y1 + 24
+    return isClear(box) && !nearEnd
   }
-  const right = width.value - MARGIN.right - labelWidth
-  const baselines = [level - 8, level + LABEL_HEIGHT + 6, level - 26, level - 44]
+  // A narrow chart lends the label its right margin when no season's name stands there.
+  const margin = narrow.value && pastEnds.value.length === 0 ? 0 : MARGIN.right
+  const right = width.value - margin - labelWidth
+  const above = level - extra
+  const baselines = [above - 8, level + LABEL_HEIGHT + 6, above - 26, above - 44]
   for (const baseline of baselines) {
     for (let left = right; left >= MARGIN.left; left -= 12) {
       if (clear(left, baseline)) return { x: left, y: baseline }
     }
   }
-  return { x: right, y: level - 8 }
+  return { x: right, y: above - 8 }
 })
-/** A quadratic curve that bows above both ends, with its arrowhead at `to`. */
+/**
+ * A quadratic curve that bows above both ends, with its arrowhead at `to`. A narrow chart has no
+ * room for its words beside the end value, so it goes without.
+ */
 const arrowPath = computed(() => {
-  if (!props.arrow) return null
+  if (!props.arrow || narrow.value) return null
   const from = { x: x(props.arrow.from.day), y: y(props.arrow.from.value) }
   const to = { x: x(props.arrow.to.day), y: y(props.arrow.to.value) }
   const lift = Math.max(40, Math.abs(to.x - from.x) * 0.3)
@@ -281,8 +343,8 @@ const tableId = `season-table-${useId()}`
       <text
         v-if="normalPeak"
         class="label label--normal"
-        :x="x(normalPeak.day)"
-        :y="y(normalPeak.value) + 32"
+        :x="normalPlace.x"
+        :y="normalPlace.y"
         text-anchor="middle"
       >
         {{ normalLabel }}
@@ -296,7 +358,14 @@ const tableId = `season-table-${useId()}`
           :y2="y(threshold.value)"
         />
         <text v-if="thresholdLabel" class="label" :x="thresholdLabel.x" :y="thresholdLabel.y">
-          {{ threshold.label }}
+          <tspan
+            v-for="(line, index) in thresholdLines"
+            :key="line"
+            :x="thresholdLabel.x"
+            :dy="index * LABEL_LINE"
+          >
+            {{ line }}
+          </tspan>
         </text>
       </g>
 
@@ -324,11 +393,12 @@ const tableId = `season-table-${useId()}`
           <path :d="`M${gapBracket.x - 5} ${gapBracket.top}h5V${gapBracket.bottom}h-5`" />
           <text
             class="label label--gap"
-            :x="gapBracket.x + 8"
-            :y="gapBracket.top + Math.max(12, (gapBracket.bottom - gapBracket.top) * 0.3)"
+            :x="gapBracket.label.x"
+            :y="gapBracket.label.y"
+            :text-anchor="gapBracket.label.anchor"
             dy="0.32em"
           >
-            {{ gapBracket.label }}
+            {{ gap?.label }}
           </text>
         </g>
         <g v-if="arrowPath && arrow" class="arrow">

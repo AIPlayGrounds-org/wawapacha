@@ -146,10 +146,6 @@ export const place = (cell: number, columns: number) => ({
   row: Math.floor(cell / columns),
 })
 
-/** How far into `count` screens a reader is after scrolling `scrolled` pixels, in screens. */
-export const progressAt = (scrolled: number, screenHeight: number, count: number) =>
-  Math.max(0, Math.min(count - 1, scrolled / screenHeight))
-
 /** The point of the wall in the middle of the view, and how much larger it is drawn. */
 export interface Pose {
   readonly x: number
@@ -159,15 +155,13 @@ export interface Pose {
 
 /** The camera pulls back at least this far on its way from one square to another. */
 const PULL_BACK = 2.2
-/** The camera rests near each stop and travels in the middle 40% of the scroll between two. */
-const REST = 0.3
 
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-/** The camera `share` of the way from one stop to the next. */
+/** The camera `share` of the way from one pose to the next, from 0 to 1. */
 export const between = (a: Pose, b: Pose, share: number): Pose => {
-  const t = smooth(Math.max(0, Math.min(1, (share - REST) / (1 - 2 * REST))))
+  const t = smooth(share)
   if (a.zoom === b.zoom) {
     const back = Math.max(0, Math.log(a.zoom / PULL_BACK))
     const pan = smooth(t)

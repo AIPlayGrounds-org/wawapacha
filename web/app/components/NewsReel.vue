@@ -8,16 +8,14 @@ const props = defineProps<{
   cards: readonly Threaded<Card>[]
   /** Names the reel for a screen reader. */
   label: string
-  /** Holds each card longer, for lines meant to be read rather than heard as a chorus. */
-  slow?: boolean
-  /** Cuts faster than the rest, for a chorus of the same week. */
-  fast?: boolean
 }>()
 
-const CUT_MS = 1500
-const FAST_CUT_MS = 1000
-const SLOW_CUT_MS = 3200
-const cut = computed(() => (props.slow ? SLOW_CUT_MS : props.fast ? FAST_CUT_MS : CUT_MS))
+// Each card holds for the time its words take to read.
+const WORD_MS = 280
+const SHORTEST_CUT_MS = 2500
+const wordsOn = (card: Card) =>
+  (isClipCard(card) ? `${card.lift} ${card.clip.quote}` : card.lift).split(/\s+/u).length
+const cut = computed(() => Math.max(SHORTEST_CUT_MS, wordsOn(props.cards[index.value]!) * WORD_MS))
 const last = computed(() => props.cards.length - 1)
 
 // The server HTML, a reader without JavaScript and a reader who asked for less motion get every
@@ -196,7 +194,7 @@ const toggleLabel = computed(() =>
    under it never moves. A hidden card stays in the accessibility tree: the list is read whole. */
 .is-reel .cards > li {
   grid-area: 1 / 1;
-  align-content: center;
+  align-content: start;
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease-out;

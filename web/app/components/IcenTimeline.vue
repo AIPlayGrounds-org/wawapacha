@@ -17,8 +17,6 @@ const props = defineProps<{
   level: number | null
   /** Id of the mark to bring forward. Null shows every mark alike. */
   focus: string | null
-  /** Names ENFEN's neutral band, drawn behind the series. */
-  bandLabel?: string
 }>()
 
 const WIDTH = 1000
@@ -97,13 +95,6 @@ const decades = computed(() =>
         />
       </svg>
       <span
-        v-if="bandLabel"
-        class="band-label"
-        :style="{ top: percent(y(ICEN_NEUTRAL.high), HEIGHT) }"
-        aria-hidden="true"
-        >{{ bandLabel }}</span
-      >
-      <span
         v-for="mark in placedMarks"
         :key="mark.id"
         class="mark"
@@ -134,7 +125,7 @@ const decades = computed(() =>
 .plot {
   position: relative;
   aspect-ratio: var(--timeline-aspect, 16 / 6);
-  min-height: 15rem;
+  min-height: var(--timeline-min-height, 15rem);
   max-height: var(--timeline-max-height, 60vh);
   width: 100%;
 }
@@ -147,18 +138,6 @@ svg {
 }
 .band {
   fill: color-mix(in srgb, var(--on-deep-muted) 16%, transparent);
-}
-.band-label {
-  position: absolute;
-  left: 0;
-  padding: 2px 0 0 4px;
-  color: var(--on-deep-muted);
-  font-size: var(--text-label);
-  font-style: italic;
-  line-height: 1.2;
-  text-shadow:
-    0 0 4px var(--deep),
-    0 0 2px var(--deep);
 }
 .area--warm {
   fill: var(--warm-on-deep);
@@ -199,9 +178,8 @@ line {
   font-family: var(--font-display);
   font-size: var(--text-meta);
   font-weight: 700;
-  text-shadow:
-    0 0 4px var(--deep),
-    0 0 2px var(--deep);
+  padding: 0 var(--space-1);
+  background: var(--deep);
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
   text-align: center;

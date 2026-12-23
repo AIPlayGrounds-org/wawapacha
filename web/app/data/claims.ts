@@ -4,7 +4,7 @@ const verifiedClaims = {
   'enso-is-ocean-atmosphere-pattern':
     'ENSO es un patrón natural de cambios del océano y la atmósfera del Pacífico tropical que influye en el tiempo estacional.',
   'oni-definition-and-threshold':
-    'El ONI es la media móvil de tres meses de la anomalía de TSM en Niño 3.4; NOAA usa ±0,5 °C y cinco temporadas móviles consecutivas para marcar episodios históricos.',
+    'El ONI es la media móvil de tres meses de la anomalía de TSM en Niño 3.4; NOAA usa ±0,5 °C y cinco temporadas móviles consecutivas para marcar episodios históricos.',
   'roni-is-current-official-index':
     'Desde 2026, NOAA usa el RONI para el monitoreo y la predicción oficiales de ENSO.',
   'icen-definition':
@@ -18,7 +18,7 @@ const verifiedClaims = {
   'northwest-rainfall-regression-models':
     'En el noroeste del Perú, el estudio de Tumbes-Piura construyó modelos de regresión entre la TSM y la lluvia para hacer predicciones mensuales.',
   'enfen-alert-states':
-    'El sistema de alerta de ENFEN tiene cinco estados y se anuncia en cada comunicado; Vigilancia se activa cuando el pronóstico indica una probabilidad superior al 50 % de condiciones cálidas.',
+    'El sistema de alerta de ENFEN tiene cinco estados y se anuncia en cada comunicado; Vigilancia se activa cuando el pronóstico indica una probabilidad superior al 50 % de condiciones cálidas.',
   'alerts-are-probabilistic-and-updated':
     'Los estados de alerta de ENFEN tienen incertidumbre y se actualizan con observaciones y predicciones.',
   'historical-coastal-chronology':
@@ -30,7 +30,7 @@ const verifiedClaims = {
   'noaa-enso-strength-probabilities':
     'El producto de probabilidades de intensidad de NOAA CPC muestra nueve temporadas móviles de tres meses y categorías de intensidad de El Niño y La Niña.',
   'noaa-enso-probability-meaning':
-    'NOAA CPC expresa la intensidad como el porcentaje de probabilidad de cada categoría en cada temporada, verificado con el RONI en Niño 3.4 con umbrales de 0,5 °C; un 0 % es aproximado, no imposible, y la intensidad del evento no equivale necesariamente a la intensidad de su impacto.',
+    'NOAA CPC expresa la intensidad como el porcentaje de probabilidad de cada categoría en cada temporada, verificado con el RONI en Niño 3.4 con umbrales de 0,5 °C; un 0 % es aproximado, no imposible, y la intensidad del evento no equivale necesariamente a la intensidad de su impacto.',
   'chirps-rainfall-estimates':
     'CHIRPS combina estimaciones satelitales de lluvia con observaciones de estaciones para producir una serie de precipitación cuadriculada de 0,05° sobre tierra.',
   'chirps-pentad-latency':
@@ -42,7 +42,7 @@ const verifiedClaims = {
   'glofas-river-discharge-forecast':
     'El producto GloFAS de caudal simulado documenta disponibilidad desde 1984 y un pronóstico de hasta siete meses.',
   'glofas-river-point-limits':
-    'El caudal de GloFAS se calcula con una malla de 5 km: para unas coordenadas la API devuelve el caudal del río más grande en un área de 5 km, y puede no elegir el río más cercano.',
+    'El caudal de GloFAS se calcula con una malla de 5 km: para unas coordenadas la API devuelve el caudal del río más grande en un área de 5 km, y puede no elegir el río más cercano.',
   'glofas-ensemble-percentiles':
     'El producto de caudal de GloFAS ofrece percentiles del conjunto para los pronósticos, cuando están disponibles.',
   'senamhi-hydrometeorological-stations':
@@ -124,13 +124,13 @@ const verifiedClaims = {
   'cpc-weekly-oisst-base-1991-2020':
     'Los índices Niño semanales OISST.v2.1 de CPC usan un periodo base 1991–2020.',
   'weekly-nino12-record-2026-09-30':
-    'En el archivo semanal OISST.v2.1 de CPC (wksst9120.for), leído el 10 de octubre de 2026, la anomalía semanal más alta de Niño 1+2 es +5,3 °C, en la semana centrada el 30 de setiembre de 2026; antes de 2026 el máximo es +4,5 °C, en la semana del 29 de junio de 1983. CPC corrige las últimas semanas del archivo; el valor más reciente es provisional.',
+    'En el archivo semanal OISST.v2.1 de CPC (wksst9120.for), leído el 10 de octubre de 2026, la anomalía semanal más alta de Niño 1+2 es +5,3 °C, en la semana centrada el 30 de setiembre de 2026; antes de 2026 el máximo es +4,5 °C, en la semana del 29 de junio de 1983. CPC corrige las últimas semanas del archivo; el valor más reciente es provisional.',
   'weekly-nino12-2026-09-23':
-    'En la semana centrada el 23 de setiembre de 2026, la anomalía semanal OISST fue +4,7 °C en Niño 1+2 y +3,1 °C en Niño 3.4, según el archivo wksst9120.for de CPC y el Informe Técnico ENFEN Año 12 N° 17.',
+    'En la semana centrada el 23 de setiembre de 2026, la anomalía semanal OISST fue +4,7 °C en Niño 1+2 y +3,1 °C en Niño 3.4, según el archivo wksst9120.for de CPC y el Informe Técnico ENFEN Año 12 N° 17.',
   'cpc-weekly-relative-oisst-is-another-file':
-    'CPC publica dos archivos semanales de Niño con el mismo periodo base 1991–2020: "Weekly OISST.v2.1" (wksst9120.for) y "Weekly Relative OISST.v2.1" (rel_wksst9120.txt). Son series distintas: el 23 de setiembre de 2026 dan +4,7 °C y +3,9 °C en Niño 1+2, y en la serie relativa el máximo es +4,6 °C, del 29 de junio de 1983. ENFEN cita +4,7 °C, el valor de wksst9120.for.',
+    'CPC publica dos archivos semanales de Niño con el mismo periodo base 1991–2020: "Weekly OISST.v2.1" (wksst9120.for) y "Weekly Relative OISST.v2.1" (rel_wksst9120.txt). Son series distintas: el 23 de setiembre de 2026 dan +4,7 °C y +3,9 °C en Niño 1+2, y en la serie relativa el máximo es +4,6 °C, del 29 de junio de 1983. ENFEN cita +4,7 °C, el valor de wksst9120.for.',
   'enfen-it17-nino12-sst-marine-heatwave':
-    'El Informe Técnico ENFEN Año 12 N° 17 dice que durante setiembre de 2026 la TSM en la región Niño 1+2 tuvo anomalías positivas de +4 °C a +7 °C en gran parte del área, y que al 22 de setiembre la ola de calor marina cubría el 100 % de la franja de 150 mn entre 4°S y 18,5°S.',
+    'El Informe Técnico ENFEN Año 12 N° 17 dice que durante setiembre de 2026 la TSM en la región Niño 1+2 tuvo anomalías positivas de +4 °C a +7 °C en gran parte del área, y que al 22 de setiembre la ola de calor marina cubría el 100 % de la franja de 150 mn entre 4°S y 18,5°S.',
   'enfen-it17-intro-impacts':
     'El Informe Técnico ENFEN Año 12 N° 17 afirma, sin cifras, que las condiciones cálidas anómalas sobre el Pacífico oriental, frente a la costa norte de Perú y durante el verano austral, generan lluvias intensas que causan impactos en los sectores socioeconómicos.',
   'enfen-it17-models-disagree':
@@ -140,33 +140,33 @@ const verifiedClaims = {
   'enfen-2026-coast-magnitude-wording':
     'En 2026 ENFEN cambió la magnitud que pronosticaba para El Niño Costero (región Niño 1+2) en el Resumen Ejecutivo de cada comunicado: débil (N° 01, 15 de enero), débil con posible magnitud moderada en julio (N° 03, 13 de febrero), débil con posible magnitud moderada entre junio y julio (N° 07, 16 de abril), fuerte entre junio y septiembre (N° 11, 15 de junio), fuerte con la extraordinaria no descartada (N° 13, 17 de julio), entre fuerte y extraordinaria (N° 14, 14 de agosto), extraordinaria de setiembre de 2026 a enero de 2027 (N° 15, 28 de agosto) y con la más alta probabilidad de magnitud extraordinaria (N° 16, 14 de setiembre). El N° 17 del 28 de setiembre sigue en enfen-co17-coast-extraordinaria-jan2027.',
   'roni-definition':
-    'El RONI es la media móvil de tres meses de las anomalías de TSM ERSST.v6 en Niño 3.4 menos la anomalía media del trópico (20°N–20°S), ajustada para que su varianza iguale la del índice Niño 3.4. Usa el umbral de ±0,5 °C sobre la base 1991–2020, y NOAA dice que los umbrales y definiciones no cambian respecto del ONI.',
+    'El RONI es la media móvil de tres meses de las anomalías de TSM ERSST.v6 en Niño 3.4 menos la anomalía media del trópico (20°N–20°S), ajustada para que su varianza iguale la del índice Niño 3.4. Usa el umbral de ±0,5 °C sobre la base 1991–2020, y NOAA dice que los umbrales y definiciones no cambian respecto del ONI.',
   'noaa-enso-alert-status-2026-10':
     'En la discusión de diagnóstico ENSO emitida el 8 de octubre de 2026, el Climate Prediction Center de NOAA mantiene el estado "El Niño Advisory" y dice que El Niño continúa fortaleciéndose, con un evento de fuerte a muy fuerte probable hasta enero–marzo de 2027.',
   'oni-roni-2026-seasons':
-    'En los archivos oni.ascii.txt y RONI.ascii.txt de CPC, la anomalía de JAS 2026 es 2,16 °C en el ONI y 1,69 °C en el RONI; en cada una de las ocho temporadas de 2026 (DJF a JAS) el ONI supera al RONI en 0,42 a 0,55 °C.',
+    'En los archivos oni.ascii.txt y RONI.ascii.txt de CPC, la anomalía de JAS 2026 es 2,16 °C en el ONI y 1,69 °C en el RONI; en cada una de las ocho temporadas de 2026 (DJF a JAS) el ONI supera al RONI en 0,42 a 0,55 °C.',
   'impact-1983-cepal-total':
-    'CEPAL estimó en 3 480 millones de dólares los daños totales de los desastres naturales de 1982–1983 en Bolivia, Ecuador y Perú, de los cuales 2 000 millones corresponden a Perú. El Cuadro 2 da para Perú 2001,8 millones en total: 1209,6 directos y 792,2 indirectos.',
+    'CEPAL estimó en 3 480 millones de dólares los daños totales de los desastres naturales de 1982–1983 en Bolivia, Ecuador y Perú, de los cuales 2 000 millones corresponden a Perú. El Cuadro 2 da para Perú 2001,8 millones en total: 1209,6 directos y 792,2 indirectos.',
   'impact-1983-paho-deaths':
     'La Tabla 1 de la OPS (documento CE122/10, 4 de mayo de 1998) atribuye 380 muertes en Perú al fenómeno de 1982/1983. Es una tabla preliminar tomada de una página web de la OPS en Ecuador, no un conteo final.',
   'impact-1998-paho-deaths':
-    'La misma Tabla 1 de la OPS registra para Perú en 1997/1998 203 muertes y 107 heridos, acumulados a marzo de 1998; la columna de desaparecidos dice "No data". Es una cifra preliminar, no un conteo final.',
+    'La misma Tabla 1 de la OPS registra para Perú en 1997/1998 203 muertes y 107 heridos, acumulados a marzo de 1998; la columna de desaparecidos dice "No data". Es una cifra preliminar, no un conteo final.',
   'impact-1998-paho-health-facilities':
-    'La OPS informó a principios de 1998 que en Perú el 9,5 % (437 de 4 576) de los establecimientos de salud había sufrido daños: 2 % de los hospitales (9 de 443) y 10,3 % de los demás centros de salud (428 de 4 133).',
+    'La OPS informó a principios de 1998 que en Perú el 9,5 % (437 de 4 576) de los establecimientos de salud había sufrido daños: 2 % de los hospitales (9 de 443) y 10,3 % de los demás centros de salud (428 de 4 133).',
   'impact-2017-paho-sinpad-may':
-    'Según el SINPAD, actualizado al 17 de mayo de 2017, se reportaban 231 874 damnificados, 1 129 013 afectados y 143 fallecidos por el Niño Costero; son cifras parciales a esa fecha.',
+    'Según el SINPAD, actualizado al 17 de mayo de 2017, se reportaban 231 874 damnificados, 1 129 013 afectados y 143 fallecidos por el Niño Costero; son cifras parciales a esa fecha.',
   'impact-1998-caf-total':
-    'La CAF estimó en 3 500 millones de dólares los daños totales del Fenómeno El Niño 1997–98 en Perú: 1 612 millones directos (46 %) y 1 888 millones indirectos (54 %), con la metodología de CEPAL sobre cifras de instituciones públicas. La propia CAF advierte que esa información contiene imprecisiones.',
+    'La CAF estimó en 3 500 millones de dólares los daños totales del Fenómeno El Niño 1997–98 en Perú: 1 612 millones directos (46 %) y 1 888 millones indirectos (54 %), con la metodología de CEPAL sobre cifras de instituciones públicas. La propia CAF advierte que esa información contiene imprecisiones.',
   'impact-1998-caf-by-sector':
-    'Según la CAF, en 1997–98 los sectores productivos fueron los más afectados (46 % del daño total; agropecuario 17 %, industria 19 %, comercio 8 %) y el transporte fue el segundo en importancia (21 %).',
+    'Según la CAF, en 1997–98 los sectores productivos fueron los más afectados (46 % del daño total; agropecuario 17 %, industria 19 %, comercio 8 %) y el transporte fue el segundo en importancia (21 %).',
   'impact-1998-caf-share-of-gdp':
-    'La CAF estimó que Perú tuvo en 1997–98 pérdidas por más de 3 500 millones de dólares, más del 4,5 % del PIB de 1997.',
+    'La CAF estimó que Perú tuvo en 1997–98 pérdidas por más de 3 500 millones de dólares, más del 4,5 % del PIB de 1997.',
   'impact-8283-9798-caf-comparison':
-    'La CAF comparó los daños de 1982–83 y 1997–98 en Perú: los totales son muy similares (diferencia de 4 %, dentro del margen de error); el evento de 1982–83 representó cerca del 7 % del PIB y el de 1997–98 el 5 %.',
+    'La CAF comparó los daños de 1982–83 y 1997–98 en Perú: los totales son muy similares (diferencia de 4 %, dentro del margen de error); el evento de 1982–83 representó cerca del 7 % del PIB y el de 1997–98 el 5 %.',
   'impact-1998-caf-early-tally':
-    'Al terminar la fase de contingencia, el volumen de la CAF informa un balance de más de 140 muertos, 140 mil viviendas dañadas y 140 puentes destruidos, sin nombrar la institución que contó. Es un balance temprano, no un conteo final.',
+    'Al terminar la fase de contingencia, el volumen de la CAF informa un balance de más de 140 muertos, 140 mil viviendas dañadas y 140 puentes destruidos, sin nombrar la institución que contó. Es un balance temprano, no un conteo final.',
   'impact-2017-indeci-summary':
-    'El documento de lecciones aprendidas de INDECI, el Programa Mundial de Alimentos, Save the Children y USAID (2018) reproduce, como cifras nacionales de la temporada de lluvias diciembre 2016 – junio 2017 actualizadas al 28 de junio de 2017: 283 152 damnificados, 1 432 867 afectados, 159 fallecidos, 29 821 viviendas colapsadas, 347 633 afectadas y 25 361 inhabitables.',
+    'El documento de lecciones aprendidas de INDECI, el Programa Mundial de Alimentos, Save the Children y USAID (2018) reproduce, como cifras nacionales de la temporada de lluvias diciembre 2016 – junio 2017 actualizadas al 28 de junio de 2017: 283 152 damnificados, 1 432 867 afectados, 159 fallecidos, 29 821 viviendas colapsadas, 347 633 afectadas y 25 361 inhabitables.',
   'impact-2017-indeci-registry-limits':
     'En la Tabla 3 de ese documento (recomendaciones de los últimos desastres), la fila 7, "Metodología y herramienta de registro de daños y evaluación de necesidades", recomienda para el Fenómeno El Niño Costero 2017 replantear el modelo de evaluación de daños y de identificación de personas damnificadas, y para el FEN 1997–1998 institucionalizar la evaluación de los daños en la fase de emergencia.',
   'impact-2017-enfen-qualitative':
@@ -174,7 +174,7 @@ const verifiedClaims = {
   'impact-2017-enfen-fisheries':
     'ENFEN informó que en el verano de 2017 la anchoveta se desplazó al sur de los 10°S (Huarmey), estuvo replegada hacia la costa y no desovó, y que aumentó la disponibilidad de recursos de aguas cálidas como caballa, bonito y atunes. El informe no da toneladas.',
   'enfen-it2017-station-rain-records':
-    'ENFEN informa que en febrero y marzo de 2017 la estación Morropón (Piura) registró el 22 de febrero la precipitación más alta del registro histórico de febrero (150 mm en 24 h), la estación Partidor (Tambo Grande, Piura) 258,5 mm en 24 h el día 3 de marzo y la estación Jayanca (Lambayeque) 113 mm en 24 h el día 4, el segundo valor más alto de toda su serie. Son totales de 24 horas, no del evento.',
+    'ENFEN informa que en febrero y marzo de 2017 la estación Morropón (Piura) registró el 22 de febrero la precipitación más alta del registro histórico de febrero (150 mm en 24 h), la estación Partidor (Tambo Grande, Piura) 258,5 mm en 24 h el día 3 de marzo y la estación Jayanca (Lambayeque) 113 mm en 24 h el día 4, el segundo valor más alto de toda su serie. Son totales de 24 horas, no del evento.',
   'enfen-it2017-rain-intensity-classes':
     'ENFEN dice que en 2017 hubo lluvias de "fuertes" a "extremadamente fuertes", principalmente en las zonas bajas y medias de Tumbes, Piura y Lambayeque, y que Piura, Chiclayo, Trujillo y Huarmey soportaron lluvias intensas que superaron récords históricos observados solamente en eventos El Niño extraordinarios. En el informe las lluvias "fuertes", "muy fuertes" y "extremadamente fuertes" son los percentiles 90, 95 y 99 de la precipitación diaria.',
   'enfen-it2017-accumulation-vs-1983-1998':
@@ -184,11 +184,11 @@ const verifiedClaims = {
   'senamhi-69-2026-2017-generalised-humid':
     'SENAMHI dice que el evento de 2017 presentó condiciones húmedas generalizadas en gran parte del territorio durante el trimestre EFM; "gran parte del territorio" no es la costa.',
   'senamhi-69-2026-nino-costero-composite-coasts':
-    'En el compuesto de máximas anomalías de SENAMHI para El Niño Costero (EFM 2017 y 2023), las anomalías más extremas (>250 %) están en la costa norte entre 3°S y 6°S, y la señal húmeda se extiende a lo largo de toda la franja costera hasta unos 17,5°S con anomalías muy húmedas (100 %–250 %). El compuesto es el máximo celda por celda de dos eventos.',
+    'En el compuesto de máximas anomalías de SENAMHI para El Niño Costero (EFM 2017 y 2023), las anomalías más extremas (>250 %) están en la costa norte entre 3°S y 6°S, y la señal húmeda se extiende a lo largo de toda la franja costera hasta unos 17,5°S con anomalías muy húmedas (100 %–250 %). El compuesto es el máximo celda por celda de dos eventos.',
   'senamhi-69-2026-nino-costero-composite-limits':
     'SENAMHI advierte que el patrón del compuesto de El Niño Costero no debe interpretarse como el comportamiento típico de un Niño Costero en EFM, sino como el escenario más extremo registrado entre 2017 y 2023; que en la costa árida las anomalías porcentuales deben leerse en términos cualitativos; y que en 2023 el calentamiento costero se consolidó hacia marzo, con lluvias intensificadas por el ciclón Yaku en la costa norte y central.',
   'senamhi-pisco-coverage-from-1981':
-    'SENAMHI describe PISCO v2.2 como un producto grillado de acumulados mensuales de precipitación a 0,1° (unos 10 km), con cobertura temporal desde enero de 1981 y cobertura espacial del territorio peruano. No son series de estaciones.',
+    'SENAMHI describe PISCO v2.2 como un producto grillado de acumulados mensuales de precipitación a 0,1° (unos 10 km), con cobertura temporal desde enero de 1981 y cobertura espacial del territorio peruano. No son series de estaciones.',
   'chirps-pentad-6-days':
     'En CHIRPS cada mes tiene seis pentadas: las cinco primeras tienen cinco días y la sexta, de entre 3 y 6 días, cierra el mes. CHC añade que los productos diarios rnl y sat suman el mismo total pentadal de CHIRPS3.',
   'chirps-preliminary-provisional':
@@ -208,7 +208,7 @@ const verifiedClaims = {
   'impact-2017-plain':
     'ENFEN calificó El Niño Costero de 2017 como de magnitud moderada y dice que, por sus lluvias e inundaciones, se puede considerar el tercer Fenómeno El Niño más intenso de al menos los últimos cien años para el Perú.',
   'impact-2017-people':
-    'Las cifras de INDECI al 28 de junio de 2017 para la temporada de lluvias de diciembre de 2016 a junio de 2017 son 159 fallecidos, 283 152 damnificados y 1 432 867 afectados.',
+    'Las cifras de INDECI al 28 de junio de 2017 para la temporada de lluvias de diciembre de 2016 a junio de 2017 son 159 fallecidos, 283 152 damnificados y 1 432 867 afectados.',
   'forecast-uncertainty-plain':
     'Las alertas de ENFEN se basan en pronósticos probabilísticos, con incertidumbre, y se actualizan con nuevas observaciones y con las predicciones de los modelos.',
   'icen-revises-plain':
@@ -218,7 +218,7 @@ const verifiedClaims = {
   'apoyo-2026-trajectory':
     'En julio de 2026, APOYO Consultoría escribió que el mar frente a la costa alcanzó el umbral de un Niño extremo y seguía una trayectoria muy similar a la de 1997-1998.',
   'infobae-2026-11-17-tumbes':
-    'El 17 de noviembre de 2026 a las 04:00, el río Tumbes llevaba 840,83 m³/s en El Tigre, sobre el umbral naranja de 800 m³/s; el rojo es 1 000 m³/s.',
+    'El 17 de noviembre de 2026 a las 04:00, el río Tumbes llevaba 840,83 m³/s en El Tigre, sobre el umbral naranja de 800 m³/s; el rojo es 1 000 m³/s.',
   'tv-1983-film-devastador':
     'Un documental del gobierno de 1983 llamó «devastador» al fenómeno de El Niño.',
   'tv-latina-1997-drenes':
@@ -226,26 +226,26 @@ const verifiedClaims = {
   'tv-latina-1997-devastador':
     'En 1997, Latina dijo desde Piura que el fenómeno de El Niño ya se presentaba devastador.',
   'tv-tvperu-2017-2400':
-    'En su balance de 2017, TV Perú recordó que la cuenca del río Piura estaba preparada para 2 400 m³/s y que la costa, Lima incluida, no tiene alcantarillado ni drenaje para lluvias intensas; llamó a 2017 «el más brutal».',
+    'En su balance de 2017, TV Perú recordó que la cuenca del río Piura estaba preparada para 2 400 m³/s y que la costa, Lima incluida, no tiene alcantarillado ni drenaje para lluvias intensas; llamó a 2017 «el más brutal».',
   'igp-woodman-2014-stable':
     'En la costa no llueve porque la atmósfera es muy estable, por el mar frío y la subsidencia; para que llueva fuerte tiene que volverse inestable.',
   'igp-woodman-2014-threshold':
-    'Basta con que el mar supere unos 26 °C para que llueva mucho; por debajo, la lluvia intensa es improbable, pero no imposible.',
+    'Basta con que el mar supere unos 26 °C para que llueva mucho; por debajo, la lluvia intensa es improbable, pero no imposible.',
   'igp-woodman-2014-season': 'Si El Niño no ocurre en verano, probablemente no trae lluvias.',
   'elcomercio-1925-alisio':
     'En marzo de 1925, El Comercio explicó el aguacero de Lima con nubes del alisio que en ciertos años cruzan los Andes; admitía que la razón última no se sabía.',
   'elperuano-2023-1983-cronica':
-    'Las lluvias de 1983 empezaron a fines de noviembre de 1982; Piura y Tumbes quedaron incomunicadas por aire, mar y tierra. El 28 de julio de 1983 se contaban 1 330 000 damnificados, 512 muertos y 120 000 hectáreas perdidas.',
+    'Las lluvias de 1983 empezaron a fines de noviembre de 1982; Piura y Tumbes quedaron incomunicadas por aire, mar y tierra. El 28 de julio de 1983 se contaban 1 330 000 damnificados, 512 muertos y 120 000 hectáreas perdidas.',
   'igp-woodman-2014-piura-1983':
-    'En 1983 llovieron 2 400 mm en la ciudad de Piura, donde el promedio es de 60 mm al año: unos cuarenta años de lluvia en uno.',
+    'En 1983 llovieron 2 400 mm en la ciudad de Piura, donde el promedio es de 60 mm al año: unos cuarenta años de lluvia en uno.',
   'igp-woodman-2014-28c':
-    'En 1982-83 y 1997-98 el mar frente a Piura pasó de 28 °C y la lluvia de un mes llegó a 70 cm.',
+    'En 1982-83 y 1997-98 el mar frente a Piura pasó de 28 °C y la lluvia de un mes llegó a 70 cm.',
   'uni-sanchez-piura-1983':
-    'En 1983, durante 189 días de crecida, el río Piura llegó a un caudal máximo de 3 200 m³/s el 7 de mayo.',
+    'En 1983, durante 189 días de crecida, el río Piura llegó a un caudal máximo de 3 200 m³/s el 7 de mayo.',
   'udep-rojas-2014-aguinaldo':
     'El 25 de diciembre de 1982, El Tiempo de Piura celebró que el río volvía a pasar bajo los puentes tras unos diez años seco, «como un aguinaldo de Navidad».',
   'udep-rojas-2014-13-horas':
-    'El 27 de enero de 1983, El Tiempo de Piura tituló «Lluvia anegó las ciudades»: 13 horas seguidas de lluvia, 68 milímetros.',
+    'El 27 de enero de 1983, El Tiempo de Piura tituló «Lluvia anegó las ciudades»: 13 horas seguidas de lluvia, 68 milímetros.',
   'elcomercio-1983-senor-milagros':
     'El 3 de mayo de 1983, El Comercio tituló que Lima devota imploró al Señor de los Milagros que cesaran las calamidades.',
   'tv-1983-film-pronostico':
@@ -253,7 +253,7 @@ const verifiedClaims = {
   'tv-1983-film-alcantarillado':
     'En 1983, según el documental, el agua potable y el alcantarillado no soportaron la lluvia y las calles se volvieron ríos.',
   'tv-1984-belaunde-muros':
-    'En 1984, Belaunde presentó en televisión la defensa del río Piura, 60 km de muros de piedra, «sumamente costosa», y dijo que se reconstruía mejor.',
+    'En 1984, Belaunde presentó en televisión la defensa del río Piura, 60 km de muros de piedra, «sumamente costosa», y dijo que se reconstruía mejor.',
   'tv-1984-film-manta':
     'La película de 1984 dice que familias enteras perdieron casa y enseres, sin siquiera una manta para la lluvia o el frío.',
   'glantz-2000-onset':
@@ -264,27 +264,27 @@ const verifiedClaims = {
   'elcomercio-1998-huaico-palacio':
     'El 23 de febrero de 1998, el huaico del Huaycoloro llegó a 80 metros de Palacio de Gobierno; no hubo muertos y se atendió a 200 heridos.',
   'uni-sanchez-piura-1998':
-    'En 1998, tras 161 días de crecida, el río Piura llegó a 4 424 m³/s el 12 de marzo, el máximo desde 1926; cayeron los puentes San Miguel y Bolognesi.',
+    'En 1998, tras 161 días de crecida, el río Piura llegó a 4 424 m³/s el 12 de marzo, el máximo desde 1926; cayeron los puentes San Miguel y Bolognesi.',
   'infomercado-2018-bolognesi':
     'El puente Bolognesi cayó el 16 de marzo de 1998 a las 10.20 de la mañana, cuatro días después del puente San Miguel.',
   'igp-woodman-1997-lejos':
     'En julio de 1997, el IGP esperaba un Niño lluvioso pero «lejos» de los niveles desastrosos de 1983, porque en 450 años de historia de Piura no hubo otro igual.',
   'igp-woodman-1997-4c':
-    'En julio de 1997 el mar frente al Perú ya estaba 4 °C sobre lo normal; bastan 2 °C para declarar un Niño.',
+    'En julio de 1997 el mar frente al Perú ya estaba 4 °C sobre lo normal; bastan 2 °C para declarar un Niño.',
   'caretas-1998-10-a-1':
-    'El 16 de marzo de 1998, Fujimori calculó que cada sol en prevención rendía diez. Ese mes, el desborde del río Ica dejó 120 000 damnificados.',
+    'El 16 de marzo de 1998, Fujimori calculó que cada sol en prevención rendía diez. Ese mes, el desborde del río Ica dejó 120 000 damnificados.',
   'tv-rpp-1998-ya-se-conocia':
     'Según RPP, el Niño de 1982-83 tomó al Perú desprevenido; en 1997-98 ya se conocía y el país se preparó.',
   'tv-ap-1997-fujimori-drenaje':
-    'En Tumbes, a fines de 1997, Fujimori dijo que el río llegó de golpe a 1 580 m³/s y que el drenaje funcionaba.',
+    'En Tumbes, a fines de 1997, Fujimori dijo que el río llegó de golpe a 1 580 m³/s y que el drenaje funcionaba.',
   'tv-america-1998-lima-techos':
     'En 1998, con el huaico del Huaycoloro, los vecinos de la avenida Santa Rosa se refugiaron en los techos.',
   'tv-america-1998-03-12-historia':
-    'El 12 de marzo de 1998, América Noticias informó que el río Piura alcanzó el mayor nivel de su historia, 4 424 m³/s, y destruyó un puente.',
+    'El 12 de marzo de 1998, América Noticias informó que el río Piura alcanzó el mayor nivel de su historia, 4 424 m³/s, y destruyó un puente.',
   'tv-america-1998-03-16-bolognesi':
     'El 16 de marzo de 1998, América Noticias abrió con la caída del puente Bolognesi, con gente y vehículos encima: el segundo puente que Piura perdía en cuatro días.',
   'tv-america-1998-03-16-2300':
-    'Tras la caída del Bolognesi, el gobierno dispuso que los puentes de Piura se cerraran al paso cuando el río superara 2 300 m³/s.',
+    'Tras la caída del Bolognesi, el gobierno dispuso que los puentes de Piura se cerraran al paso cuando el río superara 2 300 m³/s.',
   'andina-2017-chamorro':
     'El 15 de marzo de 2017, Evangelina Chamorro salió del lodo de un huaico que la arrastró en Punta Hermosa; su imagen recorrió los medios del país y del mundo.',
   'canaln-chamorro':
@@ -294,12 +294,12 @@ const verifiedClaims = {
   'garreaud-2018-1925':
     'Un Niño costero como el de 2017 solo se había visto en 1891 y 1925, y el de 2017 fue el más extremo.',
   'garreaud-2018-piura':
-    'En 2017 llovieron más de 700 mm en San Miguel (Piura), unas 15 veces lo normal, como solo en 1983 y 1998; el río Piura, casi seco en 2016, pasó de 700 m³/s a mediados de febrero.',
+    'En 2017 llovieron más de 700 mm en San Miguel (Piura), unas 15 veces lo normal, como solo en 1983 y 1998; el río Piura, casi seco en 2016, pasó de 700 m³/s a mediados de febrero.',
   'echevin-2018-1925': 'El Niño costero de 1925 se parece al de 2017.',
   'ramirez-2017-since-1925':
     'Un Niño tan localizado como el de 2017 no se había documentado desde 1925.',
   'takahashi-1925-lima-rain':
-    'El 10 de marzo de 1925 cayeron 12 mm en Lima en nueve horas, la segunda lluvia más grande registrada allí.',
+    'El 10 de marzo de 1925 cayeron 12 mm en Lima en nueve horas, la segunda lluvia más grande registrada allí.',
   'tv-panorama-2017-inesperadamente':
     'En marzo de 2017, Panorama dijo que el Niño costero llegó «inesperadamente» y que se activaron quebradas sin actividad en más de 50 años.',
   'tv-panorama-2017-huarmey':
@@ -311,7 +311,7 @@ const verifiedClaims = {
   'tv-latina-2017-tercera-vez':
     'En Villa Nueva Navarra, en marzo de 2017, era «la tercera vez en este año».',
   'enfen-co01-2017-probabilities':
-    'El 16 de enero de 2017, ENFEN daba 66 % a condiciones neutras, 30 % a un Niño costero débil y 1 % a uno moderado o mayor, sin alerta activa.',
+    'El 16 de enero de 2017, ENFEN daba 66 % a condiciones neutras, 30 % a un Niño costero débil y 1 % a uno moderado o mayor, sin alerta activa.',
   'bausate-2017-2015-prevention':
     'Un editor de La República recordó que en 2015 se anunció El Niño y hubo mucha preparación e inversión, y muchas notas de prevención.',
   'ramirez-2017-credibility':
@@ -348,23 +348,23 @@ const verifiedClaims = {
   'tv-1984-belaunde-culpa':
     'En 1984, Belaunde se quejó en televisión de que se culpara a las autoridades «hasta de los embates de la naturaleza».',
   'andina-2026-02-19-tumbes-rojo':
-    'El 19 de febrero de 2026, el río Tumbes alcanzó el umbral rojo con 1 181,35 m³/s en El Tigre.',
+    'El 19 de febrero de 2026, el río Tumbes alcanzó el umbral rojo con 1 181,35 m³/s en El Tigre.',
   'elperuano-2026-09-28-adelanto':
-    'En septiembre de 2026, la estación Cañaveral registró 78,5 mm en 24 horas, cuando su normal mensual es 0,5 mm. El mayor impacto se proyecta entre diciembre y el verano de 2027.',
+    'En septiembre de 2026, la estación Cañaveral registró 78,5 mm en 24 horas, cuando su normal mensual es 0,5 mm. El mayor impacto se proyecta entre diciembre y el verano de 2027.',
   'senamhi-aviso24h-327-2026':
-    'El 23 de noviembre de 2026, el Senamhi emitió el aviso 327, nivel rojo, por lluvias de fuerte a extrema intensidad en la costa interior de Tumbes y Piura: hasta 70 mm en 24 horas.',
+    'El 23 de noviembre de 2026, el Senamhi emitió el aviso 327, nivel rojo, por lluvias de fuerte a extrema intensidad en la costa interior de Tumbes y Piura: hasta 70 mm en 24 horas.',
   'takahashi-2011-extreme-regime':
     'Los Niños extremos forman su propio régimen, visto en 1982-83 y 1997-98, y en menor grado en 1877-78; por eso se puede decir poco de ellos a partir de observaciones.',
   'tv-elcomercio-2026-11-21-preparado':
     'En noviembre de 2026, El Comercio planteó que la gran pregunta no es solo cuán fuerte será El Niño 2026-2027, sino cuán preparado está el país.',
   'elbuho-2024-reconstruction':
-    'Al cerrar en 2023, la Autoridad para la Reconstrucción con Cambios había terminado 7 890 de 10 772 obras, el 73,2 %.',
+    'Al cerrar en 2023, la Autoridad para la Reconstrucción con Cambios había terminado 7 890 de 10 772 obras, el 73,2 %.',
   'apoyo-2026-readiness':
     'Según APOYO, el país llega mejor preparado que en 2017, pero aún no está listo para un evento extremo.',
   'apoyo-2026-piura-works':
-    'Piura concentra más del 25 % del monto de las obras de río y drenaje, con avance físico cercano a cero.',
+    'Piura concentra más del 25 % del monto de las obras de río y drenaje, con avance físico cercano a cero.',
   'apoyo-2026-sat':
-    'La alerta temprana del río Piura avanza 34 % y la del Ica 38 %, sin sirenas ni planes de evacuación; Tumbes, Lambayeque, La Libertad, Áncash y Lima no tienen una.',
+    'La alerta temprana del río Piura avanza 34 % y la del Ica 38 %, sin sirenas ni planes de evacuación; Tumbes, Lambayeque, La Libertad, Áncash y Lima no tienen una.',
   'elcomercio-2023-04-14-chilcal':
     'Desde 1983, Piura pide un dren pluvial que en 2023 seguía sin existir; en El Chilcal, un vecino dice: «Desde el 83 vivimos esto aquí».',
   'tv-elcomercio-2023-lima-drenaje': 'Lima sigue siendo una ciudad sin drenaje para la lluvia.',

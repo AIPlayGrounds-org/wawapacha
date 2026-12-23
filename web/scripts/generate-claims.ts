@@ -3,6 +3,10 @@ import { dirname, resolve } from 'node:path'
 import { format } from 'oxfmt'
 import { parseClaims, sourceCards, type PaperCard } from './claim-registry'
 
+/** Holds each figure on one line: no break inside its thousands or before its unit. */
+const holdFigures = (text: string) =>
+  text.replace(/(?<=\d) (?=\d{3}(?!\d)|%|°C|mm\b|m³|km\b|mil\b)/gu, '\u00A0')
+
 /** The two maps the generated module holds, in registry order. */
 export const generatedValues = (registry: string) => {
   const verified = parseClaims(registry).filter((claim) => claim.status === 'verified')
@@ -12,7 +16,9 @@ export const generatedValues = (registry: string) => {
     if (found.length > 0) cards[claim.id] = found
   }
   return {
-    verifiedClaims: Object.fromEntries(verified.map((claim) => [claim.id, claim.claimEs])),
+    verifiedClaims: Object.fromEntries(
+      verified.map((claim) => [claim.id, holdFigures(claim.claimEs)]),
+    ),
     claimCards: cards,
   }
 }

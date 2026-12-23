@@ -13,10 +13,22 @@ const props = defineProps<{
 
 const year = props.card.published.slice(0, 4)
 const date = formatPublished(props.card.published)
-// The year stamp already says the year; the chyron adds the day only when the source gives one.
-const chyronDate = props.card.published.length > 4 ? date : null
 const film = filmOf(props.card)
+// Footage has no year stamp, so its chyron always dates it. A stamped card adds only a day.
+const dated = Boolean(film) || props.card.published.length > 4
 const time = formatClipTime(props.card.clip.start)
+
+// The spoken line around the lifted words, which the chyron sets bold.
+const { quote } = props.card.clip
+const liftAt = quote.toLowerCase().indexOf(props.card.lift.toLowerCase())
+const spoken =
+  liftAt < 0
+    ? { before: quote, lift: '', after: '' }
+    : {
+        before: quote.slice(0, liftAt),
+        lift: quote.slice(liftAt, liftAt + props.card.lift.length),
+        after: quote.slice(liftAt + props.card.lift.length),
+      }
 </script>
 
 <template>
@@ -24,15 +36,19 @@ const time = formatClipTime(props.card.clip.start)
     <ThreadMark v-if="card.thread" :thread="card.thread" />
     <div class="frame" :class="{ 'has-film': film }">
       <ClipFilm v-if="film" :film="film" :label="`${card.outlet}, ${date}`" />
-      <span class="stamp">{{ year }}</span>
-      <p v-if="!film" class="lift" aria-hidden="true">«{{ card.lift }}»</p>
+      <template v-else>
+        <span class="stamp">{{ year }}</span>
+        <p class="lift" aria-hidden="true">«{{ card.lift }}»</p>
+      </template>
       <blockquote class="chyron" :cite="card.href">
         <p class="tag">
           <span class="outlet">{{ card.outlet }}</span>
-          <time v-if="chyronDate" :datetime="card.published">{{ chyronDate }}</time>
-          <time v-else class="sr-only" :datetime="card.published">{{ date }}</time>
+          <time :class="{ 'sr-only': !dated }" :datetime="card.published">{{ date }}</time>
         </p>
-        <p class="quote">{{ card.clip.quote }}</p>
+        <p class="quote">
+          {{ spoken.before }}<b>{{ spoken.lift }}</b
+          >{{ spoken.after }}
+        </p>
       </blockquote>
     </div>
     <figcaption>
@@ -63,17 +79,9 @@ const time = formatClipTime(props.card.clip.start)
 }
 /* Footage takes the place of the lifted words; the chyron under it says them in full. */
 .frame.has-film {
-  position: relative;
   grid-template-rows: auto auto;
   gap: var(--space-3);
   aspect-ratio: auto;
-}
-.has-film .stamp {
-  position: absolute;
-  margin: var(--space-3);
-  padding: 0 var(--space-2);
-  background: var(--screen);
-  color: var(--on-screen);
 }
 .stamp {
   justify-self: start;
@@ -88,7 +96,7 @@ const time = formatClipTime(props.card.clip.start)
 .lift {
   align-self: center;
   margin: 0;
-  padding: 0 var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-6);
   font-family: var(--font);
   font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
   font-weight: 700;
@@ -118,11 +126,9 @@ const time = formatClipTime(props.card.clip.start)
   padding: var(--space-2) var(--space-3);
   background: var(--chyron);
   color: var(--on-chyron);
-  font-size: var(--text-meta);
-  font-weight: 700;
-  line-height: 1.25;
-  text-transform: uppercase;
-  text-wrap: balance;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 a:focus-visible {
   outline: 2px solid var(--on-scene);

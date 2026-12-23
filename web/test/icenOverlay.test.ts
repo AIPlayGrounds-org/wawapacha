@@ -1,7 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import IcenOverlay, { type OverlaySeries } from '~/components/IcenOverlay.vue'
-import IcenTimeline from '~/components/IcenTimeline.vue'
 import { ICEN_NEUTRAL, addMonths, alignEvent, icenCategory } from '~/utils/icen'
 
 describe('addMonths', () => {
@@ -95,15 +94,5 @@ describe('IcenOverlay', () => {
     const table = wrapper.get(`#${wrapper.get('[role="slider"]').attributes('aria-describedby')}`)
     expect(table.findAll('th').map((th) => th.text())).toEqual(['1982–83', '1997–98'])
     expect(table.findAll('tbody tr')).toHaveLength(3)
-  })
-})
-
-describe('IcenTimeline', () => {
-  it('draws the neutral band and names it', () => {
-    const wrapper = mount(IcenTimeline, {
-      props: { records, marks: [], level: null, focus: null, bandLabel: 'normal' },
-    })
-    expect(wrapper.find('rect.band').exists()).toBe(true)
-    expect(wrapper.get('.band-label').text()).toBe('normal')
   })
 })

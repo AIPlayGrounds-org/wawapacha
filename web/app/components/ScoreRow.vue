@@ -52,26 +52,29 @@ const wordAt = (index: number) =>
 figcaption {
   color: var(--on-deep);
   font-family: var(--font-display);
-  font-size: var(--text-meta);
+  font-size: var(--text-lead);
   font-weight: 700;
+  text-wrap: balance;
 }
+/* One condition per line, like the list they are: the mark, then what it says. */
 ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 9rem));
-  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 li {
   display: grid;
-  gap: var(--space-2);
-  align-content: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid color-mix(in srgb, var(--on-deep-muted) 35%, transparent);
 }
 svg {
   display: block;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
 }
 .box {
   fill: none;
@@ -96,8 +99,8 @@ text {
 }
 .label {
   color: var(--on-deep);
-  font-size: var(--text-label);
-  line-height: 1.35;
+  font-size: var(--text-body);
+  line-height: 1.4;
 }
 .state {
   color: var(--on-deep-muted);

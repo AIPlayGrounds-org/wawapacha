@@ -37,9 +37,8 @@ export default defineNuxtConfig({
   ),
   vite: {
     build: {
-      // Press clippings and stills stay files: inlined, they would weigh down the page's JS.
-      assetsInlineLimit: (file: string) =>
-        /\/assets\/(press|tv)\//u.test(file) ? false : undefined,
+      // Stills stay files: inlined, they would weigh down the page's JS.
+      assetsInlineLimit: (file: string) => (file.includes('/assets/tv/') ? false : undefined),
     },
   },
   hooks: {

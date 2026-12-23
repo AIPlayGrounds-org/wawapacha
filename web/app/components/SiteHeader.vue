@@ -71,18 +71,10 @@ nav a[aria-current='page'] {
 }
 @media (max-width: 700px) {
   .site-header {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-5);
+    gap: var(--space-2);
   }
-  .header-toggle {
-    margin-left: auto;
-  }
-  nav {
-    flex-basis: 100%;
-    justify-content: flex-start;
-    margin-left: 0;
-    order: 3;
+  nav a {
+    white-space: nowrap;
   }
 }
 </style>

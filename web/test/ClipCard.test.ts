@@ -17,9 +17,14 @@ describe('ClipCard', () => {
     expect(wrapper.get('a').text()).toContain('Ver en YouTube, 7:05')
   })
 
-  it('adds the day to the chyron only when the source gives one', () => {
-    const year = mount(ClipCard, { props: { card: clipCard('tv-1983-film-devastador') } })
-    expect(year.get('time').classes()).toContain('sr-only')
+  it('says the date once: in the stamp, or in the chyron over footage or with a day', () => {
+    const stamped = mount(ClipCard, { props: { card: clipCard('tv-1983-film-devastador') } })
+    expect(stamped.get('time').classes()).toContain('sr-only')
+
+    const filmed = mount(ClipCard, { props: { card: clipCard('tv-1983-film-pronostico') } })
+    expect(filmed.find('.stamp').exists()).toBe(false)
+    expect(filmed.get('time').classes()).not.toContain('sr-only')
+    expect(filmed.get('time').text()).toBe('1983')
 
     const day = mount(ClipCard, { props: { card: clipCard('tv-america-1998-03-12-historia') } })
     expect(day.get('time').classes()).not.toContain('sr-only')

@@ -75,9 +75,9 @@ In the readiness beat the full column runs from 1983 to 2026. Each row is the
 wall square of the broadcast, the year of a drain card and words lifted verbatim
 from that card's lift. A source with no square on the wall leaves the box empty.
 
-The wall itself is the other thing that carries through. Its rows return beside
-the timeline, where the years a step talks about stay lit; over the 2017 and
-2026 charts of the words and the water; and whole at the close, with the empty
+The wall itself is the other thing that carries through. Its rows return at the
+start of each history step, with the years that step talks about; over the 2017
+and 2026 charts of the words and the water; and whole at the close, with the empty
 squares of 2026 outlined.
 
 A beat ends on its evidence, not on a sentence that announces the next one: the
@@ -89,8 +89,9 @@ with a number or a name, not aphorisms.
 
 The page opens on a wall of television, 72 squares with one row per year from
 1983 to 2026. The last row is almost empty, because this season is still to be
-filmed. The wall stops on seven clips that argue about one thing, the water that
-has nowhere to go: the sewers that failed in 1983,
+filmed. It is a one-minute interactive video that plays by itself. It goes in to
+seven clips, one after another, that argue about one thing, the water that has
+nowhere to go: the sewers that failed in 1983,
 [tv-1983-film-alcantarillado](../evidence/claims.toml); Belaúnde's walls,
 [tv-1984-belaunde-muros](../evidence/claims.toml); Fujimori's working drains,
 [tv-ap-1997-fujimori-drenaje](../evidence/claims.toml), and the ones Latina
@@ -303,7 +304,7 @@ holds every reel and lone clip in page order:
 - 1997–98: the pumps in Tumbes,
   [tv-latina-1997-drenes](../evidence/claims.toml); and the Piura river,
   [tv-america-1998-03-12-historia](../evidence/claims.toml).
-- 2017: a fast Panorama reel of the same week,
+- 2017: a Panorama reel of the same week,
   [tv-panorama-2017-inesperadamente](../evidence/claims.toml),
   [tv-panorama-2017-huarmey](../evidence/claims.toml),
   [tv-panorama-2017-motobombas](../evidence/claims.toml) and
@@ -315,10 +316,11 @@ holds every reel and lone clip in page order:
   [tv-elcomercio-2023-lima-drenaje](../evidence/claims.toml); then the machines
   that arrive late, [tv-rpp-2023-yaku-maquinaria](../evidence/claims.toml) and
   [tv-rpp-2026-clamado](../evidence/claims.toml).
-- ¿Qué aprendimos?: the two lessons, in a slow reel.
+- ¿Qué aprendimos?: the two lessons, in one reel.
 
-A reel starts when it scrolls into view, stops when it leaves, and stops for
-good when the reader steps or pauses. Without JavaScript, or with reduced
+Each card of a reel stays as long as its words take to read. A reel starts when
+it scrolls into view, stops when it leaves, and stops for good when the reader
+steps or pauses. Without JavaScript, or with reduced
 motion, every card shows in a column. The cards of a reel show words only, so
 nothing cuts away from footage while it plays.
 

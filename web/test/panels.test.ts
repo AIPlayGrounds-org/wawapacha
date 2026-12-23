@@ -114,17 +114,11 @@ describe('home page', () => {
 
   it('marks every peak on the history chart', async () => {
     const wrapper = await mountHome()
-    const labels = (selector: string) =>
-      wrapper
-        .get(selector)
-        .findAll('.mark-label')
-        .map((label) => label.text())
-
-    const history = labels('.scrolly-chart')
+    const history = wrapper.findAll('#historia .mark-label').map((label) => label.text())
     expect(history).toHaveLength(4)
     expect(history[0]).toContain('1982–83')
     expect(history[3]).toContain(messages.story.timeline.today)
-    const steps = wrapper.findAll('.scrolly-step .step-lead').map((step) => step.text())
+    const steps = wrapper.findAll('#historia .step-lead').map((step) => step.text())
     expect(steps[0]).toContain('junio de 1983')
     expect(steps[1]).toContain('noviembre de 1997')
     expect(steps[2]).toContain('marzo de 2017')
@@ -151,7 +145,8 @@ describe('home page', () => {
       REGIONS.map((region) => region.name),
     )
     expect(shown().map((panel) => panel.get('h3').text())).toEqual(['Tumbes'])
-    expect(panels()[0]!.findAll('.level')).toHaveLength(2 * 3)
+    // The three official thresholds of the Tumbes river.
+    expect(panels()[0]!.findAll('.level')).toHaveLength(3)
 
     await wrapper.get('#region select').setValue('PE15')
     expect(shown().map((panel) => panel.get('h3').text())).toEqual(['Lima'])

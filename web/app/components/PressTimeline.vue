@@ -67,7 +67,7 @@ const stack = (marks: readonly PressMark[]) => {
 const wordRows = computed(() => stack(props.words))
 const tollRows = computed(() => stack(props.tolls ?? []))
 const top = computed(() => MARGIN.top + wordRows.value.rows * ROW)
-const plotHeight = computed(() => Math.round(Math.min(300, Math.max(150, width.value * 0.32))))
+const plotHeight = computed(() => Math.round(Math.min(300, Math.max(110, width.value * 0.42))))
 const bottom = computed(() => top.value + plotHeight.value)
 const height = computed(() => bottom.value + tollRows.value.rows * ROW + MARGIN.bottom + 8)
 
@@ -92,6 +92,13 @@ const path = (key: 'sst' | 'normal') =>
       (week, index) => `${index ? 'L' : 'M'}${x(week.start).toFixed(1)} ${y(week[key]).toFixed(1)}`,
     )
     .join('')
+
+/** The threshold's label ends its line. A narrow chart breaks it at its comma, clear of the curves. */
+const thresholdLines = computed(() => {
+  const label = props.threshold?.label ?? ''
+  const comma = label.indexOf(', ')
+  return narrow.value && comma > 0 ? [label.slice(0, comma + 1), label.slice(comma + 2)] : [label]
+})
 
 const months = computed(() => {
   const first = new Date(start)
@@ -177,8 +184,15 @@ const chalkId = `press-chalk-${id}`
           :y1="y(threshold.value)"
           :y2="y(threshold.value)"
         />
-        <text class="label" :x="width - MARGIN.right" :y="y(threshold.value) - 8" text-anchor="end">
-          {{ threshold.label }}
+        <text
+          v-for="(line, index) in thresholdLines"
+          :key="line"
+          class="label"
+          :x="width - MARGIN.right"
+          :y="y(threshold.value) - 8 - (thresholdLines.length - 1 - index) * 17"
+          text-anchor="end"
+        >
+          {{ line }}
         </text>
       </g>
 
