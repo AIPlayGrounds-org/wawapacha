@@ -107,6 +107,8 @@ export const WALL_STOPS: readonly WallStop[] = [
 /** One row of the wide wall per year. */
 export const WALL_YEARS = ['1983', '1984', '1997', '1998', '2017', '2026'] as const
 
+export type WallYear = (typeof WALL_YEARS)[number]
+
 /** Every video the wall's squares come from, so no image on the page goes uncredited. */
 export const WALL_FOOTAGE: readonly { year: string; source: string; videos: readonly string[] }[] =
   [
@@ -135,6 +137,48 @@ export const WALL_FOOTAGE: readonly { year: string; source: string; videos: read
 export const lineAt = (stop: WallStop, second: number) =>
   (stop.lines.findLast(([start]) => start <= second) ?? stop.lines[0]!)[1]
 
-/** The screen a reader is on after scrolling `scrolled` pixels into `count` screens. */
-export const screenAt = (scrolled: number, screenHeight: number, count: number) =>
-  Math.max(0, Math.min(count - 1, Math.round(scrolled / screenHeight)))
+/** The squares of the last row this season has not filled yet. */
+export const EMPTY_CELLS: readonly number[] = Array.from({ length: 11 }, (_, offset) => 61 + offset)
+
+/** Where a square sits in a wall of 12 or 6 columns. */
+export const place = (cell: number, columns: number) => ({
+  column: cell % columns,
+  row: Math.floor(cell / columns),
+})
+
+/** How far into `count` screens a reader is after scrolling `scrolled` pixels, in screens. */
+export const progressAt = (scrolled: number, screenHeight: number, count: number) =>
+  Math.max(0, Math.min(count - 1, scrolled / screenHeight))
+
+/** The point of the wall in the middle of the view, and how much larger it is drawn. */
+export interface Pose {
+  readonly x: number
+  readonly y: number
+  readonly zoom: number
+}
+
+/** The camera pulls back at least this far on its way from one square to another. */
+const PULL_BACK = 2.2
+/** The camera rests near each stop and travels in the middle 40% of the scroll between two. */
+const REST = 0.3
+
+const smooth = (t: number) => t * t * (3 - 2 * t)
+const mix = (a: number, b: number, t: number) => a + (b - a) * t
+
+/** The camera `share` of the way from one stop to the next. */
+export const between = (a: Pose, b: Pose, share: number): Pose => {
+  const t = smooth(Math.max(0, Math.min(1, (share - REST) / (1 - 2 * REST))))
+  if (a.zoom === b.zoom) {
+    const back = Math.max(0, Math.log(a.zoom / PULL_BACK))
+    const pan = smooth(t)
+    return {
+      x: mix(a.x, b.x, pan),
+      y: mix(a.y, b.y, pan),
+      zoom: a.zoom * Math.exp(-back * Math.sin(Math.PI * t)),
+    }
+  }
+  // In or out of one square: this keeps a single point of the wall fixed on screen.
+  const zoom = Math.exp(mix(Math.log(a.zoom), Math.log(b.zoom), t))
+  const pan = (1 / zoom - 1 / a.zoom) / (1 / b.zoom - 1 / a.zoom)
+  return { x: mix(a.x, b.x, pan), y: mix(a.y, b.y, pan), zoom }
+}

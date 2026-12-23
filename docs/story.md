@@ -72,7 +72,13 @@ none.
 The drain thread collects instead, because the opening wall already plays its
 clips. In the 2017 step the 1983, 1997 and 2017 drain words stack into a column.
 In the readiness beat the full column runs from 1983 to 2026. Each row is the
-year of a drain card and words lifted verbatim from that card's lift.
+wall square of the broadcast, the year of a drain card and words lifted verbatim
+from that card's lift. A source with no square on the wall leaves the box empty.
+
+The wall itself is the other thing that carries through. Its rows return beside
+the timeline, where the years a step talks about stay lit; over the 2017 and
+2026 charts of the words and the water; and whole at the close, with the empty
+squares of 2026 outlined.
 
 A beat ends on its evidence, not on a sentence that announces the next one: the
 next question opens itself. Only the history steps keep a hand-off, because they
@@ -286,8 +292,9 @@ the reader can do: ask their municipality for its plan.
 ## Television
 
 Below the wall, television speaks only where it adds something the wall did not
-show. A clip card is a dark frame with the year, the lifted words, a chyron with
-the outlet and the transcript line, and a link to the cited second on YouTube. A
+show. A clip card is a dark frame with the year, the footage or the lifted
+words, a chyron with the outlet and the transcript line, and a link to the cited
+second on YouTube. `web/app/utils/films.ts` lists the cards with footage. A
 reel cuts through several cards and holds on the last. `web/app/utils/reels.ts`
 holds every reel and lone clip in page order:
 
@@ -300,8 +307,8 @@ holds every reel and lone clip in page order:
   [tv-panorama-2017-inesperadamente](../evidence/claims.toml),
   [tv-panorama-2017-huarmey](../evidence/claims.toml),
   [tv-panorama-2017-motobombas](../evidence/claims.toml) and
-  [tv-panorama-2017-techos](../evidence/claims.toml); the third time in Latina,
-  [tv-latina-2017-tercera-vez](../evidence/claims.toml).
+  [tv-panorama-2017-techos](../evidence/claims.toml); «el más brutal» on TV Perú,
+  [tv-tvperu-2017-2400](../evidence/claims.toml).
 - Today: whether the country is ready,
   [tv-elcomercio-2026-11-21-preparado](../evidence/claims.toml).
 - ¿Estamos listos?: Lima in 2023, «nunca aprendemos»,
@@ -312,8 +319,8 @@ holds every reel and lone clip in page order:
 
 A reel starts when it scrolls into view, stops when it leaves, and stops for
 good when the reader steps or pauses. Without JavaScript, or with reduced
-motion, every card shows in a column. A card plays no video: it links to its
-second on YouTube. Only the opening wall plays footage.
+motion, every card shows in a column. The cards of a reel show words only, so
+nothing cuts away from footage while it plays.
 
 ## ¿Qué hago ahora?
 

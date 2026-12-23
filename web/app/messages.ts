@@ -144,6 +144,7 @@ export const messages = {
     pause: 'Pausar',
     play: 'Reproducir',
     replay: 'Ver otra vez',
+    hint: 'Baja para verlo de cerca.',
     soundOn: 'Activar sonido',
     soundOff: 'Quitar sonido',
     skip: 'Ir a los datos',

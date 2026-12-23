@@ -2,7 +2,9 @@
 import type { ClipCard } from '~/data/claims'
 import { messages } from '~/messages'
 import { formatClipTime, formatPublished } from '~/utils/format'
+import { filmOf } from '~/utils/films'
 import type { Threaded } from '~/utils/threads'
+import ClipFilm from '~/components/ClipFilm.vue'
 import ThreadMark from '~/components/ThreadMark.vue'
 
 const props = defineProps<{
@@ -13,15 +15,17 @@ const year = props.card.published.slice(0, 4)
 const date = formatPublished(props.card.published)
 // The year stamp already says the year; the chyron adds the day only when the source gives one.
 const chyronDate = props.card.published.length > 4 ? date : null
+const film = filmOf(props.card)
 const time = formatClipTime(props.card.clip.start)
 </script>
 
 <template>
   <figure class="clip-card">
     <ThreadMark v-if="card.thread" :thread="card.thread" />
-    <div class="frame">
+    <div class="frame" :class="{ 'has-film': film }">
+      <ClipFilm v-if="film" :film="film" :label="`${card.outlet}, ${date}`" />
       <span class="stamp">{{ year }}</span>
-      <p class="lift" aria-hidden="true">«{{ card.lift }}»</p>
+      <p v-if="!film" class="lift" aria-hidden="true">«{{ card.lift }}»</p>
       <blockquote class="chyron" :cite="card.href">
         <p class="tag">
           <span class="outlet">{{ card.outlet }}</span>
@@ -54,6 +58,20 @@ const time = formatClipTime(props.card.clip.start)
   overflow: clip;
   border-radius: var(--radius-sm);
   border: 1px solid color-mix(in srgb, var(--on-screen) 18%, transparent);
+  background: var(--screen);
+  color: var(--on-screen);
+}
+/* Footage takes the place of the lifted words; the chyron under it says them in full. */
+.frame.has-film {
+  position: relative;
+  grid-template-rows: auto auto;
+  gap: var(--space-3);
+  aspect-ratio: auto;
+}
+.has-film .stamp {
+  position: absolute;
+  margin: var(--space-3);
+  padding: 0 var(--space-2);
   background: var(--screen);
   color: var(--on-screen);
 }

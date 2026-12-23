@@ -37,14 +37,14 @@ export const CLIPS = {
   pronostico1983: marked(clipCard('tv-1983-film-pronostico'), 'nadie'),
   motobombas1997: marked(clipCards('tv-latina-1997-drenes')[1]!, 'motobombas'),
   historia1998: marked(clipCard('tv-america-1998-03-12-historia'), 'rio'),
-  terceraVez2017: marked(clipCard('tv-latina-2017-tercera-vez'), 'otraVez'),
+  brutal2017: marked(clipCards('tv-tvperu-2017-2400')[1]!, 'otraVez'),
   preparado2026: clipCard('tv-elcomercio-2026-11-21-preparado'),
   nuncaAprendemos: marked(clipCards('tv-elcomercio-2023-lima-drenaje')[1]!, 'otraVez'),
 } satisfies Record<string, Threaded<ClipCard>>
 
 /**
- * What television and the press said of the drains, decade after decade: the page lists the words
- * instead of the cards, since the opening wall already plays the clips.
+ * What television and the press said of the drains, decade after decade: the page sets the words
+ * beside their squares of the wall, since the opening already plays the clips.
  */
 const DRAIN_CARDS = [
   clipCard('tv-1983-film-alcantarillado'),
@@ -65,9 +65,13 @@ const DRAIN_WORDS = [
   'sin drenaje',
 ]
 
+/** The wall square of the same broadcast, or null where the wall has none. */
+const DRAIN_CELLS = [8, 28, 56, null, null, 60]
+
 /** The drain words collected since 1983, stacked as one column. */
 export const DRAIN_COLUMN = DRAIN_CARDS.map((card, position) => ({
   year: card.published.slice(0, 4),
   words: DRAIN_WORDS[position]!,
   lift: card.lift,
+  cell: DRAIN_CELLS[position]!,
 }))
