@@ -4,7 +4,7 @@ import ClipCard from '~/components/ClipCard.vue'
 import DrainColumn from '~/components/DrainColumn.vue'
 import ThreadMark from '~/components/ThreadMark.vue'
 import { clipCard } from '~/data/claims'
-import { CLIPS, DRAIN_COLUMN, REELS, STILLS } from '~/utils/reels'
+import { CLIPS, DRAIN_COLUMN, REELS } from '~/utils/reels'
 import { marked, THREADS, type ThreadId } from '~/utils/threads'
 
 const marksOf = (cards: readonly { thread?: ThreadId }[]) =>
@@ -30,26 +30,22 @@ describe('ClipCard thread', () => {
 })
 
 describe('reel marks', () => {
-  it('opens every thread on the page at least once', () => {
+  it('opens every thread on the page: the drain in its column, the others on a card', () => {
     const all = [...Object.values(REELS).flat(), ...Object.values(CLIPS)]
-    expect(new Set(marksOf(all))).toEqual(new Set(Object.keys(THREADS)))
+    expect(new Set([...marksOf(all), 'dren'])).toEqual(new Set(Object.keys(THREADS)))
+    expect(mount(DrainColumn, { props: { rows: DRAIN_COLUMN } }).html()).toContain(
+      THREADS.dren.glyph,
+    )
   })
 
   it('places the marks the script gives each block', () => {
-    expect(marksOf(REELS.historia1983)).toEqual(['nadie', 'dren', 'rio'])
-    expect(marksOf(REELS.tumbes1997)).toEqual(['dren', 'motobombas'])
     expect(marksOf(REELS.panorama2017)).toEqual(['nadie', 'motobombas', 'techo'])
-    expect(marksOf(REELS.drain)).toEqual(['dren'])
-  })
-
-  it('keeps the closing stills unmarked', () => {
-    expect(marksOf(STILLS)).toEqual([])
   })
 })
 
 describe('drain column', () => {
   it('takes one row per drain card, with words lifted from that card', () => {
-    expect(DRAIN_COLUMN).toHaveLength(REELS.drain.length)
+    expect(DRAIN_COLUMN).toHaveLength(6)
     for (const row of DRAIN_COLUMN) {
       for (const part of row.words.split(' … ')) expect(row.lift).toContain(part)
     }

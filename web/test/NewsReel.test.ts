@@ -32,15 +32,13 @@ afterEach(() => {
   observed = undefined
 })
 
-const reel = (props: Record<string, unknown> = {}) =>
-  mount(NewsReel, { props: { cards: REELS.historia1983, label: 'Reel', ...props } })
+const CARDS = REELS.panorama2017.slice(0, 3)
+const reel = () => mount(NewsReel, { props: { cards: CARDS, label: 'Reel' } })
 
 describe('NewsReel', () => {
   it('renders every card in a column, with no controls, for the server HTML', async () => {
-    const html = await renderToString(
-      createSSRApp(NewsReel, { cards: REELS.historia1983, label: 'Reel' }),
-    )
-    expect(html.match(/<li/gu)).toHaveLength(REELS.historia1983.length)
+    const html = await renderToString(createSSRApp(NewsReel, { cards: CARDS, label: 'Reel' }))
+    expect(html.match(/<li/gu)).toHaveLength(CARDS.length)
     expect(html).toContain('role="group"')
     expect(html).toContain('aria-label="Reel"')
     expect(html).not.toContain('is-reel')
@@ -83,12 +81,6 @@ describe('NewsReel', () => {
     const wrapper = reel()
     await wrapper.vm.$nextTick()
     expect(wrapper.classes()).not.toContain('is-reel')
-    expect(wrapper.find('.controls').exists()).toBe(false)
-  })
-
-  it('never plays a row of stills', async () => {
-    const wrapper = reel({ still: true })
-    await wrapper.vm.$nextTick()
     expect(wrapper.find('.controls').exists()).toBe(false)
   })
 })

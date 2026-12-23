@@ -11,22 +11,6 @@ import { marked, type Threaded } from '~/utils/threads'
  * places the marks.
  */
 export const REELS = {
-  historia1983: [
-    marked(clipCard('tv-1983-film-pronostico'), 'nadie'),
-    marked(clipCard('tv-1983-film-alcantarillado'), 'dren'),
-    marked(clipCard('tv-1984-belaunde-muros'), 'rio'),
-  ],
-  tumbes1997: [
-    clipCard('tv-ap-1997-fujimori-drenaje'),
-    marked(clipCards('tv-latina-1997-drenes')[0]!, 'dren'),
-    marked(clipCards('tv-latina-1997-drenes')[1]!, 'motobombas'),
-  ],
-  /** The 1984 walls flash once between the two Piura openers, the only card from another year. */
-  piura1998: [
-    marked(clipCard('tv-america-1998-03-12-historia'), 'rio'),
-    clipCard('tv-1984-belaunde-muros'),
-    clipCards('tv-america-1998-03-16-bolognesi')[0]!,
-  ],
   panorama2017: [
     marked(clipCard('tv-panorama-2017-inesperadamente'), 'nadie'),
     marked(clipCard('tv-panorama-2017-huarmey'), 'motobombas'),
@@ -38,19 +22,8 @@ export const REELS = {
     marked(clipCard('tv-tvperu-2026-02-16-inminente'), 'nadie'),
     clipCard('tv-rpp-2026-02-24-alerta'),
   ],
-  /** The longest reel: the same sentence about the same drains, decade after decade. */
-  drain: [
-    marked(clipCard('tv-1983-film-alcantarillado'), 'dren'),
-    clipCards('tv-latina-1997-drenes')[0]!,
-    clipCards('tv-tvperu-2017-2400')[0]!,
-    paperCard('elcomercio-2023-04-14-chilcal'),
-    clipCards('tv-elcomercio-2023-lima-drenaje')[0]!,
-    clipCard('tv-bdp-2026-sin-drenaje'),
-  ],
   machines: [
-    marked(clipCards('tv-latina-1997-drenes')[1]!, 'motobombas'),
-    clipCard('tv-panorama-2017-huarmey'),
-    clipCard('tv-rpp-2023-yaku-maquinaria'),
+    marked(clipCard('tv-rpp-2023-yaku-maquinaria'), 'motobombas'),
     clipCard('tv-rpp-2026-clamado'),
   ],
   lessons: [
@@ -61,25 +34,28 @@ export const REELS = {
 
 /** Single clips the page sets alone, outside a reel. */
 export const CLIPS = {
-  techos1998: marked(clipCard('tv-america-1998-lima-techos'), 'techo'),
+  pronostico1983: marked(clipCard('tv-1983-film-pronostico'), 'nadie'),
+  motobombas1997: marked(clipCards('tv-latina-1997-drenes')[1]!, 'motobombas'),
+  historia1998: marked(clipCard('tv-america-1998-03-12-historia'), 'rio'),
   terceraVez2017: marked(clipCard('tv-latina-2017-tercera-vez'), 'otraVez'),
-  drenaje2017: marked(clipCards('tv-tvperu-2017-2400')[0]!, 'dren'),
   preparado2026: clipCard('tv-elcomercio-2026-11-21-preparado'),
   nuncaAprendemos: marked(clipCards('tv-elcomercio-2023-lima-drenaje')[1]!, 'otraVez'),
 } satisfies Record<string, Threaded<ClipCard>>
 
-/** The word television used for each event, at the end of the page, as a row of stills. */
-export const STILLS: readonly ClipCard[] = [
-  clipCard('tv-1983-film-devastador'),
-  clipCard('tv-latina-1997-devastador'),
-  clipCard('tv-america-1998-03-12-historia'),
-  clipCards('tv-tvperu-2017-2400')[1]!,
+/**
+ * What television and the press said of the drains, decade after decade: the page lists the words
+ * instead of the cards, since the opening wall already plays the clips.
+ */
+const DRAIN_CARDS = [
+  clipCard('tv-1983-film-alcantarillado'),
+  clipCards('tv-latina-1997-drenes')[0]!,
+  clipCards('tv-tvperu-2017-2400')[0]!,
+  paperCard('elcomercio-2023-04-14-chilcal'),
+  clipCards('tv-elcomercio-2023-lima-drenaje')[0]!,
+  clipCard('tv-bdp-2026-sin-drenaje'),
 ]
 
-/**
- * The drain words lifted from each card of the drain reel, in reel order. Each part between
- * ` … ` is verbatim in its card's lift.
- */
+/** The words of each drain card, in the same order. Each part between ` … ` is verbatim in its lift. */
 const DRAIN_WORDS = [
   'insuficientes',
   'los drenes no funcionaron',
@@ -89,8 +65,8 @@ const DRAIN_WORDS = [
   'sin drenaje',
 ]
 
-/** The drain marks collected since 1983, stacked as one column after the drain reel. */
-export const DRAIN_COLUMN = REELS.drain.map((card, position) => ({
+/** The drain words collected since 1983, stacked as one column. */
+export const DRAIN_COLUMN = DRAIN_CARDS.map((card, position) => ({
   year: card.published.slice(0, 4),
   words: DRAIN_WORDS[position]!,
   lift: card.lift,

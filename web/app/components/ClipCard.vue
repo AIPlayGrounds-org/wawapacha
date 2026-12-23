@@ -7,8 +7,6 @@ import ThreadMark from '~/components/ThreadMark.vue'
 
 const props = defineProps<{
   card: Threaded<ClipCard>
-  /** A smaller frame for a row of stills: the year and the lift, no chyron. */
-  small?: boolean
 }>()
 
 const year = props.card.published.slice(0, 4)
@@ -19,7 +17,7 @@ const time = formatClipTime(props.card.clip.start)
 </script>
 
 <template>
-  <figure class="clip-card" :class="{ 'clip-card--small': small }">
+  <figure class="clip-card">
     <ThreadMark v-if="card.thread" :thread="card.thread" />
     <div class="frame">
       <span class="stamp">{{ year }}</span>
@@ -30,8 +28,7 @@ const time = formatClipTime(props.card.clip.start)
           <time v-if="chyronDate" :datetime="card.published">{{ chyronDate }}</time>
           <time v-else class="sr-only" :datetime="card.published">{{ date }}</time>
         </p>
-        <p v-if="!small" class="quote">{{ card.clip.quote }}</p>
-        <p v-else class="sr-only">{{ card.clip.quote }}</p>
+        <p class="quote">{{ card.clip.quote }}</p>
       </blockquote>
     </div>
     <figcaption>
@@ -53,13 +50,11 @@ const time = formatClipTime(props.card.clip.start)
   display: grid;
   grid-template-rows: auto 1fr auto;
   aspect-ratio: 4 / 3;
-  overflow: hidden;
+  /* clip, not hidden: a frame that hides its overflow could not grow past 4:3 for a long quote. */
+  overflow: clip;
   border-radius: var(--radius-sm);
-  background:
-    var(--grain), radial-gradient(120% 90% at 50% 40%, rgb(255 255 255 / 0.07), transparent 70%),
-    var(--screen);
-  background-blend-mode: soft-light, normal, normal;
-  box-shadow: var(--shadow-clipping);
+  border: 1px solid color-mix(in srgb, var(--on-screen) 18%, transparent);
+  background: var(--screen);
   color: var(--on-screen);
 }
 .stamp {
@@ -126,19 +121,5 @@ a {
   font-size: var(--text-meta);
   font-weight: 600;
   text-underline-offset: 0.2em;
-}
-.clip-card--small {
-  max-width: 14rem;
-}
-.clip-card--small .stamp {
-  margin: var(--space-2) 0 0 var(--space-2);
-  font-size: var(--text-label);
-}
-.clip-card--small .lift {
-  padding: 0 var(--space-3);
-  font-size: var(--text-lead);
-}
-.clip-card--small .chyron {
-  margin: 0 var(--space-2) var(--space-2);
 }
 </style>
