@@ -11,73 +11,11 @@
   "spatial_resolution": "Un valor por categoría de intensidad y temporada",
   "temporal_resolution": "Nueve temporadas móviles de tres meses",
   "reference_period": "1991–2020 (RONI)",
-  "ingestion_time": "2026-11-26T22:58:18+00:00",
+  "ingestion_time": "2026-12-24T19:59:18+00:00",
   "processing_version": "0.1.0",
   "records": [
     {
-      "issue_date": "2026-11",
-      "season": "OND",
-      "start": "2026-10",
-      "end": "2026-12",
-      "categories": [
-        {
-          "category": "Index ≤ -2.0°C",
-          "lower_bound": null,
-          "upper_bound": -2.0,
-          "probability": 0
-        },
-        {
-          "category": "-1.5°C ≥ Index > -2.0°C",
-          "lower_bound": -2.0,
-          "upper_bound": -1.5,
-          "probability": 0
-        },
-        {
-          "category": "-1.0°C ≥ Index > -1.5°C",
-          "lower_bound": -1.5,
-          "upper_bound": -1.0,
-          "probability": 0
-        },
-        {
-          "category": "-0.5°C ≥ Index > -1.0°C",
-          "lower_bound": -1.0,
-          "upper_bound": -0.5,
-          "probability": 0
-        },
-        {
-          "category": "−0.5°C < Index < 0.5°C",
-          "lower_bound": -0.5,
-          "upper_bound": 0.5,
-          "probability": 0
-        },
-        {
-          "category": "0.5°C ≤ Index < 1.0°C",
-          "lower_bound": 0.5,
-          "upper_bound": 1.0,
-          "probability": 0
-        },
-        {
-          "category": "1.0°C ≤ Index < 1.5°C",
-          "lower_bound": 1.0,
-          "upper_bound": 1.5,
-          "probability": 0
-        },
-        {
-          "category": "1.5°C ≤ Index < 2.0°C",
-          "lower_bound": 1.5,
-          "upper_bound": 2.0,
-          "probability": 0
-        },
-        {
-          "category": "Index ≥ 2.0°C",
-          "lower_bound": 2.0,
-          "upper_bound": null,
-          "probability": 100
-        }
-      ]
-    },
-    {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "NDJ",
       "start": "2026-11",
       "end": "2027-01",
@@ -139,7 +77,7 @@
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "DJF",
       "start": "2026-12",
       "end": "2027-02",
@@ -184,24 +122,24 @@
           "category": "1.0°C ≤ Index < 1.5°C",
           "lower_bound": 1.0,
           "upper_bound": 1.5,
-          "probability": 2
+          "probability": 1
         },
         {
           "category": "1.5°C ≤ Index < 2.0°C",
           "lower_bound": 1.5,
           "upper_bound": 2.0,
-          "probability": 19
+          "probability": 22
         },
         {
           "category": "Index ≥ 2.0°C",
           "lower_bound": 2.0,
           "upper_bound": null,
-          "probability": 79
+          "probability": 77
         }
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "JFM",
       "start": "2027-01",
       "end": "2027-03",
@@ -240,7 +178,7 @@
           "category": "0.5°C ≤ Index < 1.0°C",
           "lower_bound": 0.5,
           "upper_bound": 1.0,
-          "probability": 3
+          "probability": 1
         },
         {
           "category": "1.0°C ≤ Index < 1.5°C",
@@ -252,18 +190,18 @@
           "category": "1.5°C ≤ Index < 2.0°C",
           "lower_bound": 1.5,
           "upper_bound": 2.0,
-          "probability": 44
+          "probability": 49
         },
         {
           "category": "Index ≥ 2.0°C",
           "lower_bound": 2.0,
           "upper_bound": null,
-          "probability": 35
+          "probability": 32
         }
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "FMA",
       "start": "2027-02",
       "end": "2027-04",
@@ -296,36 +234,36 @@
           "category": "−0.5°C < Index < 0.5°C",
           "lower_bound": -0.5,
           "upper_bound": 0.5,
-          "probability": 2
+          "probability": 1
         },
         {
           "category": "0.5°C ≤ Index < 1.0°C",
           "lower_bound": 0.5,
           "upper_bound": 1.0,
-          "probability": 21
+          "probability": 20
         },
         {
           "category": "1.0°C ≤ Index < 1.5°C",
           "lower_bound": 1.0,
           "upper_bound": 1.5,
-          "probability": 49
+          "probability": 53
         },
         {
           "category": "1.5°C ≤ Index < 2.0°C",
           "lower_bound": 1.5,
           "upper_bound": 2.0,
-          "probability": 25
+          "probability": 24
         },
         {
           "category": "Index ≥ 2.0°C",
           "lower_bound": 2.0,
           "upper_bound": null,
-          "probability": 3
+          "probability": 2
         }
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "MAM",
       "start": "2027-03",
       "end": "2027-05",
@@ -358,7 +296,7 @@
           "category": "−0.5°C < Index < 0.5°C",
           "lower_bound": -0.5,
           "upper_bound": 0.5,
-          "probability": 20
+          "probability": 15
         },
         {
           "category": "0.5°C ≤ Index < 1.0°C",
@@ -370,7 +308,7 @@
           "category": "1.0°C ≤ Index < 1.5°C",
           "lower_bound": 1.0,
           "upper_bound": 1.5,
-          "probability": 25
+          "probability": 30
         },
         {
           "category": "1.5°C ≤ Index < 2.0°C",
@@ -387,7 +325,7 @@
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "AMJ",
       "start": "2027-04",
       "end": "2027-06",
@@ -420,19 +358,19 @@
           "category": "−0.5°C < Index < 0.5°C",
           "lower_bound": -0.5,
           "upper_bound": 0.5,
-          "probability": 61
+          "probability": 58
         },
         {
           "category": "0.5°C ≤ Index < 1.0°C",
           "lower_bound": 0.5,
           "upper_bound": 1.0,
-          "probability": 34
+          "probability": 36
         },
         {
           "category": "1.0°C ≤ Index < 1.5°C",
           "lower_bound": 1.0,
           "upper_bound": 1.5,
-          "probability": 4
+          "probability": 5
         },
         {
           "category": "1.5°C ≤ Index < 2.0°C",
@@ -449,7 +387,7 @@
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "MJJ",
       "start": "2027-05",
       "end": "2027-07",
@@ -476,19 +414,19 @@
           "category": "-0.5°C ≥ Index > -1.0°C",
           "lower_bound": -1.0,
           "upper_bound": -0.5,
-          "probability": 12
+          "probability": 11
         },
         {
           "category": "−0.5°C < Index < 0.5°C",
           "lower_bound": -0.5,
           "upper_bound": 0.5,
-          "probability": 75
+          "probability": 72
         },
         {
           "category": "0.5°C ≤ Index < 1.0°C",
           "lower_bound": 0.5,
           "upper_bound": 1.0,
-          "probability": 11
+          "probability": 15
         },
         {
           "category": "1.0°C ≤ Index < 1.5°C",
@@ -511,7 +449,7 @@
       ]
     },
     {
-      "issue_date": "2026-11",
+      "issue_date": "2026-12",
       "season": "JJA",
       "start": "2027-06",
       "end": "2027-08",
@@ -526,13 +464,13 @@
           "category": "-1.5°C ≥ Index > -2.0°C",
           "lower_bound": -2.0,
           "upper_bound": -1.5,
-          "probability": 0
+          "probability": 1
         },
         {
           "category": "-1.0°C ≥ Index > -1.5°C",
           "lower_bound": -1.5,
           "upper_bound": -1.0,
-          "probability": 6
+          "probability": 7
         },
         {
           "category": "-0.5°C ≥ Index > -1.0°C",
@@ -544,7 +482,7 @@
           "category": "−0.5°C < Index < 0.5°C",
           "lower_bound": -0.5,
           "upper_bound": 0.5,
-          "probability": 61
+          "probability": 58
         },
         {
           "category": "0.5°C ≤ Index < 1.0°C",
@@ -556,7 +494,69 @@
           "category": "1.0°C ≤ Index < 1.5°C",
           "lower_bound": 1.0,
           "upper_bound": 1.5,
+          "probability": 1
+        },
+        {
+          "category": "1.5°C ≤ Index < 2.0°C",
+          "lower_bound": 1.5,
+          "upper_bound": 2.0,
           "probability": 0
+        },
+        {
+          "category": "Index ≥ 2.0°C",
+          "lower_bound": 2.0,
+          "upper_bound": null,
+          "probability": 0
+        }
+      ]
+    },
+    {
+      "issue_date": "2026-12",
+      "season": "JAS",
+      "start": "2027-07",
+      "end": "2027-09",
+      "categories": [
+        {
+          "category": "Index ≤ -2.0°C",
+          "lower_bound": null,
+          "upper_bound": -2.0,
+          "probability": 0
+        },
+        {
+          "category": "-1.5°C ≥ Index > -2.0°C",
+          "lower_bound": -2.0,
+          "upper_bound": -1.5,
+          "probability": 4
+        },
+        {
+          "category": "-1.0°C ≥ Index > -1.5°C",
+          "lower_bound": -1.5,
+          "upper_bound": -1.0,
+          "probability": 16
+        },
+        {
+          "category": "-0.5°C ≥ Index > -1.0°C",
+          "lower_bound": -1.0,
+          "upper_bound": -0.5,
+          "probability": 31
+        },
+        {
+          "category": "−0.5°C < Index < 0.5°C",
+          "lower_bound": -0.5,
+          "upper_bound": 0.5,
+          "probability": 44
+        },
+        {
+          "category": "0.5°C ≤ Index < 1.0°C",
+          "lower_bound": 0.5,
+          "upper_bound": 1.0,
+          "probability": 4
+        },
+        {
+          "category": "1.0°C ≤ Index < 1.5°C",
+          "lower_bound": 1.0,
+          "upper_bound": 1.5,
+          "probability": 1
         },
         {
           "category": "1.5°C ≤ Index < 2.0°C",

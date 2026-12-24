@@ -11,7 +11,7 @@
   "spatial_resolution": "Región Niño 3.4 (5°N–5°S, 170°W–120°W)",
   "temporal_resolution": "Trimestral móvil",
   "reference_period": "Periodos de 30 años que CPC actualiza cada 5 años",
-  "ingestion_time": "2026-11-26T22:58:10+00:00",
+  "ingestion_time": "2026-12-24T19:58:14+00:00",
   "processing_version": "0.1.0",
   "records": [
     {
@@ -6458,8 +6458,15 @@
       "season": "ASO",
       "start": "2026-08",
       "end": "2026-10",
-      "sst": 29.23,
-      "anomaly": 2.46
+      "sst": 29.28,
+      "anomaly": 2.51
+    },
+    {
+      "season": "SON",
+      "start": "2026-09",
+      "end": "2026-11",
+      "sst": 29.44,
+      "anomaly": 2.73
     }
   ]
 }
