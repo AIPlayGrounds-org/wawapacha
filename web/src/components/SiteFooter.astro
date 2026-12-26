@@ -1,0 +1,35 @@
+---
+import { ENFEN_COMMUNIQUES, SENAMHI_WARNINGS, sitePath } from '~/lib/site'
+---
+
+<footer>
+  <p>
+    WawaPacha no emite alertas. El estado de El Niño lo declara el{' '}
+    <a href={ENFEN_COMMUNIQUES}>ENFEN</a>, y los avisos de lluvia son del{' '}
+    <a href={SENAMHI_WARNINGS}>SENAMHI</a>.
+  </p>
+  <a class="method" href={sitePath('/metodologia/')}>Cómo lo sabemos</a>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 3rem;
+    padding: 2rem var(--edge) 2.5rem;
+    background: var(--ink);
+    color: var(--foam);
+    font-family: var(--sans);
+    font-size: 1rem;
+  }
+
+  p {
+    max-width: 44rem;
+  }
+
+  .method {
+    padding-block: 0.6rem;
+  }
+</style>

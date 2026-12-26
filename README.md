@@ -1,16 +1,18 @@
 # WawaPacha
 
-![The home page: "¿Llegó El Niño?" with the latest ONI reading and the stripes of the series since 1950](docs/assets/site.png)
+![A step of the home page: this year's sea temperature in red, above the lines of 1982–83, 1997–98 and 2016–17](docs/assets/site.png)
 
-WawaPacha is a public web observatory for El Niño signals in Peru. It shows sea
-temperature, rainfall, river discharge and the official ENFEN status, and every
-chart names its source, unit, period and update age. The site is in Spanish.
-Live at <https://aiplaygrounds-org.github.io/wawapacha/>.
+WawaPacha asks whether this year's El Niño looks like 1983, 1998 or 2017 in
+Peru. It draws the sea temperature of each year as one line, tells what happened
+on land with television and newspapers of the time, and shows the sea and the
+rain of each coastal region today. The site is in Spanish. Live at
+<https://aiplaygrounds-org.github.io/wawapacha/>.
 
 The site is static. A Python pipeline reads registered public sources, validates
-each dataset and publishes it as `data/<id>.json`. A [Nuxt 4](https://nuxt.com/)
-build turns that JSON into pages for GitHub Pages. There is no runtime backend,
-account system or public API, and the browser never calls an upstream source.
+each dataset and publishes it as `data/<id>.json`. An
+[Astro](https://astro.build/) build turns that JSON into pages for GitHub Pages.
+There is no runtime backend, account system or public API, and the browser never
+calls an upstream source.
 
 ## Get started
 
@@ -25,7 +27,7 @@ mise exec -- bun install
 mise exec -- bun run dev
 ```
 
-Open <http://localhost:3100>. If mise is active in your shell, omit
+Open <http://localhost:3100/wawapacha/>. If mise is active in your shell, omit
 `mise exec --`.
 
 To publish one source, run it from `pipeline/`:
@@ -41,14 +43,16 @@ previous file stays in place.
 
 ## Features
 
-- `/` opens on a wall of archive television from 1983 to 2026 and asks how
-  worried to be, then tells the story in six questions: how hot the sea is this
-  week against its normal, where the heat is on the OISST map, why Lima does not
-  get rain, how it compares with 1983, 1998 and 2017, what ENFEN forecasts and
-  what to do now.
-- `/metodologia`, "Cómo lo sabemos", lists the sources the story shows with
-  their last update, says how each chart is built and names the site's limits.
-- Observed, estimated, forecast and official data stay visibly distinct.
+- `/` tells the story in 25 steps on one chart. Each step draws the sea up to a
+  date and shows what happened that day, with a dated clip or front page that
+  links to its original.
+- Below the story, a table compares the sea and the last month of rain with
+  their normal in the ten coastal regions, and says what ENFEN expects of their
+  rivers.
+- `/metodologia`, "Cómo lo sabemos", lists the sources the site shows with their
+  last update, says how each chart is built and names the site's limits.
+- Every quote and number taken from a document is in
+  [`evidence/claims.toml`](evidence/claims.toml) with its source.
 - One registry, [`sources.toml`](sources.toml), holds the facts about each
   source. The source catalog is generated from it. The TypeScript types are
   generated from [`schema/dataset.schema.json`](schema/dataset.schema.json).

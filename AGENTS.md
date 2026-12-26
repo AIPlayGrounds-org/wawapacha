@@ -5,8 +5,8 @@
 - Do not infer permission to edit a file from convenience or proximity.
 - Treat [`docs/architecture.md`](docs/architecture.md) as the map of existing
   code and [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) as the workflow.
-- Never hand-edit generated files. Regenerate `docs/sources.md` and
-  `web/app/types/dataset.ts` with their documented commands.
+- Never hand-edit generated files. Regenerate `docs/sources.md` and the files in
+  `web/src/generated/` with their documented commands.
 - Write docs, registry fields and code in English. Keep product UI copy and
   domain names such as El Niño Costero, ENFEN and SENAMHI in Spanish.
 - Run the checks in [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md#checks)

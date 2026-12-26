@@ -1,0 +1,58 @@
+---
+import { WALL_FOOTAGE } from '~/lib/wallFootage'
+---
+
+<section aria-labelledby="creditos">
+  <h2 id="creditos">De dónde salen las imágenes</h2>
+  <ul>
+    {
+      WALL_FOOTAGE.map(({ year, source, videos }) => (
+        <li>
+          <span>{year}</span>
+          <span>
+            {source}:{' '}
+            {videos.map((video, index) => (
+              <a href={`https://www.youtube.com/watch?v=${video}`}>video {index + 1}</a>
+            ))}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    padding: 5rem var(--edge);
+    background: var(--ink);
+    color: var(--foam);
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: var(--size-title);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  ul {
+    margin: 2rem 0 0;
+    padding: 0;
+    columns: 24rem;
+    column-gap: 3rem;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    padding-bottom: 0.8rem;
+    break-inside: avoid;
+    font-family: var(--sans);
+    font-size: 1rem;
+  }
+
+  a {
+    margin-right: 0.6rem;
+  }
+</style>

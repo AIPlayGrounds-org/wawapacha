@@ -165,8 +165,7 @@ Notes:
   communiqué without it fails the run.
 - Computed: `start` is the publication date in Lima and `end` is the next-due
   date, because the status holds until the next communiqué. `stale` is true when
-  the ingestion date in Lima is after `end`. Each web build recomputes it from
-  the build's Lima date.
+  the ingestion date in Lima is after `end`.
 - A run whose record equals the published one publishes nothing and exits 0. The
   freshness check follows `end`, not the ingestion time: the source is stale
   from the second day after `end` in Lima.
@@ -400,8 +399,8 @@ Notes:
 - Publish the newest snapshot with
   `uv run wawapacha-pipeline run senamhi-estaciones` from `pipeline/`; due
   selection never runs it.
-- Shown on /historico. Most station series end between 2013 and 2015, so the
-  2017 coastal El Niño is not covered.
+- Most station series end between 2013 and 2015, so the 2017 coastal El Niño is
+  not covered.
 
 ### limites-inei-ign
 

@@ -1,5 +1,4 @@
 import json
-from datetime import timedelta
 
 from wawapacha_pipeline import catalog, cli, registry
 
@@ -25,22 +24,6 @@ def test_web_catalog_flags_the_sources_the_site_shows():
     assert shown
     assert shown <= set(cli.CATALOG_SOURCES)
     assert {entry["id"] for entry in web if entry["on_site"]} == shown
-
-
-def test_web_catalog_carries_the_stale_threshold_the_freshness_command_uses():
-    sources = registry.load()
-    web = json.loads(catalog.render_web(sources, cli.CATALOG_SOURCES))["sources"]
-
-    modules = registry.discover()
-    for entry in web:
-        update = sources[entry["id"]]["update"]
-        if update == "manual" or hasattr(modules.get(entry["id"]), "stale_reason"):
-            assert "stale_after_hours" not in entry
-        else:
-            assert timedelta(hours=entry["stale_after_hours"]) == (
-                registry.stale_after(update)
-            )
-    assert {entry["id"] for entry in web if "stale_after_hours" in entry}
 
 
 def test_there_is_one_section_per_source_the_pipeline_reads_and_none_for_the_rest():

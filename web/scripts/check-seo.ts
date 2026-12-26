@@ -1,102 +1,57 @@
-import { resolve } from 'node:path'
-import { normalizeBasePath, publicRoutes } from '../shared/site'
+import { readFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { PUBLIC_ROUTES, siteUrl, SOCIAL_IMAGE } from '../src/lib/site'
 
-const output = resolve(import.meta.dir, '../.output/public')
-const basePath = normalizeBasePath(process.env.PAGES_BASE_URL || '/')
-const htmlPath = (route: string) =>
-  resolve(output, route === '/' ? 'index.html' : `${route.slice(1)}/index.html`)
+const output = resolve(import.meta.dir, '../dist')
+const read = (path: string) => readFile(join(output, path), 'utf8')
 
-function attribute(html: string, pattern: RegExp, label: string, route: string): string {
-  const value = pattern.exec(html)?.[1]
-  if (!value) throw new Error(`${route}: missing ${label}`)
+const find = (text: string, pattern: RegExp, label: string): string => {
+  const value = pattern.exec(text)?.[1]
+  if (!value) throw new Error(`missing ${label}`)
   return value
 }
 
-function routePath(route: string): string {
-  return `${basePath}${route === '/' ? '' : route.slice(1)}`
-}
-
-function urlPath(value: string, label: string): string {
-  try {
-    return new URL(value).pathname
-  } catch {
-    throw new Error(`Invalid ${label} URL: ${value}`)
-  }
-}
-
-function assertEqual(actual: string, expected: string, label: string) {
+const assertEqual = (actual: string, expected: string, label: string) => {
   if (actual !== expected) throw new Error(`${label}: expected ${expected}, got ${actual}`)
 }
 
-for (const asset of ['og-image.png', 'sitemap.xml', 'robots.txt']) {
-  if (!(await Bun.file(resolve(output, asset)).exists())) {
-    throw new Error(`Missing generated static SEO asset: ${asset}`)
-  }
+const meta = (html: string, route: string) => (name: string) =>
+  find(
+    html,
+    new RegExp(`<meta (?:name|property)="${name}" content="([^"]+)"`),
+    `${name} on ${route}`,
+  )
+
+const checkSitemap = async () => {
+  const sitemap = await read('sitemap.xml')
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address)
+  assertEqual(addresses.join(' '), PUBLIC_ROUTES.map(siteUrl).join(' '), 'sitemap addresses')
+
+  const robots = await read('robots.txt')
+  const listed = find(robots, /^Sitemap: (.+)$/m, 'the Sitemap line of robots.txt')
+  assertEqual(listed, siteUrl('/sitemap.xml'), 'robots.txt sitemap')
 }
 
-const sitemap = await Bun.file(resolve(output, 'sitemap.xml')).text()
-const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) =>
-  urlPath(match[1]!, 'sitemap location'),
-)
-assertEqual(
-  JSON.stringify(sitemapPaths),
-  JSON.stringify(publicRoutes.map(routePath)),
-  'sitemap routes',
-)
+const checkRoute = async (route: string) => {
+  const html = await read(join(route, 'index.html'))
+  const metaOf = meta(html, route)
 
-const robots = await Bun.file(resolve(output, 'robots.txt')).text()
-const robotsSitemap = robots.match(/^Sitemap: (.+)$/m)?.[1]
-if (!robotsSitemap) throw new Error('robots.txt: missing Sitemap directive')
-assertEqual(
-  urlPath(robotsSitemap, 'robots sitemap'),
-  routePath('/sitemap.xml'),
-  'robots sitemap path',
-)
+  assertEqual(find(html, /<html[^>]+lang="([^"]+)"/, `lang on ${route}`), 'es-PE', `${route} lang`)
+  const title = find(html, /<title>([^<]+)<\/title>/, `title on ${route}`)
+  const description = metaOf('description')
+  const canonical = find(html, /<link rel="canonical" href="([^"]+)"/, `canonical on ${route}`)
 
-for (const route of publicRoutes) {
-  const html = await Bun.file(htmlPath(route)).text()
-  const language = attribute(html, /<html[^>]+lang="([^"]+)"/, 'lang=es', route)
-  assertEqual(language, 'es', `${route} lang`)
-  attribute(html, /<title>([^<]+)<\/title>/, 'title', route)
-  attribute(html, /<meta name="description" content="([^"]+)"/, 'description', route)
-  attribute(html, /<meta property="og:title" content="([^"]+)"/, 'Open Graph title', route)
-  attribute(
-    html,
-    /<meta property="og:description" content="([^"]+)"/,
-    'Open Graph description',
-    route,
-  )
-  const image = attribute(
-    html,
-    /<meta property="og:image" content="([^"]+)"/,
-    'Open Graph image',
-    route,
-  )
-  assertEqual(
-    urlPath(image, 'Open Graph image'),
-    routePath('/og-image.png'),
-    `${route} Open Graph image path`,
-  )
-  attribute(html, /<meta name="twitter:card" content="([^"]+)"/, 'Twitter card', route)
-  attribute(html, /<meta name="twitter:title" content="([^"]+)"/, 'Twitter title', route)
-  attribute(
-    html,
-    /<meta name="twitter:description" content="([^"]+)"/,
-    'Twitter description',
-    route,
-  )
-  const twitterImage = attribute(
-    html,
-    /<meta name="twitter:image" content="([^"]+)"/,
-    'Twitter image',
-    route,
-  )
-  assertEqual(
-    urlPath(twitterImage, 'Twitter image'),
-    routePath('/og-image.png'),
-    `${route} Twitter image path`,
-  )
-  const canonical = attribute(html, /<link rel="canonical" href="([^"]+)"/, 'canonical URL', route)
-  assertEqual(urlPath(canonical, 'canonical'), routePath(route), `${route} canonical path`)
+  assertEqual(canonical, siteUrl(route), `${route} canonical`)
+  assertEqual(metaOf('og:url'), siteUrl(route), `${route} og:url`)
+  metaOf('twitter:card')
+  for (const network of ['og', 'twitter']) {
+    assertEqual(metaOf(`${network}:title`), title, `${route} ${network}:title`)
+    assertEqual(metaOf(`${network}:description`), description, `${route} ${network}:description`)
+    assertEqual(metaOf(`${network}:image`), siteUrl(SOCIAL_IMAGE), `${route} ${network}:image`)
+  }
   console.log(`${route} SEO metadata ok`)
 }
+
+await readFile(join(output, SOCIAL_IMAGE))
+await checkSitemap()
+for (const route of PUBLIC_ROUTES) await checkRoute(route)

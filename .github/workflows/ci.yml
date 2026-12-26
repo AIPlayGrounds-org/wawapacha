@@ -28,7 +28,7 @@ jobs:
       # Fails if docs/sources.md is stale: run the command and commit the result.
       - run: uv run wawapacha-pipeline sources
       - run: git diff --exit-code ../docs/sources.md
-      - run: git diff --exit-code ../web/app/data/source-catalog.json
+      - run: git diff --exit-code ../web/src/generated/source-catalog.json
 
   web:
     runs-on: ubuntu-latest
@@ -42,19 +42,14 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bun run format:check
-      # Fails if app/types/dataset.ts is stale: run `bun run types` and commit the result.
+      - run: bun run lint
+      # Fails if src/generated/dataset.ts is stale: run `bun run types` and commit the result.
       - run: bun run types
-      - run: git diff --exit-code app/types/dataset.ts
-      - run: bun run generate
+      - run: git diff --exit-code src/generated/dataset.ts
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      # The build rewrites claims.ts. Fails if the committed copy is stale.
+      - run: git diff --exit-code src/generated/claims.ts
       - run: bun run check:seo
       - run: bun run check:budget
-      # The deploy workflow supplies the repository subpath used by GitHub Pages.
-      - run: bun run generate
-        env:
-          PAGES_BASE_URL: /wawapacha/
-      - run: bun run check:seo
-        env:
-          PAGES_BASE_URL: /wawapacha/
-      - run: bun run check:budget
-        env:
-          PAGES_BASE_URL: /wawapacha/

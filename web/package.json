@@ -3,40 +3,37 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run claims && bun run check:claims && nuxt build",
+    "build": "bun run claims && bun run check:claims && astro build",
     "check:budget": "bun scripts/check-budget.ts",
     "check:claims": "bun scripts/check-claims.ts",
     "check:seo": "bun scripts/check-seo.ts",
     "claims": "bun scripts/generate-claims.ts",
-    "dev": "nuxt dev",
+    "dev": "astro dev",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "generate": "bun run claims && bun run check:claims && nuxt generate",
     "lint": "oxlint .",
-    "preview": "nuxt preview",
+    "preview": "astro preview",
     "test": "vitest run",
-    "typecheck": "nuxt typecheck && tsc --noEmit --pretty false -p test/tsconfig.typecheck.json",
-    "types": "bun scripts/generate-types.ts",
-    "postinstall": "nuxt prepare"
+    "typecheck": "astro check",
+    "types": "bun scripts/generate-types.ts"
   },
   "dependencies": {
-    "@fontsource-variable/inter-tight": "^5.3.0",
-    "@fontsource-variable/source-serif-4": "^5.3.0",
+    "@fontsource-variable/inter-tight": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@risinghq/ui": "0.0.31",
+    "@ui-sdk/core": "0.1.0-beta.26",
     "ajv": "^8.20.0",
-    "nuxt": "^4.5.2",
-    "vue": "^3.5.43",
-    "vue-router": "^5.3.1"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.9",
-    "@vue/test-utils": "^2.5.1",
-    "happy-dom": "^20.14.5",
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
     "json-schema-to-typescript": "^16.0.0",
     "oxfmt": "0.71.0",
     "oxlint": "^1.86.0",
     "smol-toml": "^1.9.0",
     "typescript": "^5.9.3",
-    "vitest": "^5.0.3",
-    "vue-tsc": "^3.3.12"
+    "vitest": "^5.0.3"
   }
 }

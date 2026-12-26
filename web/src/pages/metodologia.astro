@@ -1,0 +1,254 @@
+---
+import sourceCatalog from '~/generated/source-catalog.json'
+import Page from '~/layouts/Page.astro'
+import { isDatasetId, loadDataset } from '~/lib/datasets'
+import { formatDay } from '~/lib/format'
+import { ISSUES } from '~/lib/site'
+import { buildSourceCatalog, DATA_TYPES, validateSourceCatalog } from '~/lib/sourceCatalog'
+import { sourceCopy } from '~/story/sourceCopy'
+
+const shown = validateSourceCatalog(sourceCatalog).sources.filter((source) => source.on_site)
+const sources = buildSourceCatalog(
+  shown,
+  shown.map(({ id }) => id).filter(isDatasetId).map(loadDataset),
+)
+
+type Fact = readonly [name: string, value: string | null | undefined]
+
+/** The facts a source states. One that it does not state is left out. */
+const factsOf = (source: (typeof sources)[number]) => {
+  const facts: Fact[] = [
+    ['Qué mide', source.variable],
+    ['Unidad', source.unit],
+    ['Detalle en el espacio', source.spatialResolution],
+    ['Detalle en el tiempo', source.temporalResolution],
+    ['Lo normal se calcula con', source.referencePeriod],
+    ['Licencia o atribución', sourceCopy(source.id).license],
+    ['Última actualización', formatDay(source.lastUpdate.slice(0, 10))],
+    ['Tipo de dato', DATA_TYPES[source.dataType].label],
+  ]
+
+  return facts.filter(([, value]) => value)
+}
+---
+
+<Page
+  title="Cómo lo sabemos | WawaPacha"
+  description="De dónde sale cada dato del sitio, cómo se dibuja cada gráfico y lo que este sitio no hace."
+  route="/metodologia/"
+>
+  <div class="intro">
+    <h1>Cómo lo sabemos</h1>
+    <p>
+      Cada número del sitio viene de una fuente pública. Aquí están las fuentes, cómo se dibuja cada
+      gráfico y lo que este sitio no hace.
+    </p>
+  </div>
+
+  <div class="sections">
+    <section aria-labelledby="graficos">
+      <h2 id="graficos">Los gráficos</h2>
+      <div class="body">
+        <h3>La línea del mar</h3>
+        <p>
+          Cada punto es la temperatura semanal del mar en la región Niño 1+2, frente al norte del
+          Perú y Ecuador. La mide el producto OISST semanal de NOAA CPC. Lo normal de cada semana es
+          esa temperatura menos su anomalía frente a 1991-2020. El eje va de julio a junio, para que
+          el verano quede entero en el medio.
+        </p>
+        <h3>La tabla de regiones</h3>
+        <p>
+          El mar es la celda de NOAA OISST más cercana a un punto de la costa de cada región, en el
+          último día disponible. La lluvia suma las últimas seis péntadas de CHIRPS v3, unos treinta
+          días, en todo el departamento. Se compara con el promedio de 1991-2020 para esas mismas
+          fechas. Cuenta como más o menos que lo normal cuando se aleja al menos 5 mm y al menos la
+          mitad de lo normal.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="fuentes">
+      <h2 id="fuentes">Las fuentes</h2>
+      <div class="body">
+        {
+          sources.map((source) => (
+            <article>
+              <h3>{sourceCopy(source.id).name}</h3>
+              <p>
+                <a href={source.providerUrl}>{sourceCopy(source.id).provider}</a>.{' '}
+                <a href={source.dataUrl}>Archivo o servicio consultado</a>.
+              </p>
+              <dl>
+                {factsOf(source).map(([name, value]) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="tipos">
+      <h2 id="tipos">Los tipos de dato</h2>
+      <dl class="body types">
+        {
+          Object.values(DATA_TYPES).map(({ label, meaning }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="prensa">
+      <h2 id="prensa">La prensa y los videos</h2>
+      <div class="body">
+        <p>
+          Cada cita es breve y literal, con su medio, su fecha y un enlace al original, donde está la
+          obra completa. Cada clip lleva el nombre de quien lo emitió o lo conserva y un enlace al
+          video completo. El mosaico de la portada usa imágenes sin sonido, y sus videos están
+          enumerados al final de la historia.
+        </p>
+        <p>
+          El sitio no tiene publicidad ni fines comerciales. Los videos se sirven desde aquí, así que
+          una visita no carga nada de los medios.
+        </p>
+        <p>
+          Si una cita o un video es tuyo y quieres que lo retiremos, <a href={ISSUES}
+            >escríbenos en GitHub</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="limites">
+      <h2 id="limites">Lo que este sitio no hace</h2>
+      <div class="body">
+        <p>No hace pronósticos propios. El pronóstico es del ENFEN.</p>
+        <p>No emite alertas. Los avisos son del SENAMHI y de las autoridades locales.</p>
+        <p>No atribuye daños a El Niño sin una fuente que lo diga.</p>
+      </div>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .intro {
+    padding: 8rem var(--edge) 4rem;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .intro p {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+  }
+
+  .sections {
+    padding: 1rem var(--edge) 5rem;
+    background: var(--foam);
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+    gap: 1.25rem 5vw;
+    padding-block: 3rem;
+  }
+
+  section + section {
+    border-top: 1px solid var(--ink);
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .body p {
+    max-width: 42rem;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  p + h3 {
+    margin-top: 2rem;
+  }
+
+  article + article {
+    margin-top: 3rem;
+  }
+
+  dl {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1rem;
+  }
+
+  article dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem 2rem;
+    margin-top: 1.25rem;
+  }
+
+  dt {
+    color: var(--ink-soft);
+    font-size: var(--size-label);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .types > div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .types dt {
+    color: inherit;
+    font-size: inherit;
+    font-weight: 650;
+  }
+
+  @media (max-width: 800px) {
+    .intro {
+      padding-top: 6rem;
+    }
+
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 2.25rem;
+    }
+  }
+</style>

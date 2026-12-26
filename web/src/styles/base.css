@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+
+  --sea: oklch(0.86 0.045 205);
+  --sea-deep: oklch(0.78 0.06 208);
+  --foam: oklch(0.985 0.008 205);
+  --ink: oklch(0.25 0.045 225);
+  --ink-soft: oklch(0.39 0.045 222);
+
+  /* This year, and nothing else. */
+  --now: oklch(0.485 0.185 33);
+
+  --sans: 'Inter Tight Variable', system-ui, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* The words share one screen with the chart, so a short window makes them smaller too. */
+  --size-title: clamp(1.75rem, min(1.1rem + 2.6vw, 6.4svh), 3.5rem);
+  --size-text: clamp(1.0625rem, min(1rem + 0.3vw, 2.3svh), 1.25rem);
+  --size-label: 0.875rem;
+
+  --edge: clamp(1.25rem, 4vw, 4rem);
+
+  /* On a phone the chart ends where the evidence starts, so both read this. */
+  --evidence-height: max(23svh, 11.5rem);
+  --evidence-bottom: max(10svh, 4.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sea);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--size-text);
+  line-height: 1.45;
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

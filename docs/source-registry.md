@@ -8,22 +8,22 @@ read them from this file. An optional field with no known value is omitted.
 
 Each `[[source]]` entry has these fields:
 
-| Field                                                           | Required      | Values                                                                                     |
-| --------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |
-| `id`                                                            | always        | Lowercase with hyphens. It names `data/<id>.json`.                                         |
-| `institution`, `product`                                        | always        | Text.                                                                                      |
-| `block`                                                         | always        | `ENSO`, `SST`, `Forecasts`, `Precipitation`, `Territory`, `Rivers`, `Alerts` or `History`. |
-| `verdict`                                                       | always        | `automatable`, `manual`, `discard` or `pending`.                                           |
-| `reviewed`                                                      | always        | `YYYY-MM-DD`.                                                                              |
-| `page`                                                          | always        | URL of the official page.                                                                  |
-| `update`                                                        | always        | `daily`, `weekly`, `monthly` or `manual`. [Freshness](freshness.md) reads it.              |
-| `variable`, `unit`, `spatial_resolution`, `temporal_resolution` | `automatable` | Text, in Spanish. Published as written.                                                    |
-| `data_type`                                                     | `automatable` | `observed`, `estimated`, `forecast` or `official`.                                         |
-| `access.url`                                                    | `automatable` | Download URL.                                                                              |
-| `access.kind`, `access.format`, `access.auth`                   | optional      | Text.                                                                                      |
-| `history`, `cadence`, `license`                                 | optional      | Text.                                                                                      |
-| `reference_period`                                              | optional      | Text, in Spanish. Published as written.                                                    |
-| `notes`                                                         | optional      | A list of checked format quirks and source-specific processing facts.                      |
+| Field                                                           | Required      | Values                                                                                      |
+| --------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| `id`                                                            | always        | Lowercase with hyphens. It names `data/<id>.json`.                                          |
+| `institution`, `product`                                        | always        | Text.                                                                                       |
+| `block`                                                         | always        | `ENSO`, `SST`, `Forecasts`, `Precipitation`, `Territory`, `Rivers`, `Alerts` or `History`.  |
+| `verdict`                                                       | always        | `automatable`, `manual`, `discard` or `pending`.                                            |
+| `reviewed`                                                      | always        | `YYYY-MM-DD`.                                                                               |
+| `page`                                                          | always        | URL of the official page.                                                                   |
+| `update`                                                        | always        | `daily`, `weekly`, `monthly` or `manual`. [Freshness](freshness.md) reads it.               |
+| `variable`, `unit`, `spatial_resolution`, `temporal_resolution` | `automatable` | Text, in Spanish. Published as written.                                                     |
+| `data_type`                                                     | `automatable` | `observed`, `estimated`, `forecast` or `official`.                                          |
+| `access.url`                                                    | `automatable` | Download URL.                                                                               |
+| `access.kind`, `access.format`, `access.auth`                   | optional      | Text.                                                                                       |
+| `history`, `cadence`, `license`                                 | optional      | Text.                                                                                       |
+| `reference_period`                                              | optional      | Text, in Spanish. Published as written.                                                     |
+| `notes`                                                         | optional      | A list of checked format quirks and source-specific processing facts.                       |
 | `on_site`                                                       | optional      | `true` when the site shows this source and "Cómo lo sabemos" lists it. Defaults to `false`. |
 
 The web catalog lists every published source, so the site can load any of them.
@@ -36,8 +36,9 @@ Spanish. Other registry prose is English.
 
 An `automatable` entry needs its module and gets a section in
 [`sources.md`](sources.md) and in the web catalog. A `manual` entry that
-publishes a checked-in snapshot has a module too: see [`manual-snapshots.md`](manual-snapshots.md).
-`discard` and `pending` entries stay in the registry only.
+publishes a checked-in snapshot has a module too: see
+[`manual-snapshots.md`](manual-snapshots.md). `discard` and `pending` entries
+stay in the registry only.
 
 ## Add a source
 
@@ -57,7 +58,7 @@ publishes a checked-in snapshot has a module too: see [`manual-snapshots.md`](ma
 
 3. From `pipeline/`, run `uv run wawapacha-pipeline sources` to regenerate
    [`sources.md`](sources.md) and
-   [`source-catalog.json`](../web/app/data/source-catalog.json).
+   [`source-catalog.json`](../web/src/generated/source-catalog.json).
 4. If the records have source-specific fields, add a record definition and an
    `allOf` rule for the id to
    [`schema/dataset.schema.json`](../schema/dataset.schema.json). Without a rule
@@ -81,8 +82,10 @@ publishes a checked-in snapshot has a module too: see [`manual-snapshots.md`](ma
    `test_notebook_runs_to_the_end_without_publishing` test in its own test file,
    as [`test_noaa_oisst.py`](../pipeline/tests/test_noaa_oisst.py) does.
 8. Run `uv run wawapacha-pipeline run <id>` in `pipeline/` to publish the first
-   seed JSON. To show the dataset on a page, call `useDataset('<id>')`. The
-   scheduled workflow publishes later updates to the `data` branch.
+   seed JSON. To show the dataset on a page, call `loadDataset('<id>')`, set
+   `on_site` and add its Spanish name to
+   [`sourceCopy.ts`](../web/src/story/sourceCopy.ts). The scheduled workflow
+   publishes later updates to the `data` branch.
 
 The registry loader rejects an entry with a missing or unknown field, and
 discovery rejects an `automatable` entry whose module is missing or incomplete,

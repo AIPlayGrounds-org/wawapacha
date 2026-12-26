@@ -2360,6 +2360,20 @@ published = "1998"
 lift = "refugiarse en los techos de sus casas"
 
 [[claim]]
+id = "tv-udep-1998-merino"
+claim_es = "En la temporada de lluvias de 1998, las urbanizaciones Ignacio Merino y El Chilcal, de Piura, amanecieron inundadas."
+status = "verified"
+date_checked = "2026-12-25"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=ZUgFP-tRzPw&t=84"
+locator = "Fenómeno El Niño 1998 - Archivo UDEP, Universidad de Piura, YouTube, uploaded 2026-10-29, [01:24]; the film gives no date for this flood; it goes on to the bridges that fell in March 1998; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "Las urbanizaciones Ignacio Merino y El Chilcal amanecen totalmente inundadas."
+outlet = "Universidad de Piura"
+published = "1998"
+lift = "Ignacio Merino y El Chilcal amanecen totalmente inundadas"
+
+[[claim]]
 id = "tv-america-1998-03-12-historia"
 claim_es = "El 12 de marzo de 1998, América Noticias informó que el río Piura alcanzó el mayor nivel de su historia, 4 424 m³/s, y destruyó un puente."
 status = "verified"
@@ -3289,6 +3303,49 @@ published = "2000-10"
 lift = "The ENSO cycle must be considered by policy makers as a recurrent event in national planning"
 
 [[claim]]
+id = "tv-colan-1983-olas"
+claim_es = "A fines de enero de 1983, según un reporte de televisión de esos días, olas de hasta siete metros destruyeron casas en la playa de Colán, Piura. Una entrevistada contaba por lo menos 40 casas dañadas."
+status = "verified"
+date_checked = "2026-12-25"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=zKDEft697qU&t=40"
+locator = "Playa de Colán  - Fenómeno de El Niño 1983, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-27, [00:40]; marked \"ARCHIVO 83\" on screen; the reporter is not named; at [09:05] the reporter dates the waves to \"domingo 31 de enero de 1983\", but that day was a Monday, so the claim says the end of January; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "muchas de ellas se han vencido, se han desplomado como simples cajas de cartón"
+outlet = "Archivo de TV de Piura"
+published = "1983"
+lift = "como simples cajas de cartón"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=zKDEft697qU&t=34"
+locator = "Same video, [00:34], the reporter on the waves; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "olas que como entendemos han llegado a los siete metros"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=zKDEft697qU&t=501"
+locator = "Same video, about [08:21], a woman interviewed at a damaged house; quote from YouTube's automatic Spanish captions, which read \"casos dañadas\" for \"casas dañadas\""
+quote = "aquí en Colán por lo menos hay 40 casas dañadas"
+
+[[claim]]
+id = "tv-piura-1983-azucar"
+claim_es = "En 1983, un vendedor ofrecía en un puente de Piura 300 tabletas para endulzar por 1200 soles. Decía que los comerciantes acaparaban el azúcar."
+status = "verified"
+date_checked = "2026-12-25"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=cQUkxUikId4&t=11"
+locator = "Piura Sin Azúcar - Fenómeno de El Niño 1983, Piura Nostalgia - Jorge Flores Gandelman, YouTube, uploaded 2017-12-30, [00:11]; marked \"América Televisión\" and \"Archivo Audiovisual 1983\" on screen, with no exact date; the seller is not named; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper), which reads \"acaparado\""
+quote = "Ya que los comerciantes tienen el azúcar acaparada en los mercados, acá en el puente ahí tiene azúcar barata"
+outlet = "Archivo de TV de Piura"
+published = "1983"
+lift = "acá en el puente ahí tiene azúcar barata"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=cQUkxUikId4&t=18"
+locator = "Same video, [00:18]; quote from YouTube's automatic Spanish captions, which read \"enduzar\" for \"endulzar\""
+quote = "por 1,200 soles, 300 tabletas para endulzar azúcar, a endulzar la leche, el café, jugos"
+
+[[claim]]
 id = "tv-piura-1983-prever"
 claim_es = "En mayo de 1983, con lluvia todas las noches, Piura evacuaba y reubicaba a las familias inundadas."
 status = "verified"
@@ -3365,6 +3422,20 @@ locator = "The same report, [00:00]; quote from YouTube's automatic Spanish capt
 quote = "el nivel del agua al que ha llegado aquí la Urbanización Ignacio Merino en la segunda etapa debido a las Fuertes lluvias que azotaron la ciudad de piura anoche"
 
 [[claim]]
+id = "tv-latina-2017-centro"
+claim_es = "El 27 de marzo de 2017 el río Piura se desbordó y entró al centro de la ciudad."
+status = "verified"
+date_checked = "2026-12-25"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=RBp2TOxYVS0&t=63"
+locator = "Río Piura: desborde llegó hasta la plaza de Armas, Latina Noticias, YouTube, uploaded 2017-03-27, [01:03]; the reporter speaks live from the avenida Independencia; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "nadie se imaginaba que esto iba a ocurrir en pleno centro de Piura"
+outlet = "Latina"
+published = "2017-03-27"
+lift = "nadie se imaginaba que esto iba a ocurrir en pleno centro de Piura"
+
+[[claim]]
 id = "tv-panorama-2023-solucion"
 claim_es = "En marzo de 2023, el ciclón Yaku volvió a inundar la costa."
 status = "verified"
@@ -3410,6 +3481,25 @@ lift = "recién estamos comenzando las lluvias"
 ref = "https://www.youtube.com/watch?v=SyyISD13Quc"
 locator = "The same video, AP's own story text in its description"
 quote = "Dozens of families in the Puerto Perú settlement in northern Peru lost their belongings to flooding after the Zarumilla River overflowed on Monday."
+
+[[claim]]
+id = "tv-latina-2026-diciembre"
+claim_es = "El 23 de diciembre de 2026, Latina mostró calles inundadas de Piura y recordó que faltaban las lluvias de enero y febrero."
+status = "verified"
+date_checked = "2026-12-25"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=AcwBXL0Yi94&t=305"
+locator = "\"Se seguirá inundando y solo estamos diciembre\": Así quedan calles de Piura tras tormenta eléctrica, Latina Noticias, YouTube, uploaded 2026-12-23, [05:05]; the presenter speaks over live pictures of Piura; the sentence goes on \"que serán mucho más intensas\", a forecast the claim leaves out; quote from YouTube's automatic Spanish captions, compared with a second speech recognizer (faster-whisper)"
+quote = "según el ministro se va a seguir inundando y estamos recién en diciembre, nos faltan las lluvias de enero, febrero"
+outlet = "Latina"
+published = "2026-12-23"
+lift = "estamos recién en diciembre"
+
+[[claim.source]]
+ref = "https://www.youtube.com/watch?v=AcwBXL0Yi94&t=374"
+locator = "The same broadcast, [06:14], the presenter on which parts of Piura flood; quote from YouTube's automatic Spanish captions"
+quote = "Ignacio Merino, el Chilcal, estas urbanizaciones del centro de Piura, atención amigos, pues seguirán expuestas a estas inundaciones durante las lluvias intensas"
 
 [[claim]]
 id = "tv-elcomercio-2026-succion"

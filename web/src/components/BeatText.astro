@@ -1,0 +1,255 @@
+---
+import type { Beat } from '~/story/beats'
+
+interface Props {
+  beat: Beat
+  first: boolean
+}
+
+const { beat, first } = Astro.props
+const { evidence } = beat
+const Title = first ? 'h1' : 'h2'
+---
+
+<article class:list={['beat', first && 'beat--opening']} id={beat.id} data-beat>
+  <div class="words">
+    <Title>{beat.title}</Title>
+    <p>{beat.text}</p>
+    {
+      beat.source && (
+        <p class="source">
+          <a href={beat.source.href}>{beat.source.label}</a>
+        </p>
+      )
+    }
+  </div>
+
+  {
+    evidence && (
+      <figure class:list={['evidence', `evidence--${evidence.kind}`]}>
+        {evidence.kind === 'clip' ? (
+          <video
+            src={evidence.src}
+            poster={evidence.poster}
+            aria-label={evidence.alt}
+            preload="none"
+            muted
+            loop
+            playsinline
+          />
+        ) : (
+          <img src={evidence.src} alt={evidence.alt} loading="lazy" />
+        )}
+        <figcaption>
+          {evidence.kind === 'clip' && <q>{evidence.quote}</q>}
+          <a href={evidence.href}>{evidence.credit}</a>
+          {evidence.kind === 'clip' && (
+            <button type="button" data-sound aria-pressed="false">
+              Activar sonido
+            </button>
+          )}
+        </figcaption>
+      </figure>
+    )
+  }
+</article>
+
+<style>
+  .beat {
+    padding: 1rem var(--edge);
+  }
+
+  :global(.js) .beat {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms;
+  }
+
+  :global(.js) .beat:global(.is-active) {
+    opacity: 1;
+    transition-delay: 150ms;
+  }
+
+  .beat:global(.is-active) a,
+  .beat:global(.is-active) button {
+    pointer-events: auto;
+  }
+
+  .words {
+    position: absolute;
+    top: 7svh;
+    left: var(--edge);
+    width: min(44vw, 40rem);
+  }
+
+  .beat--opening .words {
+    top: 9svh;
+    width: min(100% - 2 * var(--edge), 62rem);
+  }
+
+  /* Without the script there is no stage, so the story reads as a plain page. */
+  :global(html:not(.js)) .words,
+  :global(html:not(.js)) .evidence {
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The browser's own video controls hold the sound there. */
+  :global(html:not(.js)) [data-sound] {
+    display: none;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--sans);
+    font-size: var(--size-title);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, min(1.2rem + 5vw, 11svh), 5.5rem);
+  }
+
+  /* This year's line climbs through the right of the text's half, so paragraphs stay narrow. */
+  .words p {
+    max-width: 28vw;
+    margin-top: 1rem;
+  }
+
+  .beat--opening .words p {
+    max-width: 34rem;
+  }
+
+  .words .source {
+    margin-top: 0.6rem;
+    font-family: var(--sans);
+    font-size: var(--size-label);
+  }
+
+  .evidence {
+    position: absolute;
+    right: calc(var(--edge) + 4.5rem);
+    bottom: 17svh;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .evidence--clip {
+    width: min(34vw, 30rem, 52svh);
+  }
+
+  .evidence--print {
+    grid-template-columns: auto 10rem;
+    justify-content: start;
+    align-items: end;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: 50svh;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    object-fit: cover;
+  }
+
+  button {
+    justify-self: start;
+    min-height: 2.25rem;
+    margin-top: 0.3rem;
+    padding: 0 0.8rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: var(--ink);
+    color: var(--foam);
+    cursor: pointer;
+    font: 600 var(--size-label) var(--sans);
+  }
+
+  button:hover {
+    background: var(--ink-soft);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--foam);
+    font-family: var(--sans);
+    font-size: var(--size-label);
+    line-height: 1.35;
+  }
+
+  q {
+    font-weight: 600;
+    quotes: '«' '»';
+  }
+
+  /* On a short window a smaller clip stays clear of the end of the 1982–83 line. */
+  @media (max-height: 760px) {
+    .evidence--clip {
+      width: min(34vw, 43svh);
+    }
+  }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    .words,
+    .beat--opening .words {
+      top: 8svh;
+      width: calc(100% - 2 * var(--edge));
+    }
+
+    .words p {
+      max-width: none;
+      margin-top: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .evidence {
+      right: auto;
+      bottom: var(--evidence-bottom);
+      left: var(--edge);
+      width: calc(100% - 2 * var(--edge));
+      height: var(--evidence-height);
+      grid-template-columns: 1fr 1.4fr;
+      gap: 0;
+    }
+
+    img,
+    video {
+      width: 100%;
+      height: var(--evidence-height);
+      aspect-ratio: auto;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    figcaption {
+      align-content: space-between;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .evidence {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    figcaption {
+      padding: 0.4rem 0.6rem;
+      font-size: 0.75rem;
+    }
+  }
+</style>

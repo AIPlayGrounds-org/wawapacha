@@ -1,11 +1,11 @@
-import sourceCatalogJson from '~/data/source-catalog.json'
+import sourceCatalogJson from '~/generated/source-catalog.json'
 import { describe, expect, it } from 'vitest'
-import { loadDataset } from '../server/utils/loadDataset'
+import { loadDataset } from '~/lib/datasets'
 import {
   sourceCatalogDatasetFixture,
   sourceCatalogRegistryFixture,
 } from './fixtures/source-catalog'
-import { buildSourceCatalog, validateSourceCatalog } from '~/utils/sourceCatalog'
+import { buildSourceCatalog, validateSourceCatalog } from '~/lib/sourceCatalog'
 
 describe('buildSourceCatalog', () => {
   it('keeps registry order and joins each source to its dataset update', () => {
@@ -15,12 +15,10 @@ describe('buildSourceCatalog', () => {
     expect(catalog[0]).toMatchObject({
       providerUrl: 'https://example.com/provider-oni',
       dataUrl: 'https://example.com/data-oni',
-      license: 'CC BY 4.0. Attribution text kept in the registry.',
       lastUpdate: '2026-09-30T00:00:00+00:00',
     })
     expect(catalog[1]).toMatchObject({
       referencePeriod: null,
-      license: null,
       lastUpdate: '2026-10-01T00:00:00+00:00',
     })
   })
@@ -60,15 +58,14 @@ describe('generated source catalog', () => {
     expect(shown.map((source) => source.id).sort()).toEqual([
       'chirps',
       'enfen-communique',
-      'enfen-icen',
       'noaa-cpc-nino-weekly',
       'noaa-oisst',
     ])
   })
 
-  it('takes the last update from the validated dataset loader', async () => {
+  it('takes the last update from the validated dataset loader', () => {
     const document = validateSourceCatalog(sourceCatalogJson)
-    const enfen = await loadDataset('enfen-communique')
+    const enfen = loadDataset('enfen-communique')
     const source = document.sources.find((entry) => entry.id === enfen.id)!
     const catalog = buildSourceCatalog([source], [enfen])
 

@@ -60,11 +60,11 @@ describe('claim check', () => {
     expect(() => parseClaims(duplicate)).toThrow('duplicate claim id: held-id')
   })
 
-  it('rejects an unknown claim id in a Vue template', async () => {
+  it('rejects an unknown claim id in a component', async () => {
     const result = await checkSiteClaims({
       registry,
       appSources: [
-        { fileName: 'component.vue', source: "<template>{{ claim('missing-id') }}</template>" },
+        { fileName: 'Component.astro', source: "---\n---\n<p>{claim('missing-id')}</p>" },
       ],
       story: '',
     })

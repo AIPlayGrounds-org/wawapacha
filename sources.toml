@@ -71,7 +71,7 @@ auth = "none"
 id = "enfen-icen"
 institution = "Comisión Multisectorial ENFEN"
 product = "Índice Costero El Niño (ICEN)"
-on_site = true
+on_site = false
 block = "ENSO"
 verdict = "automatable"
 update = "daily"
@@ -119,7 +119,7 @@ notes = [
   "The pipeline publishes the newest item by publication time. The number and year come from the title, which reads `Comunicado Oficial ENFEN N° 20-2026` or `Comunicado Extraordinario Enfen N° 01-2025`, with varying case and spacing. The URL is the item's link; its slug does not always repeat the number.",
   "The status is one of five exact phrases: `No Activo`, `Vigilancia de El Niño Costero`, `Alerta de El Niño Costero`, `Vigilancia de La Niña Costera`, `Alerta de La Niña Costera`. The text usually labels it `Estado del sistema de alerta:` or `Estado de sistema de alerta:`, followed by a footnote mark. Without the label, the status is the first phrase in the first 200 characters. `No activo` and `No activa` mean `No Activo`. Any other wording fails the run, and the previous JSON stays.",
   "The next-due date is the one in the sentence about the `próximo Comunicado Oficial`, in the form `<day> de <month> de <year>`. A communiqué without it fails the run.",
-  "Computed: `start` is the publication date in Lima and `end` is the next-due date, because the status holds until the next communiqué. `stale` is true when the ingestion date in Lima is after `end`. Each web build recomputes it from the build's Lima date.",
+  "Computed: `start` is the publication date in Lima and `end` is the next-due date, because the status holds until the next communiqué. `stale` is true when the ingestion date in Lima is after `end`.",
   "A run whose record equals the published one publishes nothing and exits 0. The freshness check follows `end`, not the ingestion time: the source is stale from the second day after `end` in Lima.",
   "Communiqué N° 20-2026, published 2026-11-13, states `Alerta de El Niño Costero` and says the next one is due on 2026-11-30.",
 ]
@@ -483,7 +483,7 @@ notes = [
   "Snapshot taken 2026-10-04 from the public histogram pages, with no login and no bot-check bypass.",
   "The licence is unconfirmed; only derived monthly aggregates are published.",
   "Publish the newest snapshot with `uv run wawapacha-pipeline run senamhi-estaciones` from `pipeline/`; due selection never runs it.",
-  "Shown on /historico. Most station series end between 2013 and 2015, so the 2017 coastal El Niño is not covered.",
+  "Most station series end between 2013 and 2015, so the 2017 coastal El Niño is not covered.",
 ]
 
 [source.access]

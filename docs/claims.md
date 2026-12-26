@@ -46,21 +46,24 @@ and a repeated `id`, is an error when the registry is read.
 ### Paper cards
 
 A press source can carry a paper card: the outlet, the date and the phrase the
-site quotes from that source. Three optional fields on a `[[claim.source]]` entry define it.
+site quotes from that source. Three optional fields on a `[[claim.source]]`
+entry define it.
 
-| Field       | Rule                                                                                                     |
-| ----------- | -------------------------------------------------------------------------------------------------------- |
-| `outlet`    | The outlet as readers know it, such as `Panamericana` or `El Comercio`.                                  |
-| `published` | `YYYY-MM-DD`, or `YYYY-MM` for a document dated by month. The date of the lifted words.                  |
-| `lift`      | The phrase the card sets large. It must be a substring of the source's `quote`, so the card is verbatim. |
+| Field       | Rule                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------ |
+| `outlet`    | The outlet as readers know it, such as `Panamericana` or `El Comercio`.                                      |
+| `published` | `YYYY-MM-DD`, or `YYYY-MM` or `YYYY` when only the month or the year is known. The date of the lifted words. |
+| `lift`      | The phrase the card sets large. It must be a substring of the source's `quote`, so the card is verbatim.     |
 
 A source defines all three fields or none, and each source with them is one
 card. The card links to the source's `ref`. When the quote comes from a later
 reprint, as the 1925 El Comercio edition quoted in 2023, `published` is the
 original edition's date and `ref` is the reprint. The site reads a claim's one
 card with `paperCard('id')`, which throws when the claim has more or none, and
-all its cards, in source order, with `paperCards('id')`. `check:claims` counts
-both as a use of the claim.
+all its cards, in source order, with `paperCards('id')`. The card of a video
+also carries its clip: the transcript line and the second it starts.
+`clipCard('id')` and `clipCards('id')` read only those. `check:claims` counts
+each of these calls as a use of the claim.
 
 ## Quotes and locators
 
@@ -76,12 +79,12 @@ both as a use of the claim.
   locator says so.
 - A data file has no pages. Its locator names the row or rows.
 - A video's `ref` is its watch URL with `&t=<seconds>`. Its locator gives the
-  title, the channel, `YouTube, uploaded YYYY-MM-DD` and the `[mm:ss]` where
-  the quote starts. The quote is the spoken words, copied from the video's
-  captions and checked against a second speech recognizer, since automatic
-  captions misspell names and numbers. Where the two disagree, the quote takes
-  the reading a third pass and the context support, and the locator says what
-  the captions read.
+  title, the channel, `YouTube, uploaded YYYY-MM-DD` and the `[mm:ss]` where the
+  quote starts. The quote is the spoken words, copied from the video's captions
+  and checked against a second speech recognizer, since automatic captions
+  misspell names and numbers. Where the two disagree, the quote takes the
+  reading a third pass and the context support, and the locator says what the
+  captions read.
 
 No command compares quotes with documents. A person opens each `ref`, finds the
 `locator` and reads the `quote` there.
@@ -112,20 +115,19 @@ rows no claim quotes.
 
 ```sh
 cd web
-bun run claims        # regenerate app/data/claims.ts from the registry
+bun run claims        # regenerate src/generated/claims.ts from the registry
 bun run check:claims
 ```
 
 `claims` writes every `verified` claim to
-[`claims.ts`](../web/app/data/claims.ts), so each one ships in the site bundle.
-`check:claims` fails when:
+[`claims.ts`](../web/src/generated/claims.ts), which the pages read while the
+site builds. `check:claims` fails when:
 
-- a `claim('id')`, `paperCard('id')` or `paperCards('id')` call in `web/app` or a
-  `[id](../evidence/claims.toml)` link in
-  [`story.md`](story.md) names an id that is missing or not `verified`;
+- a call in `web/src` that reads a claim, or a `[id](../evidence/claims.toml)`
+  link in [`story.md`](story.md), names an id that is missing or not `verified`;
 - `claims.ts` differs from what the registry generates.
 
-`generate` and `build` run both commands.
+`build` runs both commands.
 
 ## Freshness
 

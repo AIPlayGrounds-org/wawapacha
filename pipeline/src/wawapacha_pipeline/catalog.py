@@ -9,7 +9,7 @@ from wawapacha_pipeline import registry
 from wawapacha_pipeline.contract import REPO_ROOT
 
 CATALOG_PATH = REPO_ROOT / "docs" / "sources.md"
-WEB_CATALOG_PATH = REPO_ROOT / "web" / "app" / "data" / "source-catalog.json"
+WEB_CATALOG_PATH = REPO_ROOT / "web" / "src" / "generated" / "source-catalog.json"
 WIDTH = 80
 LIST_MARKER = re.compile(r"\d+[.)]$")
 
@@ -120,7 +120,6 @@ def render(sources: dict[str, dict], built: Iterable[str]) -> str:
 def render_web(sources: dict[str, dict], built: Iterable[str]) -> str:
     """Render the registry facts the web needs as a static JSON catalogue."""
     built_ids = set(built)
-    modules = registry.discover()
     entries = []
     for entry in sources.values():
         if entry["id"] not in built_ids:
@@ -141,12 +140,6 @@ def render_web(sources: dict[str, dict], built: Iterable[str]) -> str:
         for key in ("reference_period", "license"):
             if key in entry:
                 source[key] = entry[key]
-        stale_after = registry.stale_after(entry["update"])
-        # A source with its own stale_reason publishes its lateness in its records.
-        if stale_after is not None and not hasattr(
-            modules.get(entry["id"]), "stale_reason"
-        ):
-            source["stale_after_hours"] = int(stale_after.total_seconds() // 3600)
         entries.append(source)
     return json.dumps({"sources": entries}, ensure_ascii=False, indent=2) + "\n"
 

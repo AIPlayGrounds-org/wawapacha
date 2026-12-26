@@ -61,6 +61,5 @@ separately. See [`freshness.md`](freshness.md).
 [`deploy.yml`](../.github/workflows/deploy.yml) runs on every push to `main` and
 when dispatched. It checks out `main`. If the `data` branch exists, it copies
 that branch's `*.json` files over the seed files in `data/`. Otherwise the seed
-files stay. `bun run generate` then prerenders the Nuxt site with
-`PAGES_BASE_URL` set to the repository subpath, and the job uploads
-`web/.output/public` to GitHub Pages.
+files stay. `bun run build` then writes the site, and the job uploads `web/dist`
+to GitHub Pages.

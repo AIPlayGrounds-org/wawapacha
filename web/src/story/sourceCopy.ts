@@ -1,0 +1,34 @@
+/** What the registry says in English about each source the site shows, in Spanish. */
+interface SourceCopy {
+  readonly name: string
+  readonly provider: string
+  readonly license?: string
+}
+
+const SOURCE_COPY: Readonly<Record<string, SourceCopy>> = {
+  'noaa-cpc-nino-weekly': {
+    name: 'Temperatura semanal del mar por región Niño',
+    provider: 'Centro de Predicción Climática de NOAA (CPC)',
+  },
+  'enfen-communique': {
+    name: 'Comunicado oficial del ENFEN',
+    provider: 'Comisión Multisectorial ENFEN',
+  },
+  'noaa-oisst': {
+    name: 'Temperatura diaria del mar, OISST 2.1',
+    provider: 'NOAA NCEI, distribuido por NOAA PSL',
+    license: 'Uso y redistribución libres, sin licencia formal',
+  },
+  chirps: {
+    name: 'Lluvia por satélite y estaciones, CHIRPS v3',
+    provider: 'Climate Hazards Center, Universidad de California en Santa Bárbara',
+    license:
+      'CC BY 4.0. CHIRPS v3, Climate Hazards Center, UC Santa Barbara, con FEWS NET y USGS EROS',
+  },
+}
+
+export const sourceCopy = (id: string): SourceCopy => {
+  const copy = SOURCE_COPY[id]
+  if (!copy) throw new Error(`[sourceCopy] ${id} is shown on the site and has no Spanish copy`)
+  return copy
+}

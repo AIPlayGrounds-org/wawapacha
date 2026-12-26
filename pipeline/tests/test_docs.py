@@ -6,7 +6,7 @@ import pytest
 from wawapacha_pipeline.contract import REPO_ROOT
 
 TESTS_DIR = REPO_ROOT / "pipeline" / "tests"
-SKIPPED_DIRECTORIES = {".git", ".venv", "node_modules", ".nuxt", ".output"}
+SKIPPED_DIRECTORIES = {".git", ".venv", "node_modules", ".astro", "dist"}
 TEST_NAME = re.compile(r"`(test_[a-z0-9_]+)`")
 TEST_LINK = re.compile(r"\[`(test_[a-z0-9_]+)`\]\(([^)#]+)\)")
 TEST_FILE_LINK = re.compile(r"\]\(([^)#]*(?:tests?/|test_)[^)#]*\.(?:py|ts))")

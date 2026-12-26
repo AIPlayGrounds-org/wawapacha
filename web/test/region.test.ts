@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { claim } from '~/data/claims'
-import { messages } from '~/messages'
-import type { ChirpsRecord, GridRecord } from '~/types/dataset'
-import type { DatasetFor } from '~/types/datasets'
-import { REGIONS, RAIN_PENTADS, regionRain, regionSea, shapeCoastalRain } from '~/utils/region'
+import { claim } from '~/generated/claims'
+import type { ChirpsRecord, GridRecord } from '~/generated/dataset'
+import { REGIONS, RAIN_PENTADS, coastalRain, regionRain, regionSea } from '~/lib/region'
+import { riversOf } from '~/story/rivers'
 
 const STARTS = ['2026-08-26', '2026-09-01', '2026-09-06', '2026-09-11', '2026-09-16', '2026-09-21']
 const END = '2026-09-25'
@@ -48,18 +47,15 @@ describe('regionRain', () => {
   })
 })
 
-describe('shapeCoastalRain', () => {
+describe('coastalRain', () => {
   it('keeps the newest pentads of the coastal regions only', () => {
     const older = { ...pentads('PE24', 1, 1)[0]!, start: '2026-08-21', end: '2026-08-25' }
     const inland = pentads('PE05', 1, 1)
-    const dataset = {
-      records: [older, ...pentads('PE24', 1, 1), ...inland],
-    } as unknown as DatasetFor<'chirps'>
 
-    const shaped = shapeCoastalRain(dataset)
+    const rain = coastalRain([older, ...pentads('PE24', 1, 1), ...inland])
 
-    expect(shaped.records).toHaveLength(RAIN_PENTADS)
-    expect(shaped.records.every((record) => record.code === 'PE24')).toBe(true)
+    expect(rain).toHaveLength(RAIN_PENTADS)
+    expect(rain.every((record) => record.code === 'PE24')).toBe(true)
   })
 })
 
@@ -80,35 +76,24 @@ describe('regionSea', () => {
   })
 })
 
-describe('rivers by communiqué', () => {
-  it('names only rivers the communiqué claim names', () => {
-    const source = claim('enfen-co20-rivers')
-    for (const region of REGIONS) {
-      const line = messages.story.region.rivers(20, 2026, region.code)
-      if (!line) continue
-      const rivers = [
-        ...line.matchAll(
-          /(?:el|La) (Tumbes|Chira|Piura|Leche|Jequetepeque|Chillón|Rímac|Lurín|Pisco|Ica)/gu,
-        ),
-      ]
-      expect(rivers.length).toBeGreaterThan(0)
-      for (const [river] of rivers) expect(source).toContain(river)
-    }
+describe('riversOf', () => {
+  it('gives an outlook only to the regions the claim names or spans', () => {
+    const covered = REGIONS.filter(({ code }) => riversOf(code)[0]!.includes('prevé'))
+
+    expect(covered.map(({ name }) => name)).toEqual([
+      'Tumbes',
+      'Piura',
+      'Lambayeque',
+      'Lima',
+      'Ica',
+    ])
   })
 
-  it('calls only the Tumbes and the Piura muy superiores, as the claim does', () => {
-    const strong = REGIONS.filter((region) =>
-      messages.story.region.rivers(20, 2026, region.code)?.includes('muy superiores'),
-    ).map((region) => region.code)
-
-    expect(strong).toEqual(['PE24', 'PE20'])
-  })
-
-  it('speaks only of the regions the claim of N° 22-2026 names or spans', () => {
-    const covered = REGIONS.filter((region) =>
-      messages.story.region.rivers(22, 2026, region.code),
-    ).map((region) => region.code)
-
-    expect(covered.toSorted()).toEqual(['PE11', 'PE14', 'PE15', 'PE20', 'PE24'])
+  it.each([
+    ['PE24', 'hasta marzo'],
+    ['PE15', 'desde enero de 2027'],
+  ])('keeps the date the claim gives for %s', (code, date) => {
+    expect(claim('enfen-co22-rivers')).toContain(date)
+    expect(riversOf(code)[0]).toContain(date)
   })
 })

@@ -1,6 +1,6 @@
 # Publishes the web to GitHub Pages every time main is updated.
-# The site is static: `nuxt generate` reads the seed JSON in data/ at build
-# time, after a newer copy from the data branch is overlaid when available.
+# The site is static: the build reads the seed JSON in data/, after a newer copy
+# from the data branch is overlaid when available.
 name: Deploy a GitHub Pages
 
 on:
@@ -47,14 +47,11 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # GitHub Pages serves the site from a repository subpath.
-      - run: bun run generate
-        env:
-          PAGES_BASE_URL: /${{ github.event.repository.name }}/
+      - run: bun run build
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/.output/public
+          path: web/dist
 
   deploy:
     needs: build
