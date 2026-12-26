@@ -63,19 +63,7 @@ warning.
 
 ## On the site
 
-The site applies the same limit. `wawapacha-pipeline sources` writes each
-non-manual source's limit, in hours, to the
-[web catalog](../web/app/data/source-catalog.json) as `stale_after_hours`.
-`bun run types` copies the limits into the generated
-[`dataset.ts`](../web/app/types/dataset.ts) as `staleAfterHours`, which
-[`ChartShell`](../web/app/components/ChartShell.vue) reads. A chart shows a
-stale notice when:
-
-- its `ingestion_time` is older than `stale_after_hours`, or
-- its newest record ended 90 days ago or more, whatever the last run was.
-
-A `manual` source has no `stale_after_hours`, so only the second condition
-applies. Neither has a source with its own `stale_reason`: its records carry the
-lateness, as the ENFEN communiqué's `stale` does. The site keeps showing the
-last valid record and its age. The display rule is in
-[`chart-rules.md`](chart-rules.md).
+The site keeps showing the last valid record. Each sentence about current data
+names the date or period of that record, and `/metodologia` prints the last
+update of each source, so a late source reads as what it is. The display rule is
+in [`chart-rules.md`](chart-rules.md#words-and-dates).

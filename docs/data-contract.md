@@ -99,7 +99,7 @@ without labeling their types. The chart presentation rules live in
 
 ## Generated consumers
 
-The web generates [`web/app/types/dataset.ts`](../web/app/types/dataset.ts) from
-the schema and the source catalog. The schema's `allOf` rules assign a record
-type to each id, and the catalog lists the ids. CI fails when the file is stale.
-The command is in [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md#checks).
+The web generates [`dataset.ts`](../web/src/generated/dataset.ts) from the
+schema and the source catalog. The schema's `allOf` rules assign a record type
+to each id, and the catalog lists the ids. CI fails when the file is stale. The
+command is in [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md#checks).
