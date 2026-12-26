@@ -43,25 +43,28 @@ def test_the_current_year_may_have_no_file_and_a_past_year_may_not(
         run(monkeypatch, tmp_path, [2023, 2025, 2026])
 
 
-def test_adds_up_the_rows_of_one_decree_programme_and_entity():
-    agriculture = next(
+def test_adds_up_the_rows_of_one_activity_and_keeps_activities_apart():
+    water, interventions = (
         record
         for record in mef.parse(sample(2023), 2023, CHANGED)
         if record["entity"] == "M. DE DESARROLLO AGRARIO Y RIEGO"
     )
 
-    # The sample has three rows of this group.
-    assert agriculture == {
+    assert water["activity"] == "GESTION DE RECURSOS HIDRICOS"
+    assert water["budget"] == 3150032.0
+    # The sample has two rows of this group.
+    assert interventions == {
         "start": "2023-07-27",
         "year": 2023,
         "as_of": "2026-12-23",
         "decree": "D.U. Nº 030-2023 - ART. 2.3",
         "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+        "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
         "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
-        "budget": 3342140.0,
-        "certified": 1063705.51,
-        "committed": 500589.38,
-        "spent": 500589.38,
+        "budget": 192108.0,
+        "certified": 182249.4,
+        "committed": 182249.4,
+        "spent": 182249.4,
     }
 
 

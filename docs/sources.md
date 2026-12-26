@@ -657,11 +657,12 @@ Notes:
 
 - The URL differs between years only in the year. MEF rewrites each file in
   place, so an earlier reading exists only in the history of the `data` branch.
-- Computed: the rows are added up by decree, programme and entity. `start` is
-  the publication date of the decree and `as_of` the day MEF last changed the
-  file.
+- Computed: the rows are added up by decree, programme, activity and entity.
+  `start` is the publication date of the decree and `as_of` the day MEF last
+  changed the file.
 - `budget` is `MARCO_PRESUPUESTAL`, `certified` is `MONTO_CERTIFICADO`,
   `committed` is `MONTO_COMPROMETIDO_ANUAL` and `spent` is `MONTO_DEVENGADO`. A
   negative budget is money that a decree moved out of an entity.
-- The years do not hold the same mix of programmes, so their totals are not
-  comparable as they are.
+- The totals of 2023 and 2026 are not comparable. The file of 2023 holds the
+  rain emergency of that year, local and regional governments and the air fleet.
+  The file of 2026 holds only the national government and the coming El Niño.

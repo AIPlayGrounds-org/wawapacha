@@ -955,7 +955,7 @@ export interface RiverFlowRecord {
       ]
 }
 /**
- * What one decree gave one entity under one programme, and how much of it is spent.
+ * What one decree gave one entity for one activity of a programme, and how much of it is spent.
  *
  * This interface was referenced by `undefined`'s JSON-Schema
  * via the `definition` "emergencyBudgetRecord".
@@ -975,6 +975,10 @@ export interface EmergencyBudgetRecord {
   as_of: string
   decree: string
   programme: string
+  /**
+   * What the money is for, such as flood defences.
+   */
+  activity: string
   entity: string
   /**
    * Negative when the decree moved money out of the entity.
