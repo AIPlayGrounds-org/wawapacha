@@ -22,6 +22,16 @@ const PEAK_DAY = 243
 /** Before mid-September a label on the left of its point would leave a phone's screen. */
 const LEFT_LABEL_DAY = 75
 
+/** The days of the line that a label on the left of its point can cover. */
+const LABEL_DAYS = 45
+
+/** How far the line passes above its last point under the label, as a share of the plot's height. */
+const liftOver = (drawn: readonly PlotPoint[], end: PlotPoint) => {
+  const covered = drawn.filter(({ day }) => day >= end.day - LABEL_DAYS)
+  const highest = Math.max(...covered.map(({ value }) => value))
+  return plotY(end.value) - plotY(highest)
+}
+
 const ease = (share: number) => 1 - (1 - share) ** 3
 
 const one = <T extends Element>(selector: string) => document.querySelector<T>(selector)!
@@ -76,6 +86,7 @@ export const startStage = () => {
 
     line.head.style.left = `${plotX(end.day)}%`
     line.head.style.top = `${plotY(end.value)}%`
+    line.head.style.setProperty('--lift', liftOver(drawn, end).toFixed(2))
     line.head.classList.toggle('is-rising', end.day > LEFT_LABEL_DAY && end.day < PEAK_DAY)
     line.head.querySelector('[data-value]')!.textContent = `${formatDegrees(end.value)} °C`
   }

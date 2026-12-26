@@ -29,9 +29,9 @@ import {
   formatDegrees,
   formatPublished,
 } from '~/lib/format'
-import { RAIN_THRESHOLD, seasonDay } from '~/lib/season'
+import { RAIN_THRESHOLD, seasonDay, seasonOf } from '~/lib/season'
 import { earliestRedDate, firstRed, highestReading, record, RED_THRESHOLD } from './river'
-import { aboveNormal, latestIsWarmest, latestWeek, thisSeason, weekOf } from './seasons'
+import { aboveNormal, latestWeek, thisSeason, warmestWeek, weekOf } from './seasons'
 
 export interface Evidence {
   readonly kind: 'clip' | 'print'
@@ -104,6 +104,14 @@ const THESIS = {
 }
 
 const sameWeek1982 = weekOf(1982, `1982-${latestWeek.start.slice(5)}`)
+
+/** The record since 1981, when this year holds it. */
+const describeWarmest = () => {
+  if (warmestWeek.start === latestWeek.start) return 'Ninguna semana desde 1981 fue más caliente.'
+  if (seasonOf(warmestWeek.start) !== thisSeason) return ''
+  return `La más caliente desde 1981 es la del ${formatDay(warmestWeek.start)}, con ${formatDegrees(warmestWeek.sst)} °C.`
+}
+const warmestNote = describeWarmest()
 
 const flowOf = ({ flow }: { readonly flow: number }) => formatCount(Math.round(flow))
 
@@ -337,7 +345,7 @@ export const BEATS: readonly Beat[] = [
     title: `Este año el mar ya está a ${formatDegrees(latestWeek.sst)} °C`,
     text: [
       `Es la semana del ${formatDayMonth(latestWeek.start)}. En esa semana de 1982 estaba a ${formatDegrees(sameWeek1982.value)} °C.`,
-      latestIsWarmest ? 'Ninguna semana desde 1981 fue más caliente.' : '',
+      warmestNote,
     ]
       .filter(Boolean)
       .join(' '),
