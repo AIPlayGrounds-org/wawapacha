@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { datasetIdsSource, recordTypes } from '../scripts/dataset-ids'
-import { datasetIds, staleAfterHours } from '~/types/dataset'
-import catalog from '~/data/source-catalog.json'
+import { datasetIds } from '~/generated/dataset'
+import catalog from '~/generated/source-catalog.json'
 
 const schema = JSON.parse(
   readFileSync(resolve(process.cwd(), '../schema/dataset.schema.json'), 'utf8'),
@@ -40,24 +40,10 @@ describe('dataset ids', () => {
     expect(() => recordTypes(oneRule, ['new-source'])).toThrow(/not in the source catalog/)
   })
 
-  it('writes the ids, the record map and the tolerances of automatic sources only', () => {
-    const source = datasetIdsSource({ $defs: {} }, [
-      { id: 'daily-source', stale_after_hours: 52 },
-      { id: 'hand' },
-    ])
+  it('writes the ids and the record map', () => {
+    const source = datasetIdsSource({ $defs: {} }, ['daily-source', 'hand'])
 
     expect(source).toContain("  'daily-source',\n  'hand',\n] as const")
     expect(source).toContain("  'daily-source': DatasetRecord\n  hand: DatasetRecord\n")
-    expect(source).toContain("{\n  'daily-source': 52,\n}")
-  })
-
-  it('takes the tolerances from the catalog', () => {
-    const expected = Object.fromEntries(
-      catalog.sources
-        .filter((source) => 'stale_after_hours' in source)
-        .map((source) => [source.id, (source as { stale_after_hours: number }).stale_after_hours]),
-    )
-
-    expect(staleAfterHours).toEqual(expected)
   })
 })

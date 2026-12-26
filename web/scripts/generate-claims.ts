@@ -112,7 +112,7 @@ export const clipCard = (id: PaperCardId): ClipCard => {
 
 if (import.meta.main) {
   const registryPath = resolve(import.meta.dir, '../../evidence/claims.toml')
-  const outputPath = resolve(import.meta.dir, '../app/data/claims.ts')
+  const outputPath = resolve(import.meta.dir, '../src/generated/claims.ts')
   const registry = await readFile(registryPath, 'utf8')
   const config = JSON.parse(await readFile(resolve(import.meta.dir, '../.oxfmtrc.json'), 'utf8'))
   const formatted = await format(outputPath, renderClaims(registry), config)

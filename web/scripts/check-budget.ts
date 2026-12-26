@@ -1,121 +1,69 @@
-import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { normalizeBasePath, publicRoutes } from '../shared/site'
+import { stat, readFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { BASE, PUBLIC_ROUTES, sitePath } from '../src/lib/site'
 import {
   htmlAssetReferences,
-  manifestJavaScriptFiles,
-  manifestPageKey,
   routeCheck,
   updatedBudget,
   type Budget,
-  type ClientManifest,
   type RouteBudget,
 } from './budget-assets'
 
-const root = resolve(import.meta.dir, '../.output/public')
+const output = resolve(import.meta.dir, '../dist')
 const budgetPath = resolve(import.meta.dir, '../performance-budget.json')
-const basePath = normalizeBasePath(process.env.PAGES_BASE_URL || '/')
-const update = process.argv.includes('--update')
-const budget = (await Bun.file(budgetPath).json()) as Budget
 
-function routeDirectory(route: string): string {
-  return route === '/' ? root : resolve(root, route.slice(1))
-}
-
-async function size(path: string): Promise<number> {
-  const file = Bun.file(path)
-  if (!(await file.exists())) throw new Error(`Missing generated file: ${path}`)
-  return file.size
-}
-
-async function manifestPath(): Promise<string> {
-  const candidates = [
-    resolve(import.meta.dir, '../node_modules/.cache/nuxt/.nuxt/dist/server/client.manifest.mjs'),
-    resolve(import.meta.dir, '../.nuxt/dist/server/client.manifest.mjs'),
-  ]
-  for (const candidate of candidates) {
-    if (await Bun.file(candidate).exists()) return candidate
+const outputPath = (address: string) => {
+  if (!address.startsWith(sitePath('/'))) {
+    throw new Error(`Built file is outside ${sitePath('/')}: ${address}`)
   }
-  throw new Error('Nuxt client manifest is missing; run bun run generate first')
+  return join(output, address.slice(BASE.length))
 }
 
-const clientManifest = (await import(pathToFileURL(await manifestPath()).href))
-  .default as ClientManifest
+const size = async (path: string) => (await stat(path)).size
 
-function outputPath(source: string): string {
-  const assetPath = new URL(source, 'https://wawapacha.invalid').pathname
-  if (!assetPath.startsWith(basePath)) {
-    throw new Error(`Generated asset is outside PAGES_BASE_URL: ${source}`)
-  }
-  const relativePath = assetPath.slice(basePath.length)
-  return resolve(root, relativePath)
+const totalSize = async (addresses: string[]) => {
+  const sizes = await Promise.all(addresses.map((address) => size(outputPath(address))))
+  return sizes.reduce((total, bytes) => total + bytes, 0)
 }
 
-function manifestSource(file: string): string {
-  return `${basePath}_nuxt/${file}`
-}
+const measure = async (route: string): Promise<RouteBudget> => {
+  const page = join(output, route, 'index.html')
+  const { js, css } = htmlAssetReferences(await readFile(page, 'utf8'))
 
-async function assetBytes(sources: string[], description: string): Promise<number> {
-  const files = new Set<string>()
-  for (const source of sources) {
-    const file = outputPath(source)
-    if (!(await Bun.file(file).exists())) {
-      throw new Error(`Missing generated ${description} asset: ${source}`)
-    }
-    files.add(file)
-  }
-  return (await Promise.all([...files].map(size))).reduce((total, bytes) => total + bytes, 0)
-}
-
-async function routeAssetBytes(route: string, html: string) {
-  const references = htmlAssetReferences(html)
-  const pageKey = manifestPageKey(route)
-  const pageEntry = clientManifest[pageKey]
-  if (!pageEntry?.file) throw new Error(`Build manifest entry has no file: ${pageKey}`)
-  await assetBytes([manifestSource(pageEntry.file)], 'manifest entry JavaScript')
-  const manifestJs = manifestJavaScriptFiles(route, clientManifest).map(manifestSource)
   return {
-    js: await assetBytes([...references.js, ...manifestJs], 'JavaScript'),
-    css: await assetBytes(references.css, 'CSS linked by HTML'),
+    htmlBytes: await size(page),
+    jsBytes: await totalSize(js),
+    cssBytes: await totalSize(css),
   }
 }
 
-async function measure(route: string): Promise<RouteBudget> {
-  const directory = routeDirectory(route)
-  const html = await Bun.file(resolve(directory, 'index.html')).text()
-  const { js, css } = await routeAssetBytes(route, html)
-  return {
-    payloadBytes: await size(resolve(directory, '_payload.json')),
-    entryJsBytes: js,
-    cssBytes: css,
-  }
-}
+const measureAll = async () =>
+  Object.fromEntries(
+    await Promise.all(PUBLIC_ROUTES.map(async (route) => [route, await measure(route)] as const)),
+  )
 
-if (update) {
-  const measured: Record<string, RouteBudget> = {}
-  for (const route of publicRoutes) measured[route] = await measure(route)
+const budget = JSON.parse(await readFile(budgetPath, 'utf8')) as Budget
+const measured = await measureAll()
+
+if (process.argv.includes('--update')) {
   await Bun.write(budgetPath, `${JSON.stringify(updatedBudget(budget, measured), null, 2)}\n`)
-  console.log(`Wrote ${publicRoutes.length} routes to performance-budget.json`)
+  console.log(`Wrote ${PUBLIC_ROUTES.length} routes to performance-budget.json`)
   process.exit(0)
 }
 
-let failed = false
-for (const route of publicRoutes) {
-  if (!budget.routes[route]) {
+for (const route of PUBLIC_ROUTES) {
+  const budgeted = budget.routes[route]
+  if (!budgeted) {
     console.log(`${route} has no budget; run bun run check:budget --update`)
-    failed = true
+    process.exitCode = 1
+    continue
   }
-}
-for (const [route, expected] of Object.entries(budget.routes)) {
-  const measured = await measure(route)
-  const { limits, failures } = routeCheck(measured, expected, budget.margin)
-  const status = (key: keyof RouteBudget) => (failures.includes(key) ? 'FAIL' : 'ok')
-  console.log(
-    `${route} payload=${measured.payloadBytes}/${limits.payloadBytes} ${status('payloadBytes')} ` +
-      `entry-js=${measured.entryJsBytes}/${limits.entryJsBytes} ${status('entryJsBytes')} ` +
-      `css=${measured.cssBytes}/${limits.cssBytes} ${status('cssBytes')}`,
-  )
-  if (failures.length) failed = true
-}
 
-if (failed) process.exit(1)
+  const sizes = measured[route]!
+  const { limits, failures } = routeCheck(sizes, budgeted, budget.margin)
+  const line = (Object.keys(limits) as (keyof RouteBudget)[]).map(
+    (key) => `${key}=${sizes[key]}/${limits[key]} ${failures.includes(key) ? 'FAIL' : 'ok'}`,
+  )
+  console.log(`${route} ${line.join(' ')}`)
+  if (failures.length > 0) process.exitCode = 1
+}

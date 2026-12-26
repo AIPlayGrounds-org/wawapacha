@@ -1,4 +1,4 @@
-import type { SourceCatalogRecord, SourceDatasetMetadata } from '~/utils/sourceCatalog'
+import type { SourceCatalogRecord, SourceDatasetMetadata } from '~/lib/sourceCatalog'
 
 export const sourceCatalogRegistryFixture = [
   {

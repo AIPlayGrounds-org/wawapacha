@@ -1,0 +1,260 @@
+---
+import { formatDegrees } from '~/lib/format'
+import { formatSeason, RAIN_THRESHOLD } from '~/lib/season'
+import { plotX, plotY, polyline } from '~/lib/plot'
+import { normal, seasons, thisSeason } from '~/story/seasons'
+
+const MONTHS = [
+  ['jul', 0],
+  ['set', 62],
+  ['nov', 123],
+  ['ene', 184],
+  ['mar', 243],
+  ['may', 304],
+] as const
+
+const DEGREES = [20, 22, 24, 26, 28, 30]
+
+const thresholdY = plotY(RAIN_THRESHOLD)
+
+/** Where each line ends. The script moves these labels, and a page without it keeps them. */
+const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)! }))
+---
+
+<div class="plot" data-plot>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <!-- Larger than the plot on purpose: the band fills the stage above the line. -->
+    <rect class="rain" x="-100" y="-600" width="300" height={600 + thresholdY}></rect>
+    <polyline class="normal" points={polyline(normal)}></polyline>
+    <line class="threshold" x1="0" x2="100" y1={thresholdY} y2={thresholdY}></line>
+    {
+      seasons.map(({ season, points }) => (
+        <polyline
+          class:list={['season', season === thisSeason && 'season--now']}
+          data-season={season}
+          points={polyline(points)}
+        />
+      ))
+    }
+  </svg>
+
+  <div class="labels" aria-hidden="true">
+    {
+      DEGREES.map((value) => (
+        <span
+          class:list={['degree', value === RAIN_THRESHOLD && 'degree--rain']}
+          style={`top: ${plotY(value)}%`}
+        >
+          {value}°
+        </span>
+      ))
+    }
+    {MONTHS.map(([name, day]) => <span class="month" style={`left: ${plotX(day)}%`}>{name}</span>)}
+    {
+      heads.map(({ season, end }) => (
+        <span
+          class:list={['head', season === thisSeason && 'head--now']}
+          style={`left: ${plotX(end.day)}%; top: ${plotY(end.value)}%`}
+          data-head={season}
+        >
+          <b>{formatSeason(season)}</b>
+          <span data-value>{formatDegrees(end.value)} °C</span>
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .plot {
+    position: absolute;
+    inset: 14svh calc(var(--edge) + 4.5rem) 15svh var(--edge);
+    transition: opacity 500ms;
+  }
+
+  :global(html:not(.js)) .plot {
+    position: relative;
+    inset: auto;
+    height: 70svh;
+    margin: 2rem calc(var(--edge) + 4.5rem) 4rem var(--edge);
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  polyline,
+  line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rain {
+    fill: var(--sea-deep);
+    opacity: 0;
+    transition: opacity 600ms;
+  }
+
+  .normal {
+    stroke: var(--foam);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .threshold {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 5;
+    opacity: 0;
+    transition: opacity 600ms;
+  }
+
+  .season {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transition: opacity 400ms;
+  }
+
+  .season--now {
+    stroke: var(--now);
+    stroke-width: 5;
+  }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    font-family: var(--sans);
+    font-size: var(--size-label);
+    line-height: 1.2;
+  }
+
+  .labels > span {
+    position: absolute;
+  }
+
+  .degree {
+    left: calc(100% + 3.4rem);
+    color: var(--ink-soft);
+    transform: translateY(-50%);
+  }
+
+  .month {
+    top: calc(100% + 0.6rem);
+    color: var(--ink-soft);
+  }
+
+  .degree--rain {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .head {
+    display: grid;
+    padding-left: 0.7rem;
+    white-space: nowrap;
+    transition: opacity 400ms;
+  }
+
+  .head::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  /* A warming line comes from below left, so only the space above left is free of lines. */
+  .head:global(.is-rising) {
+    padding: 0 0.7rem 0.3rem 0;
+    text-align: right;
+    transform: translate(-100%, -100%);
+  }
+
+  .head:global(.is-rising)::before {
+    top: 100%;
+    left: 100%;
+  }
+
+  .head--now {
+    color: var(--now);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .head--now::before {
+    background: var(--now);
+  }
+
+  .plot :global(.is-faint) {
+    opacity: 0.35;
+  }
+
+  .head:global(.is-faint) {
+    opacity: 0.75;
+  }
+
+  /* The clip covers the end of the older lines, so only the season it is about keeps its name. */
+  .plot:global([data-evidence]) .head:global(.is-faint) {
+    opacity: 0;
+  }
+
+  /* After .is-faint: a season that is both must not show. */
+  .plot :global(.is-hidden),
+  .head:global(.is-hidden) {
+    opacity: 0;
+  }
+
+  .plot:global([data-threshold]) .rain,
+  .plot:global([data-threshold]) .threshold {
+    opacity: 1;
+  }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    .plot {
+      inset: max(36svh, 17rem) calc(var(--edge) + 2.6rem) 16svh var(--edge);
+      transition:
+        opacity 500ms,
+        top 500ms,
+        bottom 500ms;
+    }
+
+    /* The evidence and the month names fit below the chart. */
+    .plot:global([data-evidence]) {
+      top: 36svh;
+      bottom: calc(var(--evidence-bottom) + var(--evidence-height) + 2.5rem);
+    }
+
+    /* The end of each line says its temperature, so only the rain line keeps its mark. */
+    .degree {
+      display: none;
+    }
+
+    .degree--rain {
+      left: 0;
+      display: block;
+      transform: translateY(-115%);
+    }
+
+    .labels {
+      font-size: 0.75rem;
+    }
+
+    .head--now {
+      font-size: 1.1875rem;
+    }
+
+    .season--now {
+      stroke-width: 4;
+    }
+  }
+</style>

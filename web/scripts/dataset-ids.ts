@@ -24,11 +24,8 @@ export function recordTypes(schema: Schema, ids: readonly string[]): Record<stri
   return Object.fromEntries(ids.map((id) => [id, named[id] ?? GENERIC_RECORD]))
 }
 
-export type CatalogSource = { id: string; stale_after_hours?: number }
-
-/** The ids, the record type of each and its update tolerance, appended to the generated types. */
-export function datasetIdsSource(schema: Schema, sources: readonly CatalogSource[]): string {
-  const ids = sources.map((source) => source.id)
+/** The ids and the record type of each, appended to the generated types. */
+export function datasetIdsSource(schema: Schema, ids: readonly string[]): string {
   const records = recordTypes(schema, ids)
   const key = (id: string) => (/^[a-z]+$/.test(id) ? id : `'${id}'`)
   return [
@@ -41,15 +38,6 @@ export function datasetIdsSource(schema: Schema, sources: readonly CatalogSource
     '',
     'export type DatasetRecordMap = {',
     ...ids.map((id) => `  ${key(id)}: ${records[id]}`),
-    '}',
-    '',
-    '/** Hours after which a published dataset counts as late. Sources updated by hand have none. */',
-    'export const staleAfterHours: Partial<Record<DatasetId, number>> = {',
-    ...sources.flatMap((source) =>
-      source.stale_after_hours === undefined
-        ? []
-        : [`  ${key(source.id)}: ${source.stale_after_hours},`],
-    ),
     '}',
     '',
   ].join('\n')

@@ -33,7 +33,8 @@ const claimCallIds = (source: string, fileName: string): string[] => {
   return ids
 }
 
-const templateClaimIds = (source: string): string[] => {
+/** A component mixes code and markup, which the TypeScript parser cannot read. */
+const componentClaimIds = (source: string): string[] => {
   const ids: string[] = []
   const callPattern = /\b(?:claim|paperCards?|clipCards?)\(\s*(['"])([^'"]+)\1\s*\)/gu
   for (const match of source.matchAll(callPattern)) ids.push(match[2])
@@ -42,14 +43,7 @@ const templateClaimIds = (source: string): string[] => {
 
 const appClaimIds = (sources: AppSource[]): string[] =>
   sources.flatMap(({ fileName, source }) => {
-    if (!fileName.endsWith('.vue')) return claimCallIds(source, fileName)
-    const scriptSources = source.match(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/gu) ?? []
-    return [
-      ...scriptSources.flatMap((block) =>
-        claimCallIds(block.replace(/^<script(?:\s[^>]*)?>|<\/script>$/gu, ''), fileName),
-      ),
-      ...templateClaimIds(source),
-    ]
+    return fileName.endsWith('.astro') ? componentClaimIds(source) : claimCallIds(source, fileName)
   })
 
 const storyClaimIds = (source: string): string[] => {
@@ -146,7 +140,7 @@ const sourceFiles = async (directory: string): Promise<string[]> => {
     entries.map((entry) => {
       const path = join(directory, entry.name)
       if (entry.isDirectory()) return sourceFiles(path)
-      return /\.(ts|vue)$/u.test(entry.name) ? [path] : []
+      return /\.(ts|astro)$/u.test(entry.name) ? [path] : []
     }),
   )
   return nested.flat(2)
@@ -166,7 +160,7 @@ export const checkSiteClaims = async (fixtures?: SiteSources) => {
   const appSources =
     fixtures?.appSources ??
     (await Promise.all(
-      (await sourceFiles(join(root, 'app'))).map(async (fileName) => ({
+      (await sourceFiles(join(root, 'src'))).map(async (fileName) => ({
         fileName,
         source: await readFile(fileName, 'utf8'),
       })),
@@ -176,7 +170,7 @@ export const checkSiteClaims = async (fixtures?: SiteSources) => {
     fixtures?.generatedClaims ??
     (fixtures?.registry
       ? renderClaims(registry)
-      : await readFile(resolve(root, 'app/data/claims.ts'), 'utf8'))
+      : await readFile(resolve(root, 'src/generated/claims.ts'), 'utf8'))
   return checkClaims(registry, appSources, story, generatedClaims)
 }
 

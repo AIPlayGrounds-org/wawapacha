@@ -1,0 +1,244 @@
+---
+import { rainShare, regions, regionsText, regionsTitle, seaBar } from '~/story/regions'
+import { newerCommunique } from '~/story/rivers'
+import { ENFEN_COMMUNIQUES } from '~/lib/site'
+
+/** The story follows Piura, so its row starts open. */
+const OPEN = 'PE20'
+
+const percent = (share: number) => `${(share * 100).toFixed(2)}%`
+---
+
+<section aria-labelledby="regiones-titulo">
+  <div class="intro">
+    <h2 id="regiones-titulo">{regionsTitle}</h2>
+    <p>{regionsText}</p>
+  </div>
+
+  <div class="coast">
+    <div class="columns" aria-hidden="true">
+      <span>De norte a sur</span>
+      <span>El mar, frente a lo normal</span>
+      <span>La lluvia <span class="key">(<i></i> lo normal)</span></span>
+    </div>
+
+    <div data-slot="accordion">
+      {
+        regions.map(({ code, name, sea, rain, rivers }) => (
+          <details data-slot="accordion-item" name="region" open={code === OPEN}>
+            <summary data-slot="accordion-trigger">
+              <span class="row">
+                <strong>{name}</strong>
+
+                <span class="measure">
+                  <span class="track" aria-hidden="true">
+                    {sea && (
+                      <span
+                        class="bar"
+                        style={{
+                          left: percent(seaBar(sea.anomaly).start),
+                          width: percent(seaBar(sea.anomaly).size),
+                        }}
+                      />
+                    )}
+                  </span>
+                  <span>{sea?.label ?? 'sin dato'}</span>
+                </span>
+
+                <span class="measure">
+                  <span class="track" aria-hidden="true">
+                    {rain && (
+                      <>
+                        <span class="bar" style={{ left: 0, width: percent(rainShare(rain.total)) }} />
+                        <span class="normal" style={{ left: percent(rainShare(rain.normal)) }} />
+                      </>
+                    )}
+                  </span>
+                  <span>{rain?.totalLabel ?? 'sin dato'}</span>
+                </span>
+              </span>
+            </summary>
+
+            <div data-slot="accordion-panel">
+              {sea && <p>{sea.sentence}</p>}
+              {rain && <p>{rain.sentence}</p>}
+              {rivers.map((river) => (
+                <p>{river}</p>
+              ))}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="source">
+      Mar: <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">NOAA, OISST</a>.
+      Lluvia: <a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3, CC BY 4.0</a>, estimada por
+      satélite y estaciones en todo el departamento, sierra incluida. Lo normal es el promedio de
+      1991 a 2020. Ríos: <a href={ENFEN_COMMUNIQUES}>ENFEN</a>.
+      {
+        newerCommunique && (
+          <>
+            Después salió el <a href={newerCommunique.url}>comunicado {newerCommunique.name}</a>.
+          </>
+        )
+      }
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    --accordion-rule: 1px solid var(--ink);
+    --accordion-padding: 0.85rem;
+    --accordion-title-color: var(--ink);
+    --accordion-title-size: var(--size-text);
+    --accordion-content-color: var(--ink);
+    --accordion-content-size: var(--size-text);
+    --accordion-gap: 0.75rem;
+    --accordion-icon-color: var(--ink);
+    --accordion-hover-decoration: none;
+
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem 5vw;
+    padding: 6rem var(--edge);
+    background: var(--foam);
+  }
+
+  h2 {
+    scroll-margin-top: 3rem;
+    font-family: var(--sans);
+    font-size: var(--size-title);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  .intro p {
+    max-width: 30rem;
+    margin-top: 1rem;
+  }
+
+  .columns,
+  .row {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    font-family: var(--sans);
+  }
+
+  .columns {
+    padding: 0 1.75rem 0.6rem 0;
+    font-size: var(--size-label);
+  }
+
+  .columns i {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    background: var(--ink);
+    vertical-align: -0.1em;
+  }
+
+  .key {
+    white-space: nowrap;
+  }
+
+  .row {
+    align-items: center;
+  }
+
+  strong {
+    font-weight: 650;
+  }
+
+  .measure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track {
+    position: relative;
+    height: 0.75rem;
+  }
+
+  .bar {
+    position: absolute;
+    inset-block: 0;
+    background: var(--now);
+  }
+
+  .normal {
+    position: absolute;
+    inset-block: -0.25rem;
+    width: 3px;
+    background: var(--ink);
+  }
+
+  /* The kit turns the chevron of its own open trigger. This one belongs to the browser. */
+  details[open] > summary::after {
+    rotate: 180deg;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  [data-slot='accordion-panel'] p {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+  }
+
+  .source {
+    margin-top: 1.25rem;
+    font-family: var(--sans);
+    font-size: var(--size-label);
+  }
+
+  @media (max-width: 1000px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 4rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .columns,
+    .row {
+      grid-template-columns: 5.75rem minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    strong {
+      font-size: 1rem;
+    }
+
+    .columns {
+      align-items: end;
+      line-height: 1.2;
+    }
+
+    /* A narrow column puts the number over its bar. */
+    .measure {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+
+    .measure .track {
+      order: 1;
+      height: 0.5rem;
+    }
+  }
+</style>

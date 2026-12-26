@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/inter-tight'
+import '@fontsource-variable/source-serif-4'
+import '@risinghq/ui/theme/tokens.css'
+import '@risinghq/ui/theme/components.css'
+import '~/styles/base.css'
+import SiteFooter from '~/components/SiteFooter.astro'
+import { type PublicRoute, sitePath, siteUrl, SOCIAL_IMAGE } from '~/lib/site'
+
+interface Props {
+  title: string
+  description: string
+  route: PublicRoute
+}
+
+const { title, description, route } = Astro.props
+const address = siteUrl(route)
+const image = siteUrl(SOCIAL_IMAGE)
+---
+
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href={sitePath('/favicon.ico')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WawaPacha" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:url" content={address} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+  <body>
+    <header><a href={sitePath('/')}>WawaPacha</a></header>
+    <main><slot /></main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  header {
+    position: absolute;
+    z-index: 1;
+    top: 0.5rem;
+    left: var(--edge);
+    font-family: var(--sans);
+    font-weight: 750;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.75rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

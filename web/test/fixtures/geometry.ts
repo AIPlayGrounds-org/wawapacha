@@ -1,4 +1,4 @@
-import type { DatasetFor } from '~/types/datasets'
+import type { DatasetFor } from '~/lib/datasetTypes'
 
 export const geometryFixture = {
   id: 'limites-inei-ign',
