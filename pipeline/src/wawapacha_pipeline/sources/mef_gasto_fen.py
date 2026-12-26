@@ -20,7 +20,7 @@ from wawapacha_pipeline import registry
 from wawapacha_pipeline.contract import ValidationError, download_error, publish
 
 # Increment this when the source logic changes.
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 ID = "mef-gasto-fen"
 SOURCE = registry.get(ID)
@@ -34,6 +34,7 @@ GROUP_COLUMNS = (
     "FECHA_PUBLICACION",
     "DISPOSITIVO_LEGAL_NOMBRE",
     "PROGRAMA_PPTO_NOMBRE",
+    "ACTIVIDAD_ACCION_OBRA_NOMBRE",
     "PLIEGO_NOMBRE",
 )
 AMOUNT_COLUMNS = {
@@ -92,7 +93,7 @@ def run(ingestion_time: datetime | None = None) -> tuple[int, Path]:
 
 
 def parse(content: bytes, year: int, as_of: date) -> list[dict]:
-    """Add up the rows of one year's file by decree, programme and entity.
+    """Add up the rows of one year's file by decree, programme, activity and entity.
 
     A file with only its header is valid: MEF granted no money that year.
     """
@@ -119,14 +120,21 @@ def parse(content: bytes, year: int, as_of: date) -> list[dict]:
             "as_of": as_of.isoformat(),
             "decree": decree,
             "programme": programme,
+            "activity": activity,
             "entity": entity,
             **{name: float(amount) for name, amount in amounts.items()},
         }
-        for (published, decree, programme, entity), amounts in totals.items()
+        for (published, decree, programme, activity, entity), amounts in totals.items()
     ]
     return sorted(
         records,
-        key=lambda r: (r["start"], r["decree"], r["programme"], r["entity"]),
+        key=lambda r: (
+            r["start"],
+            r["decree"],
+            r["programme"],
+            r["activity"],
+            r["entity"],
+        ),
     )
 
 

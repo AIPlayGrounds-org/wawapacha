@@ -242,7 +242,7 @@
     },
     "emergencyBudgetRecord": {
       "title": "EmergencyBudgetRecord",
-      "description": "What one decree gave one entity under one programme, and how much of it is spent.",
+      "description": "What one decree gave one entity for one activity of a programme, and how much of it is spent.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -251,6 +251,7 @@
         "as_of",
         "decree",
         "programme",
+        "activity",
         "entity",
         "budget",
         "certified",
@@ -263,6 +264,7 @@
         "as_of": { "description": "The day MEF last changed the year's file.", "$ref": "#/$defs/day" },
         "decree": { "type": "string", "minLength": 1 },
         "programme": { "type": "string", "minLength": 1 },
+        "activity": { "description": "What the money is for, such as flood defences.", "type": "string", "minLength": 1 },
         "entity": { "type": "string", "minLength": 1 },
         "budget": { "description": "Negative when the decree moved money out of the entity.", "type": "number" },
         "certified": { "type": "number" },
