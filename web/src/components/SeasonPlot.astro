@@ -135,6 +135,7 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
   .labels {
     position: absolute;
     inset: 0;
+    container-type: size;
     font-family: var(--sans);
     font-size: var(--size-label);
     line-height: 1.2;
@@ -179,9 +180,12 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
     transform: translate(-50%, -50%);
   }
 
-  /* A warming line comes from below left, so only the space above left is free of lines. */
+  /*
+   * A warming line comes from below left, so only the space above left is free of lines.
+   * The script sets --lift when the line has just turned down, to clear its peak.
+   */
   .head:global(.is-rising) {
-    padding: 0 0.7rem 0.3rem 0;
+    padding: 0 0.7rem calc(0.3rem + var(--lift, 0) * 1cqh) 0;
     text-align: right;
     transform: translate(-100%, -100%);
   }

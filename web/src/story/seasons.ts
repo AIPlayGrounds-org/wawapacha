@@ -36,7 +36,9 @@ export const weekOf = (season: number, date: string): SeasonPoint => {
 export const aboveNormal = (season: number, date: string) =>
   weekOf(season, date).value - pointAt(normal, seasonDay(date))!.value
 
-/** Whether no week since the series starts, in 1981, was warmer than the latest. */
-export const latestIsWarmest = records.every(
-  ({ nino_1_2_sst: value }) => value === null || value <= latestWeek.sst,
+/** The warmest week since the series starts, in 1981. The later one when two tie. */
+export const warmestWeek = records.reduce(
+  (warmest, { start, nino_1_2_sst: sst }) =>
+    sst !== null && sst >= warmest.sst ? { start, sst } : warmest,
+  { start: '', sst: -Infinity },
 )

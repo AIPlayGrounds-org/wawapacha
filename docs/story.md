@@ -91,7 +91,8 @@ ends on 159 dead.
 
 `hoy` draws this year's line up to its latest week, says which week that is, and
 gives the same week of 1982. It says that no week since 1981 was warmer only
-while the data makes it true.
+while the data makes it true. When an earlier week of this year holds the
+record, it gives that week instead.
 
 The Tumbes river then appears under the sea. `rio-1983` shows its highest day
 since 1981. `rio-hoy` shows this year's readings over the red threshold, from
