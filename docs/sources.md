@@ -63,26 +63,26 @@ Notes:
 
 ### noaa-cpc-nino-weekly
 
-Reviewed on 2026-10-01.
+Reviewed on 2026-12-26.
 [Official page](https://www.cpc.ncep.noaa.gov/data/indices/).
 
-| Field               | Value                                                              |
-| ------------------- | ------------------------------------------------------------------ |
-| Institution         | NOAA Climate Prediction Center (CPC)                               |
-| Product             | Weekly SST indices (file `wksst9120.for`)                          |
-| Variable            | Temperatura superficial del mar y su anomalía en las regiones Niño |
-| Unit                | °C                                                                 |
-| Data type           | observed                                                           |
-| Update              | weekly                                                             |
-| Spatial resolution  | Un valor por región Niño: Niño 1+2, 3, 3.4 y 4                     |
-| Temporal resolution | Semanal                                                            |
-| History             | From the week centered on 02SEP1981                                |
-| Cadence             | Weekly                                                             |
-| Reference period    | 1991–2020                                                          |
-| Access              | HTTP, fixed-width text file                                        |
-| Download URL        | https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for           |
-| Format              | Fixed-width text: date, SST and anomaly for four regions           |
-| Authentication      | none                                                               |
+| Field               | Value                                                                            |
+| ------------------- | -------------------------------------------------------------------------------- |
+| Institution         | NOAA Climate Prediction Center (CPC)                                             |
+| Product             | Weekly SST indices (file `wksst9120.for`)                                        |
+| Variable            | Temperatura superficial del mar y su anomalía en las regiones Niño               |
+| Unit                | °C                                                                               |
+| Data type           | observed                                                                         |
+| Update              | daily                                                                            |
+| Spatial resolution  | Un valor por región Niño: Niño 1+2, 3, 3.4 y 4                                   |
+| Temporal resolution | Semanal                                                                          |
+| History             | From the week centered on 02SEP1981                                              |
+| Cadence             | A new week every seven days. Checked daily, so a new week waits one day at most. |
+| Reference period    | 1991–2020                                                                        |
+| Access              | HTTP, fixed-width text file                                                      |
+| Download URL        | https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for                         |
+| Format              | Fixed-width text: date, SST and anomaly for four regions                         |
+| Authentication      | none                                                                             |
 
 Notes:
 

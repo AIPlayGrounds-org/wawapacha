@@ -173,14 +173,12 @@ def test_freshness_tsv_prints_one_stale_source_per_line(tmp_path, capsys):
         write_published_data(
             tmp_path / f"{source_id}.json", "2026-10-04T00:00:00+00:00"
         )
-    write_published_data(
-        tmp_path / "noaa-cpc-nino-weekly.json", "2026-09-19T11:59:59+00:00"
-    )
+    write_published_data(tmp_path / "chirps.json", "2026-09-19T11:59:59+00:00")
     argv = ["freshness", "--data-dir", str(tmp_path), "--format", "tsv"]
 
     assert cli.main([*argv, "--as-of", "2026-10-04T12:00:00+00:00"]) == 1
     lines = capsys.readouterr().out.splitlines()
-    assert [line.split("\t")[0] for line in lines] == ["noaa-cpc-nino-weekly"]
+    assert [line.split("\t")[0] for line in lines] == ["chirps"]
     assert lines[0].split("\t")[1].startswith("last update 2026-09-19")
 
     assert cli.main([*argv, "--as-of", "2026-10-04T01:00:00+00:00"]) == 0
