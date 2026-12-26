@@ -1,0 +1,99 @@
+{
+ "type": "FeatureCollection",
+ "totalFeatures": 3,
+ "features": [
+  {
+   "type": "Feature",
+   "id": "estaciones_monitoreo.105136",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.39769,
+     -5.77168
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "cod_zonal": "01",
+    "nom_zonal": "DIRECCION ZONAL 1",
+    "nom_estacion": "SAUZAL",
+    "latitud": -5.77168,
+    "longitud": -79.39769,
+    "fecha_hora": "2026-12-26T04:00:00Z",
+    "nivel": 0,
+    "estado": 1,
+    "nom_departamento": "CAJAMARCA",
+    "nom_provincia": "JAEN",
+    "nom_distrito": "SAN FELIPE",
+    "cod_cuenca": "49896",
+    "nom_cuenca": "Cuenca Chamaya",
+    "nom_und_hidro": "Región Hidrográfica del Amazonas",
+    "variable": "N"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "estaciones_monitoreo.4724A3F6",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.4568,
+     -3.7688
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "cod_zonal": "01",
+    "nom_zonal": "DIRECCION ZONAL 1",
+    "nom_estacion": "EL TIGRE",
+    "latitud": -3.7688,
+    "longitud": -80.4568,
+    "fecha_hora": "2026-12-26T04:00:00Z",
+    "nivel": 1,
+    "estado": 1,
+    "nom_departamento": "TUMBES",
+    "nom_provincia": "TUMBES",
+    "nom_distrito": "SAN JACINTO",
+    "cod_cuenca": "1394",
+    "nom_cuenca": "Cuenca Tumbes",
+    "nom_und_hidro": "Región Hidrografica del Pacífico",
+    "variable": "C"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "estaciones_monitoreo.270202",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.18861,
+     -14.92139
+    ]
+   },
+   "geometry_name": "geom",
+   "properties": {
+    "cod_zonal": "13",
+    "nom_zonal": "DIRECCION ZONAL 13",
+    "nom_estacion": "PTE. AZÁNGARO",
+    "latitud": -14.92139,
+    "longitud": -70.18861,
+    "fecha_hora": null,
+    "nivel": 0,
+    "estado": 1,
+    "nom_departamento": "PUNO",
+    "nom_provincia": "AZANGARO",
+    "nom_distrito": "AZANGARO",
+    "cod_cuenca": "019",
+    "nom_cuenca": "Cuenca Azángaro",
+    "nom_und_hidro": "Región Hidrográfica del Titicaca",
+    "variable": "C"
+   }
+  }
+ ],
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:EPSG::4326"
+  }
+ }
+}

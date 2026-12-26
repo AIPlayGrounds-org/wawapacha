@@ -60,6 +60,7 @@ describe('generated source catalog', () => {
       'enfen-communique',
       'noaa-cpc-nino-weekly',
       'noaa-oisst',
+      'senamhi-caudal-tumbes',
     ])
   })
 

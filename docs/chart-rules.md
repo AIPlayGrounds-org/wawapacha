@@ -17,6 +17,23 @@ whole in the middle.
   The text says that below it heavy rain is unlikely, not impossible.
 - This year's line stops at its latest published week. No line is a forecast.
 
+## The river chart
+
+[`RiverPlot.astro`](../web/src/components/RiverPlot.astro) draws the flow of the
+Tumbes river at El Tigre under the sea, on the same 365 days.
+[`river.ts`](../web/src/story/river.ts) holds its data.
+
+- Each line is one season of the daily series
+  [`senamhi-caudal-tumbes`](sources.md). A day without a value breaks the line.
+- All seasons are thin lines, so together they show the usual year. The season
+  with the highest day is stronger.
+- This year is drawn as points, because the daily series ends in 2025. Each
+  point is a one-hour reading that the press published, and it has its own
+  [claim](claims.md). The build fails when the claim does not state the number.
+- A one-hour reading can be higher than its day's value. A sentence that
+  compares the two names the daily record.
+- The mark at 1 000 m³/s is SENAMHI's red threshold for the station.
+
 ## The region table
 
 [`Regions.astro`](../web/src/components/Regions.astro) draws two bars per

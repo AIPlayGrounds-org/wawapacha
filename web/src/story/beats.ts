@@ -22,8 +22,15 @@ import pronosticoPoster from '~/assets/tv/pronostico-1983.jpg?url'
 import quebro from '~/assets/tv/quebro-1998.mp4?url'
 import quebroPoster from '~/assets/tv/quebro-1998.jpg?url'
 import { clipCard, clipCards, paperCard, type PaperCard } from '~/generated/claims'
-import { formatDayMonth, formatDegrees, formatPublished } from '~/lib/format'
+import {
+  formatCount,
+  formatDay,
+  formatDayMonth,
+  formatDegrees,
+  formatPublished,
+} from '~/lib/format'
 import { RAIN_THRESHOLD, seasonDay } from '~/lib/season'
+import { earliestRedDate, firstRed, highestReading, record, RED_THRESHOLD } from './river'
 import { aboveNormal, latestIsWarmest, latestWeek, thisSeason, weekOf } from './seasons'
 
 export interface Evidence {
@@ -49,6 +56,8 @@ export interface Beat {
   readonly focus?: number
   /** Shows the line where heavy rain becomes likely. */
   readonly threshold: boolean
+  /** Shows the river under the sea, on its record or on this year's readings. */
+  readonly river?: 'record' | 'now'
 }
 
 const YEAR_END = 364
@@ -95,6 +104,8 @@ const THESIS = {
 }
 
 const sameWeek1982 = weekOf(1982, `1982-${latestWeek.start.slice(5)}`)
+
+const flowOf = ({ flow }: { readonly flow: number }) => formatCount(Math.round(flow))
 
 export const BEATS: readonly Beat[] = [
   {
@@ -335,6 +346,26 @@ export const BEATS: readonly Beat[] = [
       href: 'https://www.cpc.ncep.noaa.gov/data/indices/',
     },
     ...untilToday,
+  },
+  {
+    id: 'rio-1983',
+    title: `En enero de 1983 el río Tumbes llegó a ${flowOf(record)} m³/s`,
+    text: `Es el caudal del ${formatDayMonth(record.date)}, el más alto del registro diario, que empieza en 1981. Hoy el umbral rojo del Senamhi es ${formatCount(RED_THRESHOLD)}.`,
+    source: {
+      label: 'Senamhi y CAMELS-PE, estación El Tigre',
+      href: 'https://doi.org/10.5281/zenodo.21195425',
+    },
+    ...untilToday,
+    focus: record.season,
+    river: 'record',
+  },
+  {
+    id: 'rio-hoy',
+    title: `Este año el río pasó de ${formatCount(RED_THRESHOLD)} en noviembre`,
+    text: `El ${formatDayMonth(firstRed.date)} el río marcó ${flowOf(firstRed)} m³/s, y el ${formatDayMonth(highestReading.date)}, ${flowOf(highestReading)}. En el registro diario, el día más temprano sobre ${formatCount(RED_THRESHOLD)} es el ${formatDay(earliestRedDate)}.`,
+    source: { label: firstRed.card.outlet, href: firstRed.card.href },
+    ...untilToday,
+    river: 'now',
   },
   {
     id: 'verano',

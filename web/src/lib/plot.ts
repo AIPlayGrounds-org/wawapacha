@@ -11,6 +11,16 @@ const DAYS = 365
 const COLDEST = 19
 const WARMEST = 30
 
+/** The months named under a chart, and the day each one starts on. */
+export const MONTHS = [
+  ['jul', 0],
+  ['set', 62],
+  ['nov', 123],
+  ['ene', 184],
+  ['mar', 243],
+  ['may', 304],
+] as const
+
 export const plotX = (day: number) => (day / DAYS) * 100
 
 export const plotY = (value: number) => ((WARMEST - value) / (WARMEST - COLDEST)) * 100

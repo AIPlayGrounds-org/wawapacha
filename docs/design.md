@@ -30,6 +30,11 @@ current step. The chart never leaves the screen, so a change on it is always a
 change in the data. [`stage.ts`](../web/src/client/stage.ts) reads the scroll
 position, picks the step and moves the lines.
 
+In the steps about the river, the sea chart shrinks and the river chart takes
+the space below it. Both keep the same left and right edges, so a date is at the
+same place in the two. `--pair-left` and `--pair-split` on the stage set where
+they meet.
+
 "Atrás" and "Siguiente" move one step. "Ir a hoy" goes to this year. They come
 before the steps in the page, so the keyboard reaches them first. A link inside
 a step brings that step to the screen when it takes focus. An address such as
@@ -56,8 +61,8 @@ leaves. Its button turns the sound on.
 
 ## Without JavaScript or motion
 
-- Without JavaScript the page shows the title, the whole chart and then every
-  step in order. The controls and the wall are hidden.
+- Without JavaScript the page shows the title, the two whole charts and then
+  every step in order. The controls and the wall are hidden.
 - With reduced motion the lines, the wall and the clips do not move. Each step
   shows its final state, and the wall shows its still picture.
 

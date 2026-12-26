@@ -2,9 +2,10 @@
 import sourceCatalog from '~/generated/source-catalog.json'
 import Page from '~/layouts/Page.astro'
 import { isDatasetId, loadDataset } from '~/lib/datasets'
-import { formatDay } from '~/lib/format'
+import { formatCount, formatDay, formatDayMonth } from '~/lib/format'
 import { ISSUES } from '~/lib/site'
 import { buildSourceCatalog, DATA_TYPES, validateSourceCatalog } from '~/lib/sourceCatalog'
+import { missingDaysOf, readings } from '~/story/river'
 import { sourceCopy } from '~/story/sourceCopy'
 
 const shown = validateSourceCatalog(sourceCatalog).sources.filter((source) => source.on_site)
@@ -55,6 +56,28 @@ const factsOf = (source: (typeof sources)[number]) => {
           Perú y Ecuador. La mide el producto OISST semanal de NOAA CPC. Lo normal de cada semana es
           esa temperatura menos su anomalía frente a 1991-2020. El eje va de julio a junio, para que
           el verano quede entero en el medio.
+        </p>
+        <h3>El río Tumbes</h3>
+        <p>
+          Cada línea es un año del caudal diario que el Senamhi midió en la estación El Tigre, de
+          1981 a 2025, según CAMELS-PE. Esa base da el caudal en milímetros por día. Aquí está en
+          metros cúbicos por segundo, calculados con el área de la cuenca. Donde la línea se corta
+          falta el dato. A 1997-98 le faltan {missingDaysOf(1997)} días.
+        </p>
+        <p>
+          La serie diaria termina en 2025. Los puntos de este año son lecturas de una hora que el
+          Senamhi informó y la prensa publicó:{' '}
+          {
+            readings.map(({ date, flow, card }, index) => (
+              <Fragment>
+                {index > 0 && ', '}
+                <a href={card.href}>
+                  {formatCount(Math.round(flow))} el {formatDayMonth(date)}
+                </a>
+              </Fragment>
+            ))
+          }. Una lectura de una hora puede ser más alta que el valor de su día. Por eso el sitio dice
+          «en el registro diario» cuando compara este año con los anteriores.
         </p>
         <h3>La tabla de regiones</h3>
         <p>

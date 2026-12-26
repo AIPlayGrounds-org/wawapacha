@@ -169,6 +169,60 @@
       "on_site": false,
       "reference_period": "1971–2000",
       "license": "No access or use restrictions according to the NCEI ERDDAP metadata, with a disclaimer."
+    },
+    {
+      "id": "enfen-textos",
+      "name": "Comunicados Oficiales ENFEN: texto completo",
+      "provider": "Comisión Multisectorial ENFEN",
+      "variable": "Texto de los comunicados sobre El Niño Costero",
+      "unit": "Texto",
+      "data_type": "official",
+      "spatial_resolution": "Costa del Perú",
+      "temporal_resolution": "Por comunicado, cada dos semanas aproximadamente",
+      "provider_url": "https://enfen.imarpe.gob.pe/comunicados/",
+      "data_url": "https://enfen.imarpe.gob.pe/download-category/comunicados/feed/",
+      "on_site": false
+    },
+    {
+      "id": "senamhi-rios-alerta",
+      "name": "Estaciones hidrológicas de monitoreo y avisos hidrológicos",
+      "provider": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
+      "variable": "Nivel de alerta de los ríos y avisos hidrológicos vigentes",
+      "unit": "Nivel de alerta, de 0 a 3",
+      "data_type": "official",
+      "spatial_resolution": "Punto de estación",
+      "temporal_resolution": "Una lectura por día",
+      "provider_url": "https://idesep.senamhi.gob.pe/",
+      "data_url": "https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=g_dbphisis:estaciones_monitoreo",
+      "on_site": false,
+      "license": "The service declares no fees and no access constraints."
+    },
+    {
+      "id": "senamhi-caudal-tumbes",
+      "name": "CAMELS-PE: caudal diario de la estación El Tigre",
+      "provider": "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)",
+      "variable": "Caudal diario del río Tumbes",
+      "unit": "m³/s",
+      "data_type": "observed",
+      "spatial_resolution": "Estación El Tigre, Tumbes",
+      "temporal_resolution": "Diaria",
+      "provider_url": "https://doi.org/10.5281/zenodo.21195425",
+      "data_url": "https://doi.org/10.5281/zenodo.21195425",
+      "on_site": true,
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "mef-gasto-fen",
+      "name": "Gasto en emergencias por el Fenómeno El Niño",
+      "provider": "Ministerio de Economía y Finanzas (MEF)",
+      "variable": "Presupuesto y gasto público en emergencias por El Niño",
+      "unit": "S/",
+      "data_type": "official",
+      "spatial_resolution": "Nacional, por entidad",
+      "temporal_resolution": "Acumulado del año fiscal",
+      "provider_url": "https://datosabiertos.mef.gob.pe/",
+      "data_url": "https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Emergencias-FEN.csv",
+      "on_site": false
     }
   ]
 }

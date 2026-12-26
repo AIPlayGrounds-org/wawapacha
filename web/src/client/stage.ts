@@ -9,6 +9,7 @@ interface StoryData {
     drawn: Readonly<Record<number, number>>
     focus?: number
     threshold: boolean
+    river?: string
   }[]
 }
 
@@ -124,6 +125,8 @@ export const startStage = () => {
       line.head.classList.toggle('is-faint', faint)
     }
 
+    if (beat.river) stage.dataset.river = beat.river
+    else delete stage.dataset.river
     plot.toggleAttribute('data-threshold', beat.threshold)
     plot.toggleAttribute('data-evidence', articles[index]!.querySelector('figure') !== null)
     plot.style.opacity = index === 0 ? '0' : '1'

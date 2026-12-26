@@ -33,17 +33,18 @@ public source
 
 ### Pipeline
 
-| Path                                                                               | Owns                                                                                                                                                      |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`registry.py`](../pipeline/src/wawapacha_pipeline/registry.py)                    | Loads and validates `sources.toml`, holds the cadence rules, then imports the module named by each automatable id.                                        |
-| [`contract.py`](../pipeline/src/wawapacha_pipeline/contract.py)                    | Validates a dataset against the schema, replaces the destination JSON atomically and defines the run outcomes: invalid, upstream unavailable, unchanged.  |
-| [`sources/`](../pipeline/src/wawapacha_pipeline/sources/)                          | One module per published source. Most download their input. `senamhi_estaciones.py` reads a checked-in file instead.                                      |
-| [`catalog.py`](../pipeline/src/wawapacha_pipeline/catalog.py)                      | Renders [`sources.md`](sources.md) and [`source-catalog.json`](../web/src/generated/source-catalog.json) from the registry.                               |
-| [`cli.py`](../pipeline/src/wawapacha_pipeline/cli.py)                              | The `wawapacha-pipeline` commands `run`, `due`, `freshness`, `sources`, `new-source` and `snapshot-check`.                                                |
-| [`tests/`](../pipeline/tests/)                                                     | Source behavior, checked against real input samples in `tests/samples/`. No test needs the network.                                                       |
-| [`scripts/build_chirps_baseline.py`](../pipeline/scripts/build_chirps_baseline.py) | Builds the checked-in CHIRPS 1991–2020 department climatology, [`chirps_baseline.json`](../pipeline/src/wawapacha_pipeline/sources/chirps_baseline.json). |
-| [`scripts/check_icen.py`](../pipeline/scripts/check_icen.py)                       | Checks the ICEN claims in [`claims.toml`](../evidence/claims.toml) against the live `ICEN.txt`.                                                           |
-| [`scripts/check_weekly_nino.py`](../pipeline/scripts/check_weekly_nino.py)         | Checks the weekly Niño claims in [`claims.toml`](../evidence/claims.toml) against the two CPC files.                                                      |
+| Path                                                                                 | Owns                                                                                                                                                      |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`registry.py`](../pipeline/src/wawapacha_pipeline/registry.py)                      | Loads and validates `sources.toml`, holds the cadence rules, then imports the module named by each automatable id.                                        |
+| [`contract.py`](../pipeline/src/wawapacha_pipeline/contract.py)                      | Validates a dataset against the schema, replaces the destination JSON atomically and defines the run outcomes: invalid, upstream unavailable, unchanged.  |
+| [`sources/`](../pipeline/src/wawapacha_pipeline/sources/)                            | One module per published source. Most download their input. Two read a checked-in file instead: see [`manual-snapshots.md`](manual-snapshots.md).         |
+| [`catalog.py`](../pipeline/src/wawapacha_pipeline/catalog.py)                        | Renders [`sources.md`](sources.md) and [`source-catalog.json`](../web/src/generated/source-catalog.json) from the registry.                               |
+| [`cli.py`](../pipeline/src/wawapacha_pipeline/cli.py)                                | The `wawapacha-pipeline` commands `run`, `due`, `freshness`, `sources`, `new-source` and `snapshot-check`.                                                |
+| [`tests/`](../pipeline/tests/)                                                       | Source behavior, checked against real input samples in `tests/samples/`. No test needs the network.                                                       |
+| [`scripts/build_chirps_baseline.py`](../pipeline/scripts/build_chirps_baseline.py)   | Builds the checked-in CHIRPS 1991–2020 department climatology, [`chirps_baseline.json`](../pipeline/src/wawapacha_pipeline/sources/chirps_baseline.json). |
+| [`scripts/snapshot_caudal_tumbes.py`](../pipeline/scripts/snapshot_caudal_tumbes.py) | Copies the Tumbes gauge of a CAMELS-PE download into `pipeline/inputs/`.                                                                                  |
+| [`scripts/check_icen.py`](../pipeline/scripts/check_icen.py)                         | Checks the ICEN claims in [`claims.toml`](../evidence/claims.toml) against the live `ICEN.txt`.                                                           |
+| [`scripts/check_weekly_nino.py`](../pipeline/scripts/check_weekly_nino.py)           | Checks the weekly Niño claims in [`claims.toml`](../evidence/claims.toml) against the two CPC files.                                                      |
 
 A source id maps to its module:
 `sources/<id with hyphens replaced by underscores>.py`. Discovery requires the

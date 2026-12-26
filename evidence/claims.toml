@@ -1859,6 +1859,48 @@ outlet = "Infobae"
 published = "2026-11-17"
 lift = "superó el umbral naranja"
 
+[[claim]]
+id = "larepublica-2026-11-27-tumbes"
+claim_es = "El 27 de noviembre de 2026, el río Tumbes registró 1 575,49 m³/s en El Tigre, sobre el umbral rojo de 1 000 m³/s."
+status = "verified"
+date_checked = "2026-12-26"
+
+[[claim.source]]
+ref = "https://larepublica.pe/sociedad/2026/11/27/rios-chira-y-tumbes-superan-umbrales-rojos-de-caudal-y-alertan-por-posibles-desbordes-1438695"
+locator = "La República, \"Ríos Chira y Tumbes superan umbrales rojos de caudal y alertan por posibles desbordes\" (web page, no page numbers), paragraph beginning \"En tanto, el río Tumbes registró\""
+quote = "En tanto, el río Tumbes registró 1.575,49 m³/s en la estación El Tigre, por encima de su nivel crítico de 1.000 m³/s. El afluente superó este límite desde las 3.00 a. m., cuando alcanzó los 1.125,97 m³/s, y continuó aumentando durante las siguientes dos horas."
+outlet = "La República"
+published = "2026-11-27"
+lift = "por encima de su nivel crítico de 1.000 m³/s"
+
+[[claim]]
+id = "elpuerto-2026-12-05-tumbes"
+claim_es = "El 5 de diciembre de 2026 a las 05:00, el río Tumbes llegó a 1 657,71 m³/s en El Tigre, sobre el umbral rojo."
+status = "verified"
+date_checked = "2026-12-26"
+
+[[claim.source]]
+ref = "https://elpuertonoticias.com/rio-tumbes-alcanza-el-umbral-rojo-y-eleva-el-riesgo-de-desborde-en-21-centros-poblados"
+locator = "El Puerto Noticias, \"Río Tumbes alcanza el umbral rojo y eleva el riesgo de desborde en 21 centros poblados\" (web page, no page numbers), paragraph beginning \"El registro más alto se obtuvo en la estación El Tigre\"; the first paragraph gives the date"
+quote = "El registro más alto se obtuvo en la estación El Tigre. A las 05:00 horas, el caudal llegó a 1 657,71 m³/s, nivel que también fue clasificado dentro del umbral rojo."
+outlet = "El Puerto Noticias"
+published = "2026-12-05"
+lift = "el caudal llegó a 1 657,71 m³/s"
+
+[[claim]]
+id = "larepublica-2026-12-06-tumbes"
+claim_es = "El 6 de diciembre de 2026 a las 02:00, el río Tumbes llevaba 811,93 m³/s en El Tigre, sobre el umbral naranja."
+status = "verified"
+date_checked = "2026-12-26"
+
+[[claim.source]]
+ref = "https://larepublica.pe/sociedad/2026/12/06/lluvias-golpean-el-norte-del-peru-piura-registra-mas-de-50-mm-de-agua-acumulada-y-senamhi-alerta-por-crecida-de-rios-216858"
+locator = "La República, \"Lluvias golpean el norte del Perú: Piura registra más de 50 mm de agua acumulada y Senamhi alerta por crecida de ríos\" (web page, no page numbers), paragraph beginning \"Uno de los reportes de mayor atención\""
+quote = "Uno de los reportes de mayor atención corresponde al río Tumbes, que alcanzó el umbral naranja. A las 2.00 a. m. del 6 de diciembre, la estación hidrológica El Tigre registró un caudal de 811,93 metros cúbicos por segundo (m³/s)."
+outlet = "La República"
+published = "2026-12-06"
+lift = "alcanzó el umbral naranja"
+
 [[claim.source]]
 ref = "https://www.infobae.com/peru/2026/11/17/lluvias-por-el-nino-vuelven-a-poner-en-alerta-el-norte-del-peru-el-rio-tumbes-alcanzara-el-umbral-rojo/"
 locator = "Infobae, \"Lluvias por El Niño vuelven a poner en alerta el norte del Perú: el río Tumbes alcanzará el umbral rojo\" (web page, no page numbers), paragraph beginning \"El gráfico hidrológico difundido para la estación El\""
