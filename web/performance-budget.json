@@ -2,14 +2,14 @@
   "margin": 0.15,
   "routes": {
     "/": {
-      "htmlBytes": 55313,
-      "jsBytes": 5314,
-      "cssBytes": 23296
+      "htmlBytes": 92571,
+      "jsBytes": 5369,
+      "cssBytes": 27005
     },
     "/metodologia/": {
-      "htmlBytes": 14375,
+      "htmlBytes": 16728,
       "jsBytes": 0,
-      "cssBytes": 11812
+      "cssBytes": 11815
     }
   }
 }

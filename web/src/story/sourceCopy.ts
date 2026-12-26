@@ -19,6 +19,11 @@ const SOURCE_COPY: Readonly<Record<string, SourceCopy>> = {
     provider: 'NOAA NCEI, distribuido por NOAA PSL',
     license: 'Uso y redistribución libres, sin licencia formal',
   },
+  'senamhi-caudal-tumbes': {
+    name: 'Caudal diario del río Tumbes en la estación El Tigre',
+    provider: 'Senamhi, publicado en CAMELS-PE',
+    license: 'CC BY 4.0. CAMELS-PE, doi.org/10.5281/zenodo.21195425',
+  },
   chirps: {
     name: 'Lluvia por satélite y estaciones, CHIRPS v3',
     provider: 'Climate Hazards Center, Universidad de California en Santa Bárbara',

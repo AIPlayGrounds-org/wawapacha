@@ -1,0 +1,233 @@
+---
+import { formatCount } from '~/lib/format'
+import { MONTHS, plotX } from '~/lib/plot'
+import { RIVER_VIEW_BOX, riverPath, riverY } from '~/lib/river'
+import { formatSeason, seasonDay } from '~/lib/season'
+import {
+  highestReading,
+  otherSeasons,
+  readings,
+  record,
+  recordSeason,
+  RED_THRESHOLD,
+} from '~/story/river'
+import { thisSeason } from '~/story/seasons'
+
+const others = otherSeasons.map(({ flows }) => riverPath(flows)).join('')
+const redY = riverY(RED_THRESHOLD)
+---
+
+<div class="river" aria-hidden="true">
+  <svg viewBox={RIVER_VIEW_BOX} preserveAspectRatio="none">
+    <path class="others" d={others}></path>
+    <path class="record" d={riverPath(recordSeason.flows)}></path>
+  </svg>
+
+  <div class="labels">
+    <span class="caption">Caudal del río Tumbes, en m³/s</span>
+    <span class="red" style={`top: ${redY}%`}>{formatCount(RED_THRESHOLD)}, umbral rojo</span>
+    <span
+      class="head head--record"
+      style={`left: ${plotX(seasonDay(record.date))}%; top: ${riverY(record.flow)}%`}
+    >
+      <b>{formatSeason(record.season)}</b>
+      {formatCount(Math.round(record.flow))}
+    </span>
+    {
+      readings.map(({ day, flow }) => (
+        <span class="dot" style={`left: ${plotX(day)}%; top: ${riverY(flow)}%`} />
+      ))
+    }
+    <span
+      class="head head--now"
+      style={`left: ${plotX(highestReading.day)}%; top: ${riverY(highestReading.flow)}%`}
+    >
+      <b>{formatSeason(thisSeason)}</b>
+      {formatCount(Math.round(highestReading.flow))}
+    </span>
+    {MONTHS.map(([name, day]) => <span class="month" style={`left: ${plotX(day)}%`}>{name}</span>)}
+    <span class="key key--record">Cada línea es un año, desde 1981.</span>
+    <span class="key key--now">Líneas: valor diario. Puntos: lectura de una hora.</span>
+  </div>
+</div>
+
+<style>
+  .river {
+    position: absolute;
+    inset: calc(var(--pair-split) + 7svh) calc(var(--edge) + 4.5rem) max(15svh, 7.5rem)
+      var(--pair-left);
+    opacity: 0;
+    transition: opacity 400ms;
+  }
+
+  :global([data-river]) .river {
+    opacity: 1;
+    transition-delay: 300ms;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    clip-path: inset(-10% 100% -10% 0);
+  }
+
+  :global([data-river]) svg {
+    clip-path: inset(-10% 0 -10% 0);
+    transition: clip-path 1400ms 500ms ease-out;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .others {
+    stroke-width: 1;
+    opacity: 0.3;
+  }
+
+  .record {
+    stroke-width: 2.5;
+    transition: opacity 400ms;
+  }
+
+  :global([data-river='now']) .record {
+    opacity: 0.35;
+  }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    font-family: var(--sans);
+    font-size: var(--size-label);
+    line-height: 1.2;
+  }
+
+  .labels > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  .caption {
+    bottom: calc(100% + 0.4rem);
+    font-weight: 700;
+  }
+
+  .red {
+    right: 0;
+    left: 0;
+    border-bottom: 1.5px dotted var(--ink);
+    transform: translateY(-100%);
+  }
+
+  /* Both peaks rise from the left, so the space above left is free of lines. */
+  .head {
+    padding: 0 0.7rem 0.3rem 0;
+    text-align: right;
+    transform: translate(-100%, -100%);
+    transition: opacity 400ms;
+  }
+
+  .head--record {
+    transform: translate(-100%, -0.5em);
+  }
+
+  .head b {
+    display: block;
+  }
+
+  :global([data-river='now']) .head--record,
+  :global([data-river='now']) .key--record {
+    opacity: 0;
+  }
+
+  .head--now {
+    color: var(--now);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--now);
+    transform: translate(-50%, -50%);
+  }
+
+  .month {
+    top: calc(100% + 0.6rem);
+    color: var(--ink-soft);
+  }
+
+  .key {
+    top: calc(100% + 2rem);
+  }
+
+  .head--now,
+  .dot,
+  .key--now {
+    opacity: 0;
+    transition: opacity 400ms;
+  }
+
+  :global([data-river='now']) .head--now,
+  :global([data-river='now']) .dot,
+  :global([data-river='now']) .key--now {
+    opacity: 1;
+    transition-delay: 900ms;
+  }
+
+  /* Without the script the chart follows the sea, with both of its states at once. */
+  :global(html:not(.js)) .river {
+    position: relative;
+    inset: auto;
+    height: 50svh;
+    margin: 4rem calc(var(--edge) + 4.5rem) 7rem var(--edge);
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) svg {
+    clip-path: none;
+  }
+
+  :global(html:not(.js)) .labels > span {
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .key--now {
+    top: calc(100% + 3.4rem);
+  }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    .river {
+      right: calc(var(--edge) + 2.6rem);
+      bottom: max(16svh, 7.5rem);
+    }
+
+    .labels {
+      font-size: 0.75rem;
+    }
+
+    /* One line, since the chart is low and its name sits right above. */
+    .head--now {
+      font-size: 1rem;
+    }
+
+    .head--now b {
+      display: inline;
+      margin-right: 0.4em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-river]) svg {
+      transition: none;
+    }
+  }
+</style>

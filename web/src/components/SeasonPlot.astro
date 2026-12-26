@@ -1,17 +1,8 @@
 ---
 import { formatDegrees } from '~/lib/format'
 import { formatSeason, RAIN_THRESHOLD } from '~/lib/season'
-import { plotX, plotY, polyline } from '~/lib/plot'
+import { MONTHS, plotX, plotY, polyline } from '~/lib/plot'
 import { normal, seasons, thisSeason } from '~/story/seasons'
-
-const MONTHS = [
-  ['jul', 0],
-  ['set', 62],
-  ['nov', 123],
-  ['ene', 184],
-  ['mar', 243],
-  ['may', 304],
-] as const
 
 const DEGREES = [20, 22, 24, 26, 28, 30]
 
@@ -24,7 +15,7 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
 <div class="plot" data-plot>
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <!-- Larger than the plot on purpose: the band fills the stage above the line. -->
-    <rect class="rain" x="-100" y="-600" width="300" height={600 + thresholdY}></rect>
+    <rect class="rain" x="-300" y="-600" width="600" height={600 + thresholdY}></rect>
     <polyline class="normal" points={polyline(normal)}></polyline>
     <line class="threshold" x1="0" x2="100" y1={thresholdY} y2={thresholdY}></line>
     {
@@ -69,7 +60,22 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
   .plot {
     position: absolute;
     inset: 14svh calc(var(--edge) + 4.5rem) 15svh var(--edge);
-    transition: opacity 500ms;
+    transition:
+      opacity 500ms,
+      top 500ms,
+      bottom 500ms,
+      left 500ms;
+  }
+
+  /* The river takes the space below, on the same days, so its row of months serves both. */
+  :global([data-river]) .plot {
+    bottom: calc(100svh - var(--pair-split));
+    left: var(--pair-left);
+  }
+
+  :global([data-river]) .month,
+  :global([data-river]) .degree:not(.degree--rain) {
+    opacity: 0;
   }
 
   :global(html:not(.js)) .plot {
@@ -219,13 +225,15 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
     opacity: 1;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .plot {
+      transition: opacity 500ms;
+    }
+  }
+
   @media (max-width: 700px), (max-aspect-ratio: 1/1) {
     .plot {
       inset: max(36svh, 17rem) calc(var(--edge) + 2.6rem) 16svh var(--edge);
-      transition:
-        opacity 500ms,
-        top 500ms,
-        bottom 500ms;
     }
 
     /* The evidence and the month names fit below the chart. */
@@ -251,6 +259,16 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
 
     .head--now {
       font-size: 1.1875rem;
+    }
+
+    /* The river's label, in the same red, names the season. */
+    :global([data-river]) .head--now b {
+      display: none;
+    }
+
+    /* The lower chart leaves one line per past year. */
+    :global([data-river]) .head:global(.is-faint):not(.head--now) [data-value] {
+      display: none;
     }
 
     .season--now {

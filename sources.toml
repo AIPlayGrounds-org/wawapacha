@@ -791,6 +791,7 @@ auth = "none"
 id = "senamhi-caudal-tumbes"
 institution = "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)"
 product = "CAMELS-PE: caudal diario de la estación El Tigre"
+on_site = true
 block = "Rivers"
 verdict = "manual"
 update = "manual"

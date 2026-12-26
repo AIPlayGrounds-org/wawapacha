@@ -17,8 +17,8 @@ in [`beats.ts`](../web/src/story/beats.ts), in page order. A beat has:
 
 - a short title, which states a fact, a number or a quoted phrase;
 - one to three short sentences that place it: who, where and when;
-- the day each line is drawn up to, the season in focus, and whether the 26 °C
-  line shows;
+- the day each line is drawn up to, the season in focus, whether the 26 °C line
+  shows, and whether the river shows under the sea;
 - at most one piece of evidence, a clip or a scanned page, or a link to the
   document the text comes from.
 
@@ -91,9 +91,17 @@ ends on 159 dead.
 
 `hoy` draws this year's line up to its latest week, says which week that is, and
 gives the same week of 1982. It says that no week since 1981 was warmer only
-while the data makes it true. `verano` ends the story on the summer that has not
-come yet, with streets of Piura already under water,
-[tv-latina-2026-diciembre](../evidence/claims.toml).
+while the data makes it true.
+
+The Tumbes river then appears under the sea. `rio-1983` shows its highest day
+since 1981. `rio-hoy` shows this year's readings over the red threshold, from
+[larepublica-2026-11-27-tumbes](../evidence/claims.toml) and
+[elpuerto-2026-12-05-tumbes](../evidence/claims.toml), against the earliest day
+over it in the daily record. A new reading of the season goes in the `readings`
+list of [`river.ts`](../web/src/story/river.ts) with its claim.
+
+`verano` ends the story on the summer that has not come yet, with streets of
+Piura already under water, [tv-latina-2026-diciembre](../evidence/claims.toml).
 
 ## The coast region by region
 

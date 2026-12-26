@@ -6,11 +6,18 @@ import wallWide from '~/assets/tv/wall-wide.mp4?url'
 import { BEATS } from '~/story/beats'
 import { seasons } from '~/story/seasons'
 import BeatText from './BeatText.astro'
+import RiverPlot from './RiverPlot.astro'
 import SeasonPlot from './SeasonPlot.astro'
 
 const story = {
   seasons,
-  beats: BEATS.map(({ id, drawn, focus, threshold }) => ({ id, drawn, focus, threshold })),
+  beats: BEATS.map(({ id, drawn, focus, threshold, river }) => ({
+    id,
+    drawn,
+    focus,
+    threshold,
+    river,
+  })),
 }
 
 const wall = {
@@ -22,6 +29,7 @@ const wall = {
 <section class="track" style={`--beats: ${BEATS.length}`} aria-label="La historia" data-track>
   <div class="stage" data-stage>
     <SeasonPlot />
+    <RiverPlot />
     <canvas data-wall={JSON.stringify(wall)} aria-hidden="true"></canvas>
 
     <!-- Before the words, so the keyboard reaches the buttons before the links of later steps. -->
@@ -49,6 +57,10 @@ const wall = {
   }
 
   .stage {
+    /* Where the sea and the river share the screen: their left edge, and where the sea ends. */
+    --pair-left: 36vw;
+    --pair-split: 48svh;
+
     position: relative;
     min-height: 100svh;
   }
@@ -85,7 +97,8 @@ const wall = {
     flex-direction: column;
   }
 
-  :global(html:not(.js)) .stage > :global(.plot) {
+  :global(html:not(.js)) .stage > :global(.plot),
+  :global(html:not(.js)) .stage > :global(.river) {
     order: -1;
   }
 
@@ -148,6 +161,13 @@ const wall = {
 
   .skip:hover:not(:disabled) {
     background: var(--foam);
+  }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    .stage {
+      --pair-left: var(--edge);
+      --pair-split: 60svh;
+    }
   }
 
   @media (max-width: 700px) {

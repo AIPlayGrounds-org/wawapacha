@@ -208,7 +208,7 @@
       "temporal_resolution": "Diaria",
       "provider_url": "https://doi.org/10.5281/zenodo.21195425",
       "data_url": "https://doi.org/10.5281/zenodo.21195425",
-      "on_site": false,
+      "on_site": true,
       "license": "CC BY 4.0"
     },
     {

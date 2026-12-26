@@ -219,6 +219,12 @@ const verifiedClaims = {
     'En julio de 2026, APOYO Consultoría escribió que el mar frente a la costa alcanzó el umbral de un Niño extremo y seguía una trayectoria muy similar a la de 1997-1998.',
   'infobae-2026-11-17-tumbes':
     'El 17 de noviembre de 2026 a las 04:00, el río Tumbes llevaba 840,83 m³/s en El Tigre, sobre el umbral naranja de 800 m³/s; el rojo es 1 000 m³/s.',
+  'larepublica-2026-11-27-tumbes':
+    'El 27 de noviembre de 2026, el río Tumbes registró 1 575,49 m³/s en El Tigre, sobre el umbral rojo de 1 000 m³/s.',
+  'elpuerto-2026-12-05-tumbes':
+    'El 5 de diciembre de 2026 a las 05:00, el río Tumbes llegó a 1 657,71 m³/s en El Tigre, sobre el umbral rojo.',
+  'larepublica-2026-12-06-tumbes':
+    'El 6 de diciembre de 2026 a las 02:00, el río Tumbes llevaba 811,93 m³/s en El Tigre, sobre el umbral naranja.',
   'tv-1983-film-devastador':
     'Un documental del gobierno de 1983 llamó «devastador» al fenómeno de El Niño.',
   'tv-latina-1997-drenes':
@@ -507,6 +513,30 @@ const claimCards = {
       published: '2026-11-17',
       lift: 'superó el umbral naranja',
       href: 'https://www.infobae.com/peru/2026/11/17/lluvias-por-el-nino-vuelven-a-poner-en-alerta-el-norte-del-peru-el-rio-tumbes-alcanzara-el-umbral-rojo/',
+    },
+  ],
+  'larepublica-2026-11-27-tumbes': [
+    {
+      outlet: 'La República',
+      published: '2026-11-27',
+      lift: 'por encima de su nivel crítico de 1.000 m³/s',
+      href: 'https://larepublica.pe/sociedad/2026/11/27/rios-chira-y-tumbes-superan-umbrales-rojos-de-caudal-y-alertan-por-posibles-desbordes-1438695',
+    },
+  ],
+  'elpuerto-2026-12-05-tumbes': [
+    {
+      outlet: 'El Puerto Noticias',
+      published: '2026-12-05',
+      lift: 'el caudal llegó a 1 657,71 m³/s',
+      href: 'https://elpuertonoticias.com/rio-tumbes-alcanza-el-umbral-rojo-y-eleva-el-riesgo-de-desborde-en-21-centros-poblados',
+    },
+  ],
+  'larepublica-2026-12-06-tumbes': [
+    {
+      outlet: 'La República',
+      published: '2026-12-06',
+      lift: 'alcanzó el umbral naranja',
+      href: 'https://larepublica.pe/sociedad/2026/12/06/lluvias-golpean-el-norte-del-peru-piura-registra-mas-de-50-mm-de-agua-acumulada-y-senamhi-alerta-por-crecida-de-rios-216858',
     },
   ],
   'tv-1983-film-devastador': [
