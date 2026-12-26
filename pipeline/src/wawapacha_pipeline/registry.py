@@ -17,6 +17,7 @@ BLOCKS = (
     "Territory",
     "Rivers",
     "Alerts",
+    "Money",
     "History",
 )
 VERDICTS = ("automatable", "manual", "discard", "pending")

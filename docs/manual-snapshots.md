@@ -1,11 +1,33 @@
 # Manual snapshots
 
-The SENAMHI station data has no download the pipeline can run on a schedule. A
-person copies the input into the repository, and the pipeline validates it with
-the same publication boundary as any download (see
-[`data-contract.md`](data-contract.md)). Its registry entry has
-`update = "manual"`, so `due` never selects it. Refresh it by running it
+Two sources are not downloaded on a schedule: the SENAMHI stations and the daily
+flow of the Tumbes river. A person copies the input into the repository, and the
+pipeline validates it with the same publication boundary as any download (see
+[`data-contract.md`](data-contract.md)). Their registry entries have
+`update = "manual"`, so `due` never selects them. Refresh one by running it
 yourself.
+
+## Tumbes river snapshot
+
+`senamhi-caudal-tumbes` reads the newest
+`pipeline/inputs/senamhi-caudal-tumbes-YYYY-MM-DD.json.gz`. The file holds one
+gauge of CAMELS-PE, the dataset on
+[Zenodo](https://doi.org/10.5281/zenodo.21195425) that publishes SENAMHI's daily
+flows. Its keys are `taken`, `doi`, `gauge`, `area_km2`, `start` and
+`flow_mm_day`, which has one value per day and `null` for a day without a
+measurement.
+
+When Zenodo has a new version, download and extract it, then run from
+`pipeline/`:
+
+```sh
+uv run python scripts/snapshot_caudal_tumbes.py <extracted CAMELS-PE folder> YYYY-MM-DD
+uv run wawapacha-pipeline run senamhi-caudal-tumbes
+uv run pytest tests/test_senamhi_caudal_tumbes.py
+```
+
+The date is the day of the download. The published `ingestion_time` is that
+date.
 
 ## SENAMHI station snapshot
 

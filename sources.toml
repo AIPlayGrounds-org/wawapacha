@@ -727,3 +727,119 @@ kind = "HTTP text file"
 url = "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.el_nino.dat"
 format = "Six-column whitespace-delimited text: year, month, NINO3, NINO4, NINO3.4, NINO1.2"
 auth = "none"
+
+[[source]]
+id = "enfen-textos"
+institution = "Comisión Multisectorial ENFEN"
+product = "Comunicados Oficiales ENFEN: texto completo"
+block = "Alerts"
+verdict = "automatable"
+update = "daily"
+reviewed = "2026-12-26"
+page = "https://enfen.imarpe.gob.pe/comunicados/"
+variable = "Texto de los comunicados sobre El Niño Costero"
+unit = "Texto"
+data_type = "official"
+spatial_resolution = "Costa del Perú"
+temporal_resolution = "Por comunicado, cada dos semanas aproximadamente"
+history = "The feed goes back to at least 2019. The pipeline keeps the texts since 2026-01-01."
+cadence = "Irregular, about every two weeks. Checked daily."
+notes = [
+  "It is the same feed as `enfen-communique`, read page by page with `?paged=N` until an item is older than 2026-01-01.",
+  "`paragraphs` holds the text of each paragraph and list item in order, without markup. Nothing is summarized or corrected.",
+  "ENFEN can edit a communiqué after it publishes it. The file has the text of the last run, and the history of the `data` branch has the earlier ones.",
+]
+
+[source.access]
+kind = "RSS feed with the full communiqué text"
+url = "https://enfen.imarpe.gob.pe/download-category/comunicados/feed/"
+format = "RSS 2.0 with `content:encoded` HTML; 10 items per page"
+auth = "none"
+
+[[source]]
+id = "senamhi-rios-alerta"
+institution = "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)"
+product = "Estaciones hidrológicas de monitoreo y avisos hidrológicos"
+block = "Rivers"
+verdict = "automatable"
+update = "daily"
+reviewed = "2026-12-26"
+page = "https://idesep.senamhi.gob.pe/"
+variable = "Nivel de alerta de los ríos y avisos hidrológicos vigentes"
+unit = "Nivel de alerta, de 0 a 3"
+data_type = "official"
+spatial_resolution = "Punto de estación"
+temporal_resolution = "Una lectura por día"
+cadence = "The service updates the gauges through the day. The pipeline reads it once a day."
+license = "The service declares no fees and no access constraints."
+notes = [
+  "The layer `estaciones_monitoreo` has the current level of each gauge and `aviso_hidro_pub` the warnings in force. A warning belongs to the gauge with the same code.",
+  "Level 0 is normal, 1 yellow, 2 orange and 3 red. SENAMHI assigns the levels.",
+  "The service gives level 0 to a gauge with no `fecha_hora`. The pipeline publishes that level as `null`, because the gauge has no reading.",
+  "Neither layer has the flow in m³/s.",
+  "The service keeps no past levels. The history of the `data` branch has one reading per day, so it misses an alert that starts and ends between two readings.",
+  "`fecha_hora` is in UTC. `observed_at` and `issued_at` keep it.",
+]
+
+[source.access]
+kind = "WFS 2.0.0 map service"
+url = "https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=g_dbphisis:estaciones_monitoreo"
+format = "GeoJSON"
+auth = "none"
+
+[[source]]
+id = "senamhi-caudal-tumbes"
+institution = "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)"
+product = "CAMELS-PE: caudal diario de la estación El Tigre"
+block = "Rivers"
+verdict = "manual"
+update = "manual"
+reviewed = "2026-12-26"
+page = "https://doi.org/10.5281/zenodo.21195425"
+variable = "Caudal diario del río Tumbes"
+unit = "m³/s"
+data_type = "observed"
+spatial_resolution = "Estación El Tigre, Tumbes"
+temporal_resolution = "Diaria"
+history = "From January 1981 to December 2025, with gaps"
+license = "CC BY 4.0"
+notes = [
+  "The snapshot holds the column `flow_obs` of gauge `PE_4724A3F6`, in mm/day, and its catchment area of 4 733.6 km².",
+  "Computed: `flow_m3s` is the depth times the area over the seconds of a day, rounded to one decimal. Each record is a season from 1 July to 30 June, with one value per day.",
+  "A day without a measurement is `null`.",
+]
+
+[source.access]
+kind = "Zenodo dataset"
+url = "https://doi.org/10.5281/zenodo.21195425"
+format = "CSV per catchment"
+auth = "none"
+
+[[source]]
+id = "mef-gasto-fen"
+institution = "Ministerio de Economía y Finanzas (MEF)"
+product = "Gasto en emergencias por el Fenómeno El Niño"
+block = "Money"
+verdict = "automatable"
+update = "daily"
+reviewed = "2026-12-26"
+page = "https://datosabiertos.mef.gob.pe/"
+variable = "Presupuesto y gasto público en emergencias por El Niño"
+unit = "S/"
+data_type = "official"
+spatial_resolution = "Nacional, por entidad"
+temporal_resolution = "Acumulado del año fiscal"
+history = "One file per fiscal year since 2023. The file of 2025 has no rows."
+cadence = "MEF rewrites the file of the current year, with no fixed day. Checked daily."
+notes = [
+  "The URL differs between years only in the year. MEF rewrites each file in place, so an earlier reading exists only in the history of the `data` branch.",
+  "Computed: the rows are added up by decree, programme and entity. `start` is the publication date of the decree and `as_of` the day MEF last changed the file.",
+  "`budget` is `MARCO_PRESUPUESTAL`, `certified` is `MONTO_CERTIFICADO`, `committed` is `MONTO_COMPROMETIDO_ANUAL` and `spent` is `MONTO_DEVENGADO`. A negative budget is money that a decree moved out of an entity.",
+  "The years do not hold the same mix of programmes, so their totals are not comparable as they are.",
+]
+
+[source.access]
+kind = "HTTP CSV file per year"
+url = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Emergencias-FEN.csv"
+format = "CSV, UTF-8, 46 columns"
+auth = "none"

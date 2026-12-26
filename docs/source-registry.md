@@ -12,7 +12,7 @@ Each `[[source]]` entry has these fields:
 | --------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------- |
 | `id`                                                            | always        | Lowercase with hyphens. It names `data/<id>.json`.                                          |
 | `institution`, `product`                                        | always        | Text.                                                                                       |
-| `block`                                                         | always        | `ENSO`, `SST`, `Forecasts`, `Precipitation`, `Territory`, `Rivers`, `Alerts` or `History`.  |
+| `block`                                                         | always        | `ENSO`, `SST`, `Forecasts`, `Precipitation`, `Territory`, `Rivers`, `Alerts`, `Money` or `History`. |
 | `verdict`                                                       | always        | `automatable`, `manual`, `discard` or `pending`.                                            |
 | `reviewed`                                                      | always        | `YYYY-MM-DD`.                                                                               |
 | `page`                                                          | always        | URL of the official page.                                                                   |

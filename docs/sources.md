@@ -7,20 +7,24 @@ The sources the pipeline reads. The rest of the registry is in
 Verdicts: **automatable** (the pipeline publishes it) and **manual** (a person
 loads it).
 
-| ID                                              | Source                                                                                                                                          | Block         | Verdict     |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
-| [`noaa-cpc-oni`](#noaa-cpc-oni)                 | NOAA Climate Prediction Center (CPC): Oceanic Niño Index (ONI)                                                                                  | ENSO          | automatable |
-| [`noaa-cpc-nino-weekly`](#noaa-cpc-nino-weekly) | NOAA Climate Prediction Center (CPC): Weekly SST indices (file `wksst9120.for`)                                                                 | ENSO          | automatable |
-| [`enfen-icen`](#enfen-icen)                     | Comisión Multisectorial ENFEN: Índice Costero El Niño (ICEN)                                                                                    | ENSO          | automatable |
-| [`enfen-communique`](#enfen-communique)         | Comisión Multisectorial ENFEN: Comunicado Oficial ENFEN                                                                                         | Alerts        | automatable |
-| [`noaa-oisst`](#noaa-oisst)                     | NOAA NCEI, distributed by NOAA PSL: Daily Optimum Interpolation Sea Surface Temperature (OISST), version 2.1                                    | SST           | automatable |
-| [`noaa-cpc-outlook`](#noaa-cpc-outlook)         | NOAA Climate Prediction Center (CPC): Official NOAA CPC ENSO Strength Probabilities                                                             | Forecasts     | automatable |
-| [`chirps`](#chirps)                             | Climate Hazards Center (CHC), University of California Santa Barbara: CHIRPS v3 (CHC Infrared Precipitation with Stations)                      | Precipitation | automatable |
-| [`open-meteo-era5`](#open-meteo-era5)           | Open-Meteo (intermediary); ERA5 data from the Copernicus Climate Change Service (C3S) and ECMWF: Historical Weather API, model `era5`           | Precipitation | automatable |
-| [`senamhi-estaciones`](#senamhi-estaciones)     | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI): Datos hidrometeorológicos a nivel nacional: estaciones meteorológicas        | Precipitation | manual      |
-| [`limites-inei-ign`](#limites-inei-ign)         | Instituto Geográfico Nacional (IGN), via OCHA ROLAC/OCHA FIS and HDX: Peru administrative boundaries: departments and provinces                 | Territory     | automatable |
-| [`open-meteo-glofas`](#open-meteo-glofas)       | Open-Meteo (intermediary); GloFAS data from the Copernicus Emergency Management Service: Flood API, GloFAS v4 (continuous history and forecast) | Rivers        | automatable |
-| [`noaa-ersst`](#noaa-ersst)                     | NOAA National Centers for Environmental Information (NCEI): ERSSTv5 monthly Niño-region indices                                                 | History       | automatable |
+| ID                                                | Source                                                                                                                                          | Block         | Verdict     |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ----------- |
+| [`noaa-cpc-oni`](#noaa-cpc-oni)                   | NOAA Climate Prediction Center (CPC): Oceanic Niño Index (ONI)                                                                                  | ENSO          | automatable |
+| [`noaa-cpc-nino-weekly`](#noaa-cpc-nino-weekly)   | NOAA Climate Prediction Center (CPC): Weekly SST indices (file `wksst9120.for`)                                                                 | ENSO          | automatable |
+| [`enfen-icen`](#enfen-icen)                       | Comisión Multisectorial ENFEN: Índice Costero El Niño (ICEN)                                                                                    | ENSO          | automatable |
+| [`enfen-communique`](#enfen-communique)           | Comisión Multisectorial ENFEN: Comunicado Oficial ENFEN                                                                                         | Alerts        | automatable |
+| [`noaa-oisst`](#noaa-oisst)                       | NOAA NCEI, distributed by NOAA PSL: Daily Optimum Interpolation Sea Surface Temperature (OISST), version 2.1                                    | SST           | automatable |
+| [`noaa-cpc-outlook`](#noaa-cpc-outlook)           | NOAA Climate Prediction Center (CPC): Official NOAA CPC ENSO Strength Probabilities                                                             | Forecasts     | automatable |
+| [`chirps`](#chirps)                               | Climate Hazards Center (CHC), University of California Santa Barbara: CHIRPS v3 (CHC Infrared Precipitation with Stations)                      | Precipitation | automatable |
+| [`open-meteo-era5`](#open-meteo-era5)             | Open-Meteo (intermediary); ERA5 data from the Copernicus Climate Change Service (C3S) and ECMWF: Historical Weather API, model `era5`           | Precipitation | automatable |
+| [`senamhi-estaciones`](#senamhi-estaciones)       | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI): Datos hidrometeorológicos a nivel nacional: estaciones meteorológicas        | Precipitation | manual      |
+| [`limites-inei-ign`](#limites-inei-ign)           | Instituto Geográfico Nacional (IGN), via OCHA ROLAC/OCHA FIS and HDX: Peru administrative boundaries: departments and provinces                 | Territory     | automatable |
+| [`open-meteo-glofas`](#open-meteo-glofas)         | Open-Meteo (intermediary); GloFAS data from the Copernicus Emergency Management Service: Flood API, GloFAS v4 (continuous history and forecast) | Rivers        | automatable |
+| [`noaa-ersst`](#noaa-ersst)                       | NOAA National Centers for Environmental Information (NCEI): ERSSTv5 monthly Niño-region indices                                                 | History       | automatable |
+| [`enfen-textos`](#enfen-textos)                   | Comisión Multisectorial ENFEN: Comunicados Oficiales ENFEN: texto completo                                                                      | Alerts        | automatable |
+| [`senamhi-rios-alerta`](#senamhi-rios-alerta)     | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI): Estaciones hidrológicas de monitoreo y avisos hidrológicos                   | Rivers        | automatable |
+| [`senamhi-caudal-tumbes`](#senamhi-caudal-tumbes) | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI): CAMELS-PE: caudal diario de la estación El Tigre                             | Rivers        | manual      |
+| [`mef-gasto-fen`](#mef-gasto-fen)                 | Ministerio de Economía y Finanzas (MEF): Gasto en emergencias por el Fenómeno El Niño                                                           | Money         | automatable |
 
 ### noaa-cpc-oni
 
@@ -530,3 +534,134 @@ Notes:
   ONI or ICEN values.
 - Citation: Huang et al. (2017), NOAA NCEI, DOI 10.7289/V5T72FNM. Accessed
   2026-10-02.
+
+### enfen-textos
+
+Reviewed on 2026-12-26.
+[Official page](https://enfen.imarpe.gob.pe/comunicados/).
+
+| Field               | Value                                                                               |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| Institution         | Comisión Multisectorial ENFEN                                                       |
+| Product             | Comunicados Oficiales ENFEN: texto completo                                         |
+| Variable            | Texto de los comunicados sobre El Niño Costero                                      |
+| Unit                | Texto                                                                               |
+| Data type           | official                                                                            |
+| Update              | daily                                                                               |
+| Spatial resolution  | Costa del Perú                                                                      |
+| Temporal resolution | Por comunicado, cada dos semanas aproximadamente                                    |
+| History             | The feed goes back to at least 2019. The pipeline keeps the texts since 2026-01-01. |
+| Cadence             | Irregular, about every two weeks. Checked daily.                                    |
+| Access              | RSS feed with the full communiqué text                                              |
+| Download URL        | https://enfen.imarpe.gob.pe/download-category/comunicados/feed/                     |
+| Format              | RSS 2.0 with `content:encoded` HTML; 10 items per page                              |
+| Authentication      | none                                                                                |
+
+Notes:
+
+- It is the same feed as `enfen-communique`, read page by page with `?paged=N`
+  until an item is older than 2026-01-01.
+- `paragraphs` holds the text of each paragraph and list item in order, without
+  markup. Nothing is summarized or corrected.
+- ENFEN can edit a communiqué after it publishes it. The file has the text of
+  the last run, and the history of the `data` branch has the earlier ones.
+
+### senamhi-rios-alerta
+
+Reviewed on 2026-12-26. [Official page](https://idesep.senamhi.gob.pe/).
+
+| Field               | Value                                                                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Institution         | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)                                                                                                |
+| Product             | Estaciones hidrológicas de monitoreo y avisos hidrológicos                                                                                                       |
+| Variable            | Nivel de alerta de los ríos y avisos hidrológicos vigentes                                                                                                       |
+| Unit                | Nivel de alerta, de 0 a 3                                                                                                                                        |
+| Data type           | official                                                                                                                                                         |
+| Update              | daily                                                                                                                                                            |
+| Spatial resolution  | Punto de estación                                                                                                                                                |
+| Temporal resolution | Una lectura por día                                                                                                                                              |
+| Cadence             | The service updates the gauges through the day. The pipeline reads it once a day.                                                                                |
+| License             | The service declares no fees and no access constraints.                                                                                                          |
+| Access              | WFS 2.0.0 map service                                                                                                                                            |
+| Download URL        | https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=g_dbphisis:estaciones_monitoreo |
+| Format              | GeoJSON                                                                                                                                                          |
+| Authentication      | none                                                                                                                                                             |
+
+Notes:
+
+- The layer `estaciones_monitoreo` has the current level of each gauge and
+  `aviso_hidro_pub` the warnings in force. A warning belongs to the gauge with
+  the same code.
+- Level 0 is normal, 1 yellow, 2 orange and 3 red. SENAMHI assigns the levels.
+- The service gives level 0 to a gauge with no `fecha_hora`. The pipeline
+  publishes that level as `null`, because the gauge has no reading.
+- Neither layer has the flow in m³/s.
+- The service keeps no past levels. The history of the `data` branch has one
+  reading per day, so it misses an alert that starts and ends between two
+  readings.
+- `fecha_hora` is in UTC. `observed_at` and `issued_at` keep it.
+
+### senamhi-caudal-tumbes
+
+Reviewed on 2026-12-26.
+[Official page](https://doi.org/10.5281/zenodo.21195425).
+
+| Field               | Value                                                             |
+| ------------------- | ----------------------------------------------------------------- |
+| Institution         | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI) |
+| Product             | CAMELS-PE: caudal diario de la estación El Tigre                  |
+| Variable            | Caudal diario del río Tumbes                                      |
+| Unit                | m³/s                                                              |
+| Data type           | observed                                                          |
+| Update              | manual                                                            |
+| Spatial resolution  | Estación El Tigre, Tumbes                                         |
+| Temporal resolution | Diaria                                                            |
+| History             | From January 1981 to December 2025, with gaps                     |
+| License             | CC BY 4.0                                                         |
+| Access              | Zenodo dataset                                                    |
+| Download URL        | https://doi.org/10.5281/zenodo.21195425                           |
+| Format              | CSV per catchment                                                 |
+| Authentication      | none                                                              |
+
+Notes:
+
+- The snapshot holds the column `flow_obs` of gauge `PE_4724A3F6`, in mm/day,
+  and its catchment area of 4 733.6 km².
+- Computed: `flow_m3s` is the depth times the area over the seconds of a day,
+  rounded to one decimal. Each record is a season from 1 July to 30 June, with
+  one value per day.
+- A day without a measurement is `null`.
+
+### mef-gasto-fen
+
+Reviewed on 2026-12-26. [Official page](https://datosabiertos.mef.gob.pe/).
+
+| Field               | Value                                                                             |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Institution         | Ministerio de Economía y Finanzas (MEF)                                           |
+| Product             | Gasto en emergencias por el Fenómeno El Niño                                      |
+| Variable            | Presupuesto y gasto público en emergencias por El Niño                            |
+| Unit                | S/                                                                                |
+| Data type           | official                                                                          |
+| Update              | daily                                                                             |
+| Spatial resolution  | Nacional, por entidad                                                             |
+| Temporal resolution | Acumulado del año fiscal                                                          |
+| History             | One file per fiscal year since 2023. The file of 2025 has no rows.                |
+| Cadence             | MEF rewrites the file of the current year, with no fixed day. Checked daily.      |
+| Access              | HTTP CSV file per year                                                            |
+| Download URL        | https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Emergencias-FEN.csv |
+| Format              | CSV, UTF-8, 46 columns                                                            |
+| Authentication      | none                                                                              |
+
+Notes:
+
+- The URL differs between years only in the year. MEF rewrites each file in
+  place, so an earlier reading exists only in the history of the `data` branch.
+- Computed: the rows are added up by decree, programme and entity. `start` is
+  the publication date of the decree and `as_of` the day MEF last changed the
+  file.
+- `budget` is `MARCO_PRESUPUESTAL`, `certified` is `MONTO_CERTIFICADO`,
+  `committed` is `MONTO_COMPROMETIDO_ANUAL` and `spent` is `MONTO_DEVENGADO`. A
+  negative budget is money that a decree moved out of an entity.
+- The years do not hold the same mix of programmes, so their totals are not
+  comparable as they are.
