@@ -10,16 +10,9 @@
   "data_type": "estimated",
   "spatial_resolution": "0,25° (unos 28 km)",
   "temporal_resolution": "Diaria; también horaria",
-  "ingestion_time": "2026-12-26T18:51:31+00:00",
+  "ingestion_time": "2026-12-27T18:52:33+00:00",
   "processing_version": "0.2.0",
   "records": [
-    {
-      "region": "Amazonas",
-      "code": "PE01",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 1.1
-    },
     {
       "region": "Amazonas",
       "code": "PE01",
@@ -599,14 +592,7 @@
       "code": "PE01",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 8.7
-    },
-    {
-      "region": "Ancash",
-      "code": "PE02",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 2.1
+      "precipitation_mm": 9.01
     },
     {
       "region": "Ancash",
@@ -1187,14 +1173,7 @@
       "code": "PE02",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 11.2
-    },
-    {
-      "region": "Apurimac",
-      "code": "PE03",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 2.6
+      "precipitation_mm": 10.97
     },
     {
       "region": "Apurimac",
@@ -1775,14 +1754,7 @@
       "code": "PE03",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 9.3
-    },
-    {
-      "region": "Arequipa",
-      "code": "PE04",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 8.18
     },
     {
       "region": "Arequipa",
@@ -2363,14 +2335,7 @@
       "code": "PE04",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.0
-    },
-    {
-      "region": "Ayacucho",
-      "code": "PE05",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 1.6
+      "precipitation_mm": 0.01
     },
     {
       "region": "Ayacucho",
@@ -2951,14 +2916,7 @@
       "code": "PE05",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 3.9
-    },
-    {
-      "region": "Cajamarca",
-      "code": "PE06",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 2.6
+      "precipitation_mm": 4.05
     },
     {
       "region": "Cajamarca",
@@ -3539,14 +3497,7 @@
       "code": "PE06",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 11.2
-    },
-    {
-      "region": "Callao",
-      "code": "PE07",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.1
+      "precipitation_mm": 11.43
     },
     {
       "region": "Callao",
@@ -4127,14 +4078,7 @@
       "code": "PE07",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.8
-    },
-    {
-      "region": "Cusco",
-      "code": "PE08",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.6
+      "precipitation_mm": 1.1
     },
     {
       "region": "Cusco",
@@ -4715,14 +4659,7 @@
       "code": "PE08",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 5.6
-    },
-    {
-      "region": "Huancavelica",
-      "code": "PE09",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 3.9
+      "precipitation_mm": 6.57
     },
     {
       "region": "Huancavelica",
@@ -5303,14 +5240,7 @@
       "code": "PE09",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 3.5
-    },
-    {
-      "region": "Huanuco",
-      "code": "PE10",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.8
+      "precipitation_mm": 2.75
     },
     {
       "region": "Huanuco",
@@ -5891,14 +5821,7 @@
       "code": "PE10",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 22.0
-    },
-    {
-      "region": "Ica",
-      "code": "PE11",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 21.89
     },
     {
       "region": "Ica",
@@ -6479,14 +6402,7 @@
       "code": "PE11",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.0
-    },
-    {
-      "region": "Junin",
-      "code": "PE12",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 9.3
+      "precipitation_mm": 0.81
     },
     {
       "region": "Junin",
@@ -7067,14 +6983,7 @@
       "code": "PE12",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 10.4
-    },
-    {
-      "region": "La Libertad",
-      "code": "PE13",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 1.1
+      "precipitation_mm": 10.38
     },
     {
       "region": "La Libertad",
@@ -7655,14 +7564,7 @@
       "code": "PE13",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 10.0
-    },
-    {
-      "region": "Lambayeque",
-      "code": "PE14",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 9.67
     },
     {
       "region": "Lambayeque",
@@ -8243,14 +8145,7 @@
       "code": "PE14",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 20.6
-    },
-    {
-      "region": "Lima",
-      "code": "PE15",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 19.82
     },
     {
       "region": "Lima",
@@ -8831,14 +8726,7 @@
       "code": "PE15",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 2.9
-    },
-    {
-      "region": "Loreto",
-      "code": "PE16",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 3.7
     },
     {
       "region": "Loreto",
@@ -9419,14 +9307,7 @@
       "code": "PE16",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 4.4
-    },
-    {
-      "region": "Madre de Dios",
-      "code": "PE17",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.5
+      "precipitation_mm": 5.55
     },
     {
       "region": "Madre de Dios",
@@ -10007,14 +9888,7 @@
       "code": "PE17",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 13.2
-    },
-    {
-      "region": "Moquegua",
-      "code": "PE18",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 12.8
     },
     {
       "region": "Moquegua",
@@ -10595,14 +10469,7 @@
       "code": "PE18",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.0
-    },
-    {
-      "region": "Pasco",
-      "code": "PE19",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 0.26
     },
     {
       "region": "Pasco",
@@ -11183,14 +11050,7 @@
       "code": "PE19",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 10.7
-    },
-    {
-      "region": "Piura",
-      "code": "PE20",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 11.03
     },
     {
       "region": "Piura",
@@ -11771,14 +11631,7 @@
       "code": "PE20",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 15.1
-    },
-    {
-      "region": "Puno",
-      "code": "PE21",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.5
+      "precipitation_mm": 14.03
     },
     {
       "region": "Puno",
@@ -12359,14 +12212,7 @@
       "code": "PE21",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.8
-    },
-    {
-      "region": "San Martin",
-      "code": "PE22",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.6
+      "precipitation_mm": 0.81
     },
     {
       "region": "San Martin",
@@ -12947,14 +12793,7 @@
       "code": "PE22",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 21.5
-    },
-    {
-      "region": "Tacna",
-      "code": "PE23",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.0
+      "precipitation_mm": 21.58
     },
     {
       "region": "Tacna",
@@ -13535,14 +13374,7 @@
       "code": "PE23",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 0.0
-    },
-    {
-      "region": "Tumbes",
-      "code": "PE24",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 1.6
+      "precipitation_mm": 0.86
     },
     {
       "region": "Tumbes",
@@ -14123,14 +13955,7 @@
       "code": "PE24",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 10.7
-    },
-    {
-      "region": "Ucayali",
-      "code": "PE25",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "precipitation_mm": 0.7
+      "precipitation_mm": 11.0
     },
     {
       "region": "Ucayali",
@@ -14711,7 +14536,7 @@
       "code": "PE25",
       "start": "2026-12-20",
       "end": "2026-12-20",
-      "precipitation_mm": 14.0
+      "precipitation_mm": 14.33
     }
   ]
 }
