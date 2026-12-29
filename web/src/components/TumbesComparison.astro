@@ -1,0 +1,72 @@
+---
+import { formatCount, formatDegrees } from '~/lib/format'
+import { sitePath } from '~/lib/site'
+import { comparison, indeciWorkbook } from '~/story/tumbes'
+
+const rows = [
+  ['Máxima semanal del mar (°C)', comparison.map(item => formatDegrees(item.temperature))],
+  ['Máximo diario registrado en El Tigre (m³/s)', comparison.map(item => formatDegrees(item.flow))],
+  ['Días sin dato del río', comparison.map(item => item.missing)],
+  ['Viviendas afectadas por lluvia intensa', comparison.map(item => formatCount(item.rainAffected))],
+  ['Viviendas destruidas por lluvia intensa', comparison.map(item => formatCount(item.rainDestroyed))],
+  ['Reportes de inundación', comparison.map(item => item.floodReports)],
+  ['Viviendas afectadas por inundación', comparison.map(item => formatCount(item.floodAffected))],
+  ['Viviendas destruidas por inundación', comparison.map(item => formatCount(item.floodDestroyed))],
+] as const
+---
+
+<div class="comparison">
+  <p>De enero a junio, el mar frente al norte del Perú alcanzó temperaturas parecidas en ambos años. En Tumbes, el INDECI registró más viviendas afectadas por lluvia intensa en 2017 y más viviendas destruidas por esa lluvia en 2023.</p>
+  <table>
+    <caption>Tumbes, de enero a junio</caption>
+    <thead>
+      <tr><th scope="col">Indicador</th>{comparison.map(item => <th scope="col">{item.year}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map(([label, values]) => <tr><th scope="row">{label}</th>{values.map(value => <td>{value}</td>)}</tr>)}
+    </tbody>
+  </table>
+  <p>El mar corresponde a la región Niño 1+2 de NOAA y el río a la estación El Tigre del Senamhi. Los máximos pueden caer en fechas distintas. La comparación no identifica la causa de cada daño.</p>
+  <p>Sumamos los reportes del departamento de Tumbes en la <a href={indeciWorkbook}>base de emergencias del INDECI (Excel)</a> según el tipo de emergencia. Una vivienda puede aparecer en varios reportes. Un cero indica que los reportes no consignan viviendas en esa categoría.</p>
+  <a href={sitePath('/tumbes.csv')} download>Descargar la comparación por mes (CSV)</a>
+</div>
+
+<style>
+.comparison {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 42rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 1rem/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+td, th {
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--ink-soft);
+}
+
+td {
+  padding-left: 0.65rem;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+tbody th {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+</style>

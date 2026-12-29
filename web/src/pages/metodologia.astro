@@ -1,4 +1,5 @@
 ---
+import TumbesComparison from '~/components/TumbesComparison.astro'
 import sourceCatalog from '~/generated/source-catalog.json'
 import Page from '~/layouts/Page.astro'
 import { isDatasetId, loadDataset } from '~/lib/datasets'
@@ -88,6 +89,11 @@ const factsOf = (source: (typeof sources)[number]) => {
           mitad de lo normal.
         </p>
       </div>
+    </section>
+
+    <section aria-labelledby="tumbes">
+      <h2 id="tumbes">Tumbes en 2017 y 2023</h2>
+      <TumbesComparison />
     </section>
 
     <section aria-labelledby="fuentes">
