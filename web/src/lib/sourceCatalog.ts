@@ -38,7 +38,9 @@ export type SourceCatalogRecord = {
   on_site: boolean
 }
 
-export type SourceDatasetMetadata = Pick<Dataset, 'id' | 'ingestion_time'>
+export type SourceDatasetMetadata = Pick<Dataset, 'id' | 'ingestion_time'> & {
+  source?: { url: string }
+}
 
 export type SourceCatalogEntry = {
   id: string
@@ -150,7 +152,7 @@ export const buildSourceCatalog = (
       dataType: entry.data_type,
       lastUpdate: dataset.ingestion_time,
       providerUrl: entry.provider_url,
-      dataUrl: entry.data_url,
+      dataUrl: dataset.source?.url ?? entry.data_url,
     }
   })
 }

@@ -8,6 +8,16 @@ import {
 import { buildSourceCatalog, validateSourceCatalog } from '~/lib/sourceCatalog'
 
 describe('buildSourceCatalog', () => {
+  it('links to the archive that supplied the published observations', () => {
+    const datasets = sourceCatalogDatasetFixture.map((dataset) => ({
+      ...dataset,
+      source: { url: 'https://example.com/archive' },
+    }))
+    expect(buildSourceCatalog(sourceCatalogRegistryFixture, datasets)[0].dataUrl).toBe(
+      'https://example.com/archive',
+    )
+  })
+
   it('keeps registry order and joins each source to its dataset update', () => {
     const catalog = buildSourceCatalog(sourceCatalogRegistryFixture, sourceCatalogDatasetFixture)
 

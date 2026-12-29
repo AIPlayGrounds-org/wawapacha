@@ -157,6 +157,7 @@ notes = [
   "The climatology has 365 days, numbered in the Julian calendar, with no 29 February. 29 February uses 28 February. The pipeline places the day from the first day of the file, because Python decodes the dates two days early.",
   "PSL keeps one SST file per year (`sst.day.mean.<year>.nc`). The pipeline reads the server's last day from the file's NCSS `dataset.xml` (`TimeSpan/end`) and asks for that day, then for the same day a year earlier from that year's file. PSL often lags a few days. When the current year's file does not exist yet (HTTP 404), it reads the previous year's. When the server has no day after the published one, the run downloads nothing, publishes nothing and exits 0.",
   "PSL answers HTTP 429 when it is busy. The run then exits 75 and the previous JSON stays.",
+  "During a PSL outage the pipeline reads preliminary SST and the previous year's final SST from the NCEI daily AVHRR archive. It averages the same calendar day across 1991–2020 to reconstruct the baseline. The published source URL identifies the distributor.",
   "NCSS returns the cells just outside the box too (one row and one column). The pipeline keeps the 180 × 240 cells inside it. Land arrives as `NaN`.",
   "Data less than 15 days old is preliminary and can change.",
   "The NCEI ERDDAP returns final data as CSV, about two weeks late. It is not used. Its timestamp query failed with HTTP 400 on 2026-10-02: only the `last` index form works.",

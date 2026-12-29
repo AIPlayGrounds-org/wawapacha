@@ -1,4 +1,5 @@
 import gzip
+import io
 import json
 import os
 import subprocess
@@ -9,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+import h5py
 import numpy as np
 import pytest
 
@@ -581,6 +583,42 @@ def test_a_busy_server_is_upstream_and_a_rejected_request_is_ours(
 
     with pytest.raises(error):
         oisst.fetch(NOW, upstream.url)
+
+
+def test_archive_rebuilds_the_same_calendar_day_after_gateway_timeout(
+    data_dir, monkeypatch
+):
+    def download(url, timeout):
+        if url.endswith("dataset.xml"):
+            raise TimeoutError()
+
+        day = datetime.strptime(
+            url.split(".")[-2].removesuffix("_preliminary"), "%Y%m%d"
+        ).date()
+        assert (day.month, day.day) == (10, 1)
+        stream = io.BytesIO()
+        with h5py.File(stream, "w") as dataset:
+            dataset["time"] = [(day - date(1978, 1, 1)).days]
+            dataset["time"].attrs["units"] = np.bytes_("days since 1978-01-01 12:00:00")
+            dataset["lat"] = np.arange(-24.875, 20, 0.25)
+            dataset["lon"] = np.arange(240.125, 300, 0.25)
+            temperature = {2026: 2800, 2025: 2600}.get(day.year, 2500)
+            dataset["sst"] = np.full((1, 1, 180, 240), temperature, dtype=np.int16)
+            dataset["sst"].attrs.update(
+                units=np.bytes_("Celsius"),
+                scale_factor=0.01,
+                add_offset=0,
+                _FillValue=-999,
+            )
+        return stream.getvalue()
+
+    monkeypatch.setattr(oisst, "get", download)
+    _, path = oisst.run(NOW)
+    result = json.loads(path.read_text())
+    assert result["source"]["url"] == oisst.ARCHIVE
+    assert [
+        (record["start"], record["anomaly"][0][0]) for record in result["records"]
+    ] == [("2026-10-01", 3), ("2025-10-01", 1)]
 
 
 def test_cli_publishes_the_json(upstream, tmp_path):
