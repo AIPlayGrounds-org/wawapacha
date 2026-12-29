@@ -1,5 +1,5 @@
 import { loadDataset } from '~/lib/datasets'
-import { formatAnomaly, formatCount, formatDay, formatDayMonth, formatDegrees } from '~/lib/format'
+import { formatAnomaly, formatCount, formatDay, formatDegrees } from '~/lib/format'
 import { REGIONS, coastalRain, regionRain, regionSea, type Region } from '~/lib/region'
 import { riversOf } from './rivers'
 
@@ -38,7 +38,7 @@ const rainOf = (region: Region) => {
     ...month,
     totalLabel: total,
     normalLabel: normal,
-    sentence: `Del ${formatDayMonth(month.start)} al ${formatDayMonth(month.end)} cayeron ${total}. Lo normal en esas fechas son ${normal}.`,
+    sentence: `Del ${formatDay(month.start)} al ${formatDay(month.end)} cayeron ${total}. Lo normal en esas fechas son ${normal}.`,
   }
 }
 
@@ -85,8 +85,7 @@ const warmCoast =
 
 export const regionsText = [
   `El ${formatDay(sea.end)}, el mar estaba más caliente que lo normal ${warmCoast}.`,
-  span &&
-    `La lluvia es la que cayó del ${formatDayMonth(span.start)} al ${formatDayMonth(span.end)}.`,
+  span && `La lluvia es la que cayó del ${formatDay(span.start)} al ${formatDay(span.end)}.`,
 ]
   .filter(Boolean)
   .join(' ')

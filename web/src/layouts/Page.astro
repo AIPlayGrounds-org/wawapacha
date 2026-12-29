@@ -14,6 +14,12 @@ interface Props {
 }
 
 const { title, description, route } = Astro.props
+const sections = [
+  ['/', 'Ahora'],
+  ['/historia/', 'Historias'],
+  ['/compara/', 'Compara'],
+  ['/archivo/', 'Archivo'],
+] as const
 const address = siteUrl(route)
 const image = siteUrl(SOCIAL_IMAGE)
 ---
@@ -45,14 +51,59 @@ const image = siteUrl(SOCIAL_IMAGE)
     </script>
   </head>
   <body>
-    <header><a href={sitePath('/')}>WawaPacha</a></header>
-    <main><slot /></main>
+    <header class:list={{ immersive: route === '/historia/' }}>
+      <a href={sitePath('/')}>WawaPacha</a>
+      {route !== '/historia/' && (
+        <nav aria-label="Secciones">
+          {sections.map(([path, name]) => (
+            <a aria-current={route === path ? 'page' : undefined} href={sitePath(path)}>
+              {name}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+    <main>
+      <slot />
+    </main>
     <SiteFooter />
   </body>
 </html>
 
 <style>
+  header,
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
   header {
+    padding: 0.5rem var(--edge);
+    font: 750 1.25rem var(--sans);
+    border-bottom: 1px solid var(--ink);
+  }
+  nav {
+    font: 550 1rem var(--sans);
+    gap: clamp(0.6rem, 3vw, 2rem);
+  }
+  [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 34rem) {
+    header {
+      gap: 0;
+    }
+    nav {
+      width: 100%;
+      font-size: 0.93rem;
+    }
+  }
+  .immersive {
+    padding: 0;
+    border: 0;
     position: absolute;
     z-index: 1;
     top: 0.5rem;

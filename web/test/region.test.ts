@@ -13,7 +13,10 @@ const pentads = (code: string, rain: number | null, normal: number): ChirpsRecor
     region: code,
     code,
     start,
-    end: index === STARTS.length - 1 ? END : start,
+    end:
+      index === STARTS.length - 1
+        ? END
+        : new Date(Date.parse(STARTS[index + 1]!) - 86400000).toISOString().slice(0, 10),
     precipitation_mm: rain,
     anomaly_mm: rain === null ? null : rain - normal,
   }))
@@ -96,4 +99,9 @@ describe('riversOf', () => {
     expect(claim('enfen-co22-rivers')).toContain(date)
     expect(riversOf(code)[0]).toContain(date)
   })
+})
+
+it('rejects a six-pentad window with a gap', () => {
+  const rows = pentads('PE24', 2, 1)
+  expect(regionRain([{ ...rows[0]!, end: '2026-08-30' }, ...rows.slice(1)], 'PE24')).toBeNull()
 })

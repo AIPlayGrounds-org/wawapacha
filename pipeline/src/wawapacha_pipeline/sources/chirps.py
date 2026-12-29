@@ -30,6 +30,24 @@ from wawapacha_pipeline.contract import (
     publish,
 )
 
+
+def stale_reason(path: Path, now: datetime) -> str | None:
+    try:
+        dataset = json.loads(path.read_text())
+        updated = datetime.fromisoformat(dataset["ingestion_time"])
+        latest = max(date.fromisoformat(row["end"]) for row in dataset["records"])
+        tolerance = registry.stale_after(SOURCE["update"])
+        if tolerance and now - updated > tolerance:
+            return f"last update {updated.isoformat()}"
+    except (OSError, ValueError, KeyError, TypeError):
+        return "missing or invalid rainfall observations"
+
+    # Allow one more pentad for publication after a five-day observation.
+    if now.date() - latest > timedelta(days=10):
+        return f"last rainfall observation {latest}"
+    return None
+
+
 VERSION = "0.3.0"
 # Versions whose records this version computes identically, so a run can reuse them.
 REUSABLE_VERSIONS = frozenset({"0.2.0", VERSION})

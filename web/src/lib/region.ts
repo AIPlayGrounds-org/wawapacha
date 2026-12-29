@@ -77,7 +77,11 @@ export const regionRain = (records: readonly ChirpsRecord[], code: string): Regi
   const own = records
     .filter((record) => record.code === code)
     .sort((a, b) => a.start.localeCompare(b.start))
-  if (own.length < RAIN_PENTADS) return null
+  if (own.length !== RAIN_PENTADS) return null
+  if (
+    own.some((row, i) => i > 0 && Date.parse(row.start) - Date.parse(own[i - 1]!.end) !== 86400000)
+  )
+    return null
   if (own.some((record) => record.precipitation_mm === null || record.anomaly_mm === null)) {
     return null
   }

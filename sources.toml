@@ -345,7 +345,7 @@ product = "CHIRPS v3 (CHC Infrared Precipitation with Stations)"
 on_site = true
 block = "Precipitation"
 verdict = "automatable"
-update = "weekly"
+update = "daily"
 reviewed = "2026-10-03"
 page = "https://chc.ucsb.edu/data/chirps3"
 variable = "Precipitación"
@@ -731,6 +731,7 @@ auth = "none"
 
 [[source]]
 id = "enfen-textos"
+on_site = true
 institution = "Comisión Multisectorial ENFEN"
 product = "Comunicados Oficiales ENFEN: texto completo"
 block = "Alerts"
@@ -759,6 +760,7 @@ auth = "none"
 
 [[source]]
 id = "senamhi-rios-alerta"
+on_site = true
 institution = "Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)"
 product = "Estaciones hidrológicas de monitoreo y avisos hidrológicos"
 block = "Rivers"
@@ -819,6 +821,7 @@ auth = "none"
 
 [[source]]
 id = "mef-gasto-fen"
+on_site = true
 institution = "Ministerio de Economía y Finanzas (MEF)"
 product = "Gasto en emergencias por el Fenómeno El Niño"
 block = "Money"

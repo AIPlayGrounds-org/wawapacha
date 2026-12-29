@@ -136,14 +136,13 @@ def test_due_command_honours_an_explicit_data_dir(tmp_path, capsys):
     ],
 )
 def test_freshness_tolerance_is_independent_from_due_threshold(
-    update, tolerance, tmp_path
+    update, tolerance, tmp_path, monkeypatch
 ):
     now = datetime(2026, 10, 4, 12, tzinfo=UTC)
-    source_id = next(
-        source_id
-        for source_id in cli.SOURCES
-        if registry.load()[source_id]["update"] == update
-    )
+    sources = registry.load().copy()
+    source_id = "noaa-oisst"
+    sources[source_id] = {**sources[source_id], "update": update}
+    monkeypatch.setattr(registry, "load", lambda: sources)
     for candidate in cli.SOURCES:
         write_published_data(tmp_path / f"{candidate}.json", now.isoformat())
 
@@ -173,13 +172,13 @@ def test_freshness_tsv_prints_one_stale_source_per_line(tmp_path, capsys):
         write_published_data(
             tmp_path / f"{source_id}.json", "2026-10-04T00:00:00+00:00"
         )
-    write_published_data(tmp_path / "chirps.json", "2026-09-19T11:59:59+00:00")
+    write_published_data(tmp_path / "chirps.json", "2026-10-02T07:59:59+00:00")
     argv = ["freshness", "--data-dir", str(tmp_path), "--format", "tsv"]
 
     assert cli.main([*argv, "--as-of", "2026-10-04T12:00:00+00:00"]) == 1
     lines = capsys.readouterr().out.splitlines()
     assert [line.split("\t")[0] for line in lines] == ["chirps"]
-    assert lines[0].split("\t")[1].startswith("last update 2026-09-19")
+    assert lines[0].split("\t")[1].startswith("last update 2026-10-02")
 
     assert cli.main([*argv, "--as-of", "2026-10-04T01:00:00+00:00"]) == 0
     assert capsys.readouterr().out == ""
@@ -232,3 +231,17 @@ def test_snapshot_sources_are_never_due(tmp_path):
     assert "senamhi-estaciones" not in cli.due_source_ids(
         datetime(2030, 1, 1, tzinfo=UTC), tmp_path
     )
+
+
+def test_recent_ingestion_cannot_hide_old_rainfall(tmp_path):
+    path = tmp_path / "chirps.json"
+    path.write_text(
+        json.dumps(
+            {
+                "ingestion_time": "2026-12-29T00:00:00+00:00",
+                "records": [{"end": "2026-12-15"}],
+            }
+        )
+    )
+    issues = cli.freshness_issues(datetime(2026, 12, 29, tzinfo=UTC), tmp_path)
+    assert issues["chirps"] == "last rainfall observation 2026-12-15"

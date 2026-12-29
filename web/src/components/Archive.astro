@@ -1,0 +1,125 @@
+---
+import { BEATS } from '~/story/beats'
+import { loadDataset } from '~/lib/datasets'
+import { formatDay } from '~/lib/format'
+const bulletins = loadDataset('enfen-textos').records.toReversed()
+import { sitePath } from '~/lib/site'
+const archive = BEATS.flatMap(({ id, title, text, evidence }) =>
+  evidence ? [{ id, title, text, ...evidence }] : [],
+)
+---
+
+<section>
+  <h1>Prensa y comunicados</h1>
+  <label>
+    Busca por lugar, año o medio
+    <input type="search" placeholder="Piura, 1983, Latina…" />
+  </label>
+  <p role="status">{archive.length + bulletins.length} piezas</p>
+  <div>
+    {archive.map(({ id, title, text, kind, src, poster, alt, quote, credit, href }) => (
+      <article>
+        {kind === 'clip' ? (
+          <video controls preload="none" src={src} poster={poster} aria-label={alt}></video>
+        ) : (
+          <a href={src}>
+            <img loading="lazy" src={src} alt={alt} />
+          </a>
+        )}
+        <a href={href}>{credit}</a>
+        <h2>
+          <a href={sitePath('/historia/#' + id)}>{title}</a>
+        </h2>
+        <p>{text}</p>
+        <blockquote>«{quote}»</blockquote>
+      </article>
+    ))}
+    {bulletins.map(({ title, url, start }) => (
+      <article>
+        <small>{formatDay(start)}</small>
+        <h2>
+          <a href={url}>{title} ↗</a>
+        </h2>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const search = document.querySelector('input[type=search]') as HTMLInputElement
+  const entries = Array.from(document.querySelectorAll('article'))
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  search.addEventListener('input', () => {
+    const terms = normalize(search.value).trim().split(/\s+/)
+    let count = 0
+    for (const entry of entries) {
+      const text = normalize(entry.textContent ?? '')
+      entry.hidden = !terms.every((term) => text.includes(term))
+      if (!entry.hidden) count++
+      else entry.querySelector('video')?.pause()
+    }
+    document.querySelector('[role=status]')!.textContent = count
+      ? count + (count === 1 ? ' pieza' : ' piezas')
+      : 'Sin resultados. Prueba con otro año o lugar.'
+  })
+</script>
+<style>
+  section {
+    padding: 3rem var(--edge);
+    max-width: 88rem;
+    margin: auto;
+  }
+  h1,
+  h2 {
+    font: 750 var(--size-title)/1.04 var(--sans);
+    letter-spacing: -0.035em;
+    margin: 0 0 1rem;
+  }
+  h2 {
+    font-size: 1.65rem;
+    margin-top: 0.8rem;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 3rem 2rem;
+  }
+  video,
+  img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    object-fit: contain;
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+  label,
+  article > a,
+  [role='status'] {
+    font: 550 1rem var(--sans);
+  }
+  input {
+    display: block;
+    font: inherit;
+    width: min(100%, 32rem);
+    padding: 0.85rem;
+    background: var(--foam);
+    color: inherit;
+    border: 1px solid;
+    margin: 0.5rem 0;
+  }
+  [role='status'] {
+    margin-bottom: 2rem;
+  }
+  blockquote {
+    border-left: 2px solid;
+    padding-left: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+  }
+</style>

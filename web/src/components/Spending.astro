@@ -1,0 +1,96 @@
+---
+import { loadDataset } from '~/lib/datasets'
+import { formatDay } from '~/lib/format'
+const records = loadDataset('mef-gasto-fen').records.filter((row) => row.year === 2026)
+const entities = Map.groupBy(records, (row) => row.entity)
+const money = new Intl.NumberFormat('es-PE', {
+  style: 'currency',
+  currency: 'PEN',
+  maximumFractionDigits: 0,
+})
+const totals = Array.from(entities, ([name, rows]) => ({
+  name,
+  budget: rows.reduce((sum, row) => sum + row.budget, 0),
+  spent: rows.reduce((sum, row) => sum + row.spent, 0),
+})).sort((a, b) => b.budget - a.budget)
+---
+
+{records.length > 0 && (
+  <section>
+    <h2>¿Cuánto se ha gastado en prevención y respuesta?</h2>
+    <p>
+      El archivo del{' '}
+      <a href="https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Emergencias-FEN.csv">
+        MEF de 2026
+      </a>{' '}
+      cubre al Gobierno nacional. Al {formatDay(records[0].as_of)}, registró{' '}
+      <b>{money.format(records.reduce((sum, row) => sum + row.spent, 0))}</b> en obligaciones
+      reconocidas (devengado). Este monto no indica qué obras se terminaron ni dónde.
+    </p>
+    <details>
+      <summary>Ver el presupuesto y el devengado por entidad</summary>
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Entidad</th>
+              <th>Presupuesto</th>
+              <th>Devengado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {totals.map((row) => (
+              <tr>
+                <th>{row.name}</th>
+                <td>{money.format(row.budget)}</td>
+                <td>{money.format(row.spent)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Los montos negativos indican transferencias a otras entidades. Para seguir una medida, cruza
+        el decreto del archivo con su publicación en{' '}
+        <a href="https://elperuano.pe/fenomeno-el-nino/">El Peruano</a>.
+      </p>
+    </details>
+  </section>
+)}
+<style>
+  section {
+    padding: 3rem var(--edge);
+    background: var(--foam);
+  }
+  h2 {
+    font: 750 var(--size-title)/1.05 var(--sans);
+    max-width: 26ch;
+    letter-spacing: -0.035em;
+  }
+  p {
+    max-width: 60ch;
+    margin-block: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    font: 600 1rem var(--sans);
+    padding: 0.75rem 0;
+  }
+  div {
+    overflow-x: auto;
+  }
+  table {
+    font: 1rem var(--sans);
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: right;
+    white-space: nowrap;
+    padding: 0.6rem;
+    border-bottom: 1px solid;
+  }
+  th:first-child {
+    text-align: left;
+  }
+</style>

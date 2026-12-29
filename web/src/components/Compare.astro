@@ -1,0 +1,369 @@
+---
+import { departments } from '~/story/damage'
+import { years } from '~/story/ledger'
+import { formatSeason } from '~/lib/season'
+import { indeciWorkbook } from '~/story/tumbes'
+import { sitePath } from '~/lib/site'
+
+const metrics = [
+  'Mar Niño 1+2 · °C',
+  'Lluvia · mm',
+  'Río Tumbes · m³/s',
+  'Lluvia intensa · reportes',
+  'Lluvia intensa · viviendas afectadas',
+  'Lluvia intensa · viviendas destruidas',
+  'Inundación · reportes',
+  'Inundación · viviendas afectadas',
+  'Inundación · viviendas destruidas',
+]
+---
+
+<section>
+  <h1>Compara dos temporadas</h1>
+  <p>
+    Elige un departamento y sigue los cambios de julio a junio. El mar es el mismo para todo el
+    país. Las lluvias y los reportes son locales.
+  </p>
+  <form id="comparison">
+    <label>
+      Departamento
+      <select name="lugar">
+        {departments.map((name, id) => (
+          <option data-id={id} selected={name === 'TUMBES'}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+    {['desde', 'hasta'].map((name, i) => (
+      <label>
+        Temporada {i + 1}
+        <select name={name}>
+          {years.map((year) => (
+            <option value={year} selected={year === (i ? 2022 : 2016)}>
+              {formatSeason(year)}
+            </option>
+          ))}
+        </select>
+      </label>
+    ))}
+    <label>
+      Indicador
+      <select name="dato">
+        {metrics.map((name, id) => (
+          <option value={id} selected={id === 4}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  </form>
+  <p role="status">Cargando registros…</p>
+  <table hidden>
+    <caption></caption>
+    <thead>
+      <tr>
+        <th>Mes</th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <a id="download" hidden>
+    Descargar todos los indicadores de ambas temporadas (CSV)
+  </a>
+  <h2>El mismo mes en las dos temporadas</h2>
+  <label>
+    Mes
+    <select name="mes" form="comparison">
+      {[
+        'julio',
+        'agosto',
+        'septiembre',
+        'octubre',
+        'noviembre',
+        'diciembre',
+        'enero',
+        'febrero',
+        'marzo',
+        'abril',
+        'mayo',
+        'junio',
+      ].map((month, i) => (
+        <option value={i} selected={i === 8}>
+          {month}
+        </option>
+      ))}
+    </select>
+  </label>
+  <table id="month" hidden>
+    <thead>
+      <tr>
+        <th>Indicador</th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {metrics.map((metric) => (
+        <tr>
+          <th>{metric}</th>
+          <td></td>
+          <td></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <noscript>
+    Activa JavaScript para comparar o consulta{' '}
+    <a href={sitePath('/metodologia/#tumbes')}>la tabla de Tumbes</a>.
+  </noscript>
+  <h2>Cómo leer los datos</h2>
+  <p>
+    Una raya indica que falta el dato. El CSV incluye el número de semanas observadas y los días sin
+    lectura del río. Los máximos corresponden solo a los registros disponibles.
+  </p>
+  <ul>
+    <li>
+      Mar y río. Máxima temperatura semanal de la zona Niño 1+2 (NOAA) y máximo caudal diario en El
+      Tigre (SENAMHI, solo Tumbes). El mes de cada semana corresponde a su fecha inicial.
+    </li>
+    <li>
+      Lluvia. Acumulado mensual del departamento desde 2025, solo con seis intervalos completos
+      (CHIRPS v3, CC BY 4.0).
+    </li>
+    <li>
+      Daños. <a href={indeciWorkbook}>INDECI, 2003 a 2023</a>. Cero significa que la base no
+      registra casos en esa categoría. Una vivienda puede aparecer en varios reportes. La
+      coincidencia con un mar cálido no prueba que El Niño causara los daños.
+    </li>
+  </ul>
+  <a href={sitePath('/metodologia/#tumbes')}>Leer el caso de Tumbes en 2017 y 2023 →</a>
+</section>
+<script>
+  import { sitePath } from '~/lib/site'
+  import { formatMonth } from '~/lib/format'
+  import type { ledger } from '~/story/ledger'
+
+  type Data = ReturnType<typeof ledger>
+  const form = document.querySelector('form')!
+  const [place, first, second, metric] = form.querySelectorAll('select')
+  const month = document.querySelector<HTMLSelectElement>('[name=mes]')!
+  const detail = document.querySelector<HTMLTableElement>('#month')!
+  const controls = [place, first, second, metric, month]
+  const table = document.querySelector('table')!
+  const status = document.querySelector('[role=status]')!
+  const link = document.querySelector<HTMLAnchorElement>('#download')!
+
+  const url = new URL(location.href)
+  const number = new Intl.NumberFormat('es-PE')
+  const selected = (select: HTMLSelectElement) => select.selectedOptions[0]
+  const fields =
+    'departamento,mes,nino_1_2_max_semanal_c,lluvia_mm,el_tigre_max_diario_m3_s,lluvia_reportes,lluvia_afectadas,lluvia_destruidas,inundacion_reportes,inundacion_afectadas,inundacion_destruidas,semanas_mar,dias_sin_caudal'
+
+  let cached: Data
+  let loaded = ''
+  let request = 0
+
+  function render(data: Data) {
+    const pair = [data[first.selectedIndex], data[second.selectedIndex]]
+    renderSeasons(pair)
+    renderMonth(pair)
+    prepareDownload(pair)
+  }
+
+  function renderSeasons(pair: Data) {
+    const column = Number(metric.value)
+    const values = pair.flatMap((rows) => rows.map((row) => row.values[column]))
+    const max = Math.max(1, ...values.map((value) => value ?? 0))
+
+    const body = table.tBodies[0]
+    body.replaceChildren()
+    table.caption!.textContent = selected(metric).text
+    const headings = table.tHead!.rows[0].cells
+    headings[1].textContent = selected(first).text
+    headings[2].textContent = selected(second).text
+
+    for (const [i, row] of pair[0].entries()) {
+      const line = body.insertRow()
+      const heading = document.createElement('th')
+      heading.scope = 'row'
+      heading.textContent = formatMonth(row.month).split(' ')[0]
+      line.append(heading)
+
+      for (const season of pair) {
+        const value = season[i].values[column]
+        const cell = line.insertCell()
+        cell.textContent = value === null ? '—' : number.format(value)
+        cell.style.setProperty('--width', (100 * (value ?? 0)) / max + '%')
+      }
+    }
+
+    table.hidden = false
+    status.textContent = values.every((value) => value === null)
+      ? 'No hay registros para esta selección. Prueba con el mar o cambia de temporada.'
+      : ''
+  }
+
+  function renderMonth(pair: Data) {
+    const chosen = pair.map((rows) => rows[Number(month.value)])
+    chosen.forEach((row, i) => {
+      detail.tHead!.rows[0].cells[i + 1].textContent = formatMonth(row.month)
+      row.values.slice(0, metric.length).forEach((value, index) => {
+        detail.tBodies[0].rows[index].cells[i + 1].textContent =
+          value === null ? '—' : number.format(value)
+      })
+    })
+    detail.hidden = false
+  }
+
+  function prepareDownload(pair: Data) {
+    const csv = [
+      fields,
+      ...pair.flat().map((row) => [place.value, row.month, ...row.values].join(',')),
+    ].join('\r\n')
+
+    if (link.href) URL.revokeObjectURL(link.href)
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    link.download = [place.value, first.value, second.value].join('-') + '.csv'
+    link.hidden = false
+  }
+
+  async function refresh() {
+    const token = ++request
+    const id = selected(place).dataset.id!
+    const river = metric.options[2]
+    river.disabled = place.value !== 'TUMBES'
+    if (river.disabled && metric.value === '2') metric.value = '0'
+
+    for (const select of controls) url.searchParams.set(select.name, select.value)
+    history.replaceState(null, '', url)
+
+    if (loaded !== id) {
+      detail.hidden = true
+      table.hidden = true
+      link.hidden = true
+      status.textContent = 'Cargando registros…'
+
+      try {
+        const response = await fetch(sitePath('/registro/' + id + '.json'))
+        if (!response.ok) throw new Error()
+        const rows = await response.json()
+
+        if (token !== request) return
+        cached = rows
+        loaded = id
+      } catch {
+        if (token === request)
+          status.textContent =
+            'No se pudo cargar la serie. Vuelve a elegir el departamento para reintentar.'
+        return
+      }
+    }
+
+    render(cached)
+  }
+
+  for (const select of controls) {
+    const value = url.searchParams.get(select.name)
+    if (value && Array.from(select.options).some((option) => option.value === value))
+      select.value = value
+  }
+  for (const select of controls) select.addEventListener('change', refresh)
+  void refresh()
+</script>
+<style>
+  section {
+    max-width: 70rem;
+    margin: auto;
+    padding: 3rem var(--edge);
+  }
+  h1,
+  h2 {
+    font: 750 var(--size-title)/1.04 var(--sans);
+    letter-spacing: -0.035em;
+    margin: 0 0 1rem;
+  }
+  h2 {
+    font-size: 2rem;
+    margin-top: 3rem;
+  }
+  p,
+  ul {
+    max-width: 63ch;
+  }
+  li {
+    margin: 0.75rem 0;
+  }
+  form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-block: 2rem;
+  }
+  label {
+    flex: 1;
+    min-width: min(100%, 10rem);
+    font: 600 1rem var(--sans);
+  }
+  label:last-child {
+    flex: 2;
+    min-width: min(100%, 19rem);
+  }
+  select {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.25rem;
+    font: inherit;
+    color: inherit;
+    background: var(--foam);
+    border: 1px solid;
+    margin-top: 0.4rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 1rem var(--sans);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1rem;
+  }
+  caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+  th,
+  table :global(td),
+  table :global(th) {
+    text-align: left;
+    padding: 0.52rem 0.2rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  table :global(td) {
+    width: 38%;
+    background: linear-gradient(to right, var(--sea-deep) var(--width), transparent var(--width))
+      no-repeat left bottom/100% 65%;
+    border-left: 6px solid var(--sea);
+  }
+  table :global(td:last-child) {
+    background-image: linear-gradient(to right, #ebbe93 var(--width), transparent var(--width));
+  }
+  a {
+    font: 600 1rem var(--sans);
+  }
+  #month {
+    margin-top: 1rem;
+  }
+  #month td {
+    width: 24%;
+    background: none;
+  }
+  #month th {
+    overflow-wrap: anywhere;
+  }
+  [name='mes'] {
+    max-width: 16rem;
+  }
+</style>
