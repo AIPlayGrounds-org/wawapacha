@@ -1,7 +1,7 @@
 ---
 import { rainShare, regions, regionsText, regionsTitle, seaBar } from '~/story/regions'
 import { newerCommunique } from '~/story/rivers'
-import { ENFEN_COMMUNIQUES } from '~/lib/site'
+import { ENFEN_COMMUNIQUES, sitePath } from '~/lib/site'
 
 /** The story follows Piura, so its row starts open. */
 const OPEN = 'PE20'
@@ -61,10 +61,11 @@ const percent = (share: number) => `${(share * 100).toFixed(2)}%`
 
             <div data-slot="accordion-panel">
               {sea && <p>{sea.sentence}</p>}
-              {rain && <p>{rain.sentence}</p>}
+              <p>{rain?.sentence ?? 'Faltan datos para completar el periodo de lluvia.'}</p>
               {rivers.map((river) => (
                 <p>{river}</p>
               ))}
+              <a href={sitePath('/compara/?lugar='+encodeURIComponent(name.toUpperCase()))}>Comparar temporadas en {name} →</a>
             </div>
           </details>
         ))

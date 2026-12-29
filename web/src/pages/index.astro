@@ -1,16 +1,24 @@
 ---
-import Credits from '~/components/Credits.astro'
-import Regions from '~/components/Regions.astro'
-import Stage from '~/components/Stage.astro'
 import Page from '~/layouts/Page.astro'
+import Regions from '~/components/Regions.astro'
+import Cover from '~/components/Cover.astro'
+import Gauges from '~/components/Gauges.astro'
+import { BEATS } from '~/story/beats'
+import { sitePath } from '~/lib/site'
+
+const chapters = BEATS.map((beat) => beat.id)
+const story = sitePath('/historia/')
 ---
 
 <Page
-  title="¿Se parece este año a 1983, 1998 o 2017? | WawaPacha"
-  description="Cuatro años de El Niño en una sola línea de mar: qué pasó en 1983, 1998 y 2017, y dónde está el mar hoy."
+  title="WawaPacha | La memoria de El Niño en el Perú"
+  description="Sigue el mar y la lluvia en la costa peruana y compara esta temporada con los registros y las historias de otros años."
   route="/"
 >
-  <Stage />
+  <script define:vars={{ chapters, story }}>
+    if (chapters.includes(location.hash.slice(1))) location.replace(story + location.hash)
+  </script>
+  <Cover />
+  <Gauges />
   <Regions />
-  <Credits />
 </Page>

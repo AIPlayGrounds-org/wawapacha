@@ -1,0 +1,209 @@
+---
+import wall from '~/assets/tv/wall-wide.jpg?url'
+import { loadDataset } from '~/lib/datasets'
+import { formatDay, formatDegrees, formatAnomaly } from '~/lib/format'
+import { sitePath } from '~/lib/site'
+import { latestWeek, seasons, thisSeason, weekOf } from '~/story/seasons'
+
+const [bulletin] = loadDataset('enfen-communique').records
+const previous = seasons.at(-1)!.points.at(-2)
+const weeks = seasons.map(({ season, points }) => ({
+  season,
+  week: weekOf(season, latestWeek.start),
+  line: points
+    .map(({ day, value }) => [40 + day * 1.49, 290 - (value - 18) * 19].join(','))
+    .join(' '),
+}))
+---
+
+<section>
+  <div>
+    <small>La memoria de El Niño en el Perú</small>
+    <h1>
+      ¿Cómo viene
+      <br /> El Niño?
+    </h1>
+    <p>
+      En la semana del {formatDay(latestWeek.start)}, el mar frente a Perú y Ecuador llegó a{' '}
+      <strong>{formatDegrees(latestWeek.sst)} °C</strong>. La diferencia con el promedio de 1991 a
+      2020 fue de {formatAnomaly(latestWeek.sst - latestWeek.normal)} °C.
+    </p>
+    {previous && (
+      <p class="bulletin">
+        Cambio desde el {formatDay(previous.date)} en la zona Niño 1+2:{' '}
+        {formatAnomaly(latestWeek.sst - previous.value)} °C.
+      </p>
+    )}
+    <p class="bulletin">
+      El {formatDay(bulletin.start)}, el ENFEN declaró <a href={bulletin.url}>{bulletin.status}</a>.
+    </p>
+    <a href="#regiones-titulo">Ver mi región ↓</a>
+  </div>
+  <figure>
+    <figcaption>
+      El mar por temporada <span>NOAA · °C</span>
+    </figcaption>
+    <svg
+      viewBox="0 0 600 345"
+      role="img"
+      aria-label="Temperatura semanal del mar de julio a junio en cuatro temporadas"
+    >
+      {[18, 21, 24, 27, 30].map((degree, i) => (
+        <g transform={`translate(0 ${290 - i * 57})`}>
+          <text y="6">{degree}</text>
+          <path d="M40 0H585" stroke="currentColor" opacity=".24" />
+        </g>
+      ))}
+      {['Jul', 'Sep', 'Nov', 'Ene', 'Mar', 'May'].map((name, i) => (
+        <text x={40 + i * 91} y="327">
+          {name}
+        </text>
+      ))}
+      {weeks.map(({ season, line }, i) => (
+        <polyline
+          class={`series s${i}`}
+          points={line}
+          fill="none"
+          stroke="currentColor"
+          stroke-width={season === thisSeason ? 5 : 3}
+        />
+      ))}
+      {weeks.map(({ week }, i) => (
+        <circle
+          class={`s${i}`}
+          cx={40 + week.day * 1.49}
+          cy={290 - (week.value - 18) * 19}
+          r="6"
+          fill="currentColor"
+          stroke="var(--sea)"
+          stroke-width="2"
+        />
+      ))}
+    </svg>
+    <small>En esta misma semana de cada temporada</small>
+    <div class="legend">
+      {weeks.map(({ season, week }, i) => (
+        <span class={`s${i}`} title={formatDay(week.date)}>
+          {season}–{String(season + 1).slice(-2)}
+          <b>{formatDegrees(week.value)}°</b>
+        </span>
+      ))}
+    </div>
+    <a href={sitePath('/compara/')}>Comparar otras temporadas →</a>
+  </figure>
+</section>
+<aside>
+  <img src={wall} alt="" />
+  <div>
+    <small>Documental · 1983, 1998 y 2017</small>
+    <h2>
+      <a href={sitePath('/historia/')}>Los años en que el mar cambió la costa →</a>
+    </h2>
+    <a href={sitePath('/archivo/')}>Explorar el archivo de prensa</a>
+  </div>
+</aside>
+
+<style>
+  section,
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 5vw;
+    padding: clamp(2rem, 5vw, 6rem) var(--edge);
+  }
+  section {
+    max-width: 96rem;
+    margin: auto;
+  }
+  h1,
+  h2 {
+    font: 780 clamp(3rem, 6.6vw, 7rem)/0.96 var(--sans);
+    letter-spacing: -0.055em;
+    margin: 1.25rem 0;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    max-width: 19ch;
+  }
+  h2 a {
+    font: inherit;
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+  p {
+    max-width: 37ch;
+    margin-block: 1.25rem;
+    font-size: clamp(1.15rem, 1.65vw, 1.65rem);
+  }
+  small,
+  figcaption,
+  .legend,
+  .bulletin,
+  a {
+    font: 600 1rem/1.4 var(--sans);
+  }
+  .bulletin {
+    font-weight: 450;
+    max-width: 42ch;
+  }
+  small {
+    font-size: 0.91rem;
+  }
+  figcaption,
+  .legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.3rem;
+  }
+  svg {
+    width: 100%;
+    font: 19px var(--sans);
+    fill: currentColor;
+  }
+  .s0 {
+    color: #205862;
+  }
+  .s1 {
+    color: #534682;
+  }
+  .s2 {
+    color: #72511a;
+  }
+  .s3,
+  strong {
+    color: var(--now);
+  }
+  .legend {
+    margin: 0.65rem 0 1.3rem;
+    font-size: clamp(0.82rem, 1.5vw, 1.1rem);
+  }
+  .legend span {
+    border-top: 3px solid;
+    padding-top: 0.3rem;
+  }
+  b {
+    display: block;
+    font-size: 1.45em;
+  }
+  aside {
+    background: var(--ink);
+    color: var(--foam);
+  }
+  img {
+    width: 100%;
+    display: block;
+  }
+  @media (max-width: 48rem) {
+    section,
+    aside {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    svg {
+      font-size: 23px;
+    }
+  }
+</style>

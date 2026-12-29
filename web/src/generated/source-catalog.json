@@ -181,7 +181,7 @@
       "temporal_resolution": "Por comunicado, cada dos semanas aproximadamente",
       "provider_url": "https://enfen.imarpe.gob.pe/comunicados/",
       "data_url": "https://enfen.imarpe.gob.pe/download-category/comunicados/feed/",
-      "on_site": false
+      "on_site": true
     },
     {
       "id": "senamhi-rios-alerta",
@@ -194,7 +194,7 @@
       "temporal_resolution": "Una lectura por día",
       "provider_url": "https://idesep.senamhi.gob.pe/",
       "data_url": "https://idesep.senamhi.gob.pe/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&typeNames=g_dbphisis:estaciones_monitoreo",
-      "on_site": false,
+      "on_site": true,
       "license": "The service declares no fees and no access constraints."
     },
     {
@@ -222,7 +222,7 @@
       "temporal_resolution": "Acumulado del año fiscal",
       "provider_url": "https://datosabiertos.mef.gob.pe/",
       "data_url": "https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Emergencias-FEN.csv",
-      "on_site": false
+      "on_site": true
     }
   ]
 }

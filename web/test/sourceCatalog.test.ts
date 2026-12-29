@@ -68,9 +68,12 @@ describe('generated source catalog', () => {
     expect(shown.map((source) => source.id).sort()).toEqual([
       'chirps',
       'enfen-communique',
+      'enfen-textos',
+      'mef-gasto-fen',
       'noaa-cpc-nino-weekly',
       'noaa-oisst',
       'senamhi-caudal-tumbes',
+      'senamhi-rios-alerta',
     ])
   })
 

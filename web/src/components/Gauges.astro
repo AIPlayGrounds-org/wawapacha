@@ -1,0 +1,77 @@
+---
+import { loadDataset } from '~/lib/datasets'
+import { formatDay } from '~/lib/format'
+const { records, ingestion_time } = loadDataset('senamhi-rios-alerta')
+const levels = ['normal', 'amarilla', 'naranja', 'roja']
+const measured = records.filter((row) => row.observed_at && row.level !== null)
+const alerts = measured.filter((row) => row.level! > 0).sort((a, b) => b.level! - a.level!)
+const time = new Intl.DateTimeFormat('es-PE', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'America/Lima',
+})
+---
+
+<section>
+  <h2>Los ríos en la costa y el interior</h2>
+  <p>
+    En la consulta del {formatDay(ingestion_time.slice(0, 10))}, {alerts.length} de las{' '}
+    {measured.length} estaciones con lectura figuraban en alerta. Otras{' '}
+    {records.length - measured.length} no tenían lectura.
+  </p>
+  <p>
+    La consulta diaria puede omitir cambios entre lecturas. Revisa los{' '}
+    <a href="https://idesep.senamhi.gob.pe/">avisos oficiales del SENAMHI</a>.
+  </p>
+  {alerts.length > 0 && (
+    <details>
+      <summary>Ver estaciones en alerta y hora de lectura en Perú</summary>
+      <ul>
+        {alerts.map((row) => (
+          <li>
+            <strong>
+              {row.station} · {row.department ?? row.basin}
+            </strong>
+            <span>Alerta {levels[row.level!]}</span>
+            <time datetime={row.observed_at!}>{time.format(new Date(row.observed_at!))}</time>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+</section>
+<style>
+  section {
+    padding: 3rem var(--edge);
+    background: var(--foam);
+  }
+  h2 {
+    font: 750 var(--size-title)/1.05 var(--sans);
+    letter-spacing: -0.035em;
+  }
+  p {
+    max-width: 60ch;
+    margin-top: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    padding: 1rem 0;
+    font: 650 1rem var(--sans);
+  }
+  ul {
+    padding: 0;
+    max-width: 65rem;
+  }
+  li {
+    border-top: 1px solid;
+    padding: 0.8rem 0;
+    display: flex;
+    gap: 0.5rem 2rem;
+    flex-wrap: wrap;
+    font: 1rem var(--sans);
+  }
+  strong {
+    flex: 1;
+    min-width: min(100%, 20rem);
+  }
+</style>

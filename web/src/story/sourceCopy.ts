@@ -6,6 +6,12 @@ interface SourceCopy {
 }
 
 const SOURCE_COPY: Readonly<Record<string, SourceCopy>> = {
+  'enfen-textos': { name: 'Comunicados oficiales', provider: 'Comisión Multisectorial ENFEN' },
+  'senamhi-rios-alerta': { name: 'Niveles de alerta por estación', provider: 'SENAMHI' },
+  'mef-gasto-fen': {
+    name: 'Gasto en emergencias por El Niño',
+    provider: 'Ministerio de Economía y Finanzas',
+  },
   'noaa-cpc-nino-weekly': {
     name: 'Temperatura semanal del mar por región Niño',
     provider: 'Centro de Predicción Climática de NOAA (CPC)',
