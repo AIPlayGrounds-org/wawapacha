@@ -232,6 +232,10 @@ Notes:
   published one, the run downloads nothing, publishes nothing and exits 0.
 - PSL answers HTTP 429 when it is busy. The run then exits 75 and the previous
   JSON stays.
+- During a PSL outage the pipeline reads preliminary SST and the previous year's
+  final SST from the NCEI daily AVHRR archive. It averages the same calendar day
+  across 1991–2020 to reconstruct the baseline. The published source URL
+  identifies the distributor.
 - NCSS returns the cells just outside the box too (one row and one column). The
   pipeline keeps the 180 × 240 cells inside it. Land arrives as `NaN`.
 - Data less than 15 days old is preliminary and can change.

@@ -16,7 +16,7 @@ const SOURCE_COPY: Readonly<Record<string, SourceCopy>> = {
   },
   'noaa-oisst': {
     name: 'Temperatura diaria del mar, OISST 2.1',
-    provider: 'NOAA NCEI, distribuido por NOAA PSL',
+    provider: 'NOAA NCEI',
     license: 'Uso y redistribución libres, sin licencia formal',
   },
   'senamhi-caudal-tumbes': {

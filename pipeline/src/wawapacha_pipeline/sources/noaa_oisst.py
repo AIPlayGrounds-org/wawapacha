@@ -6,10 +6,12 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from xml.etree import ElementTree
 
+import h5py
 import numpy as np
 from scipy.io import netcdf_file
 
@@ -23,7 +25,8 @@ from wawapacha_pipeline.contract import (
 )
 
 # Bump it when the logic changes: it stays in every published JSON.
-VERSION = "0.4.0"
+VERSION = "0.5.0"
+ARCHIVE = "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr"
 
 ID = "noaa-oisst"
 SOURCE = registry.get(ID)
@@ -144,11 +147,80 @@ def download(url: str, timeout: int, **time: str) -> bytes:
         raise download_error(f"Could not download {url}", error) from error
 
 
+def archive_sst(day: date, suffix: str = "") -> np.ndarray:
+    url = f"{ARCHIVE}/{day:%Y%m}/oisst-avhrr-v02r01.{day:%Y%m%d}{suffix}.nc"
+    try:
+        payload = get(url, 30)
+    except OSError as error:
+        raise download_error(f"Could not download {url}", error) from error
+
+    try:
+        with h5py.File(io.BytesIO(payload)) as dataset:
+            time = dataset["time"]
+            expected = (day - date(1978, 1, 1)).days
+            if time.attrs["units"] != b"days since 1978-01-01 12:00:00" or time[
+                :
+            ].tolist() != [expected]:
+                raise ValidationError(f"Unexpected NCEI time for {day}.")
+
+            rows, _ = axis(dataset, "lat", SOUTH, NORTH)
+            columns, _ = axis(dataset, "lon", WEST, EAST)
+            variable = dataset["sst"]
+            if variable.attrs["units"] != b"Celsius" or variable.shape[:2] != (1, 1):
+                raise ValidationError(f"Unexpected NCEI SST for {day}.")
+
+            values = variable[
+                0, 0, rows[0] : rows[-1] + 1, columns[0] : columns[-1] + 1
+            ].astype(float)
+            values[values == variable.attrs["_FillValue"]] = np.nan
+            return (
+                values * variable.attrs["scale_factor"] + variable.attrs["add_offset"]
+            )
+    except (OSError, KeyError, ValueError, IndexError) as error:
+        raise ValidationError(f"Invalid NCEI file for {day}: {error}") from error
+
+
+def archive_records(now: datetime) -> list[dict]:
+    published = published_day()
+    for age in range(1, 4):
+        day = now.date() - timedelta(days=age)
+        if published and day <= published:
+            raise Unchanged(f"NCEI has no day after {published} yet.")
+        try:
+            current = archive_sst(day, "_preliminary")
+            break
+        except (ValidationError, UpstreamError) as error:
+            if getattr(error.__cause__, "code", None) != 404:
+                raise
+    else:
+        raise UpstreamError("No preliminary NCEI file in the last three days.")
+
+    earlier = a_year_before(day)
+    previous = archive_sst(earlier)
+    month, day_of_month = climatology_day(day)
+    dates = [date(year, month, day_of_month) for year in range(1991, 2021)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        normal = np.mean(list(pool.map(archive_sst, dates)), axis=0)
+
+    lat = np.arange(SOUTH + STEP / 2, NORTH, STEP)
+    lon = np.arange(WEST + STEP / 2, EAST, STEP)
+    return [
+        grid_record(when, values, normal, lat, lon)
+        for when, values in ((day, current), (earlier, previous))
+    ]
+
+
 def run(ingestion_time: datetime | None = None) -> tuple[int, Path]:
     """Return the record count and the path of the published JSON."""
     ingestion_time = ingestion_time or datetime.now(UTC)
-    records = parse(*fetch(ingestion_time))
-    return len(records), publish(build(records, ingestion_time))
+    try:
+        dataset = build(parse(*fetch(ingestion_time)), ingestion_time)
+    except UpstreamError as error:
+        if getattr(error.__cause__, "code", None) == 429:
+            raise
+        dataset = build(archive_records(ingestion_time), ingestion_time)
+        dataset["source"].update(institution="NOAA NCEI", url=ARCHIVE)
+    return len(dataset["records"]), publish(dataset)
 
 
 def read_netcdf(data: bytes) -> netcdf_file:
@@ -209,6 +281,12 @@ def anomaly_record(sst: netcdf_file, climatology: netcdf_file) -> dict:
 
     today = cells(sst, len(sst_days) - 1, lat_index, lon_index)
     normal = cells(climatology, 0, lat_index, lon_index)
+    return grid_record(day, today, normal, lat, lon)
+
+
+def grid_record(
+    day: date, today: np.ndarray, normal: np.ndarray, lat: np.ndarray, lon: np.ndarray
+) -> dict:
     anomalies = today - normal
 
     def place(index: tuple[int, int]) -> str:
@@ -257,7 +335,8 @@ def axis(
 
     NCSS adds the cells just outside the box, so the indices pick the exact ones.
     """
-    values = nc.variables[name][:].astype(float)
+    variables = nc if isinstance(nc, h5py.File) else nc.variables
+    values = variables[name][:].astype(float)
     indices = np.flatnonzero((values >= low) & (values <= high))
     chosen = values[indices]
     expected = low + STEP / 2 + np.arange(round((high - low) / STEP)) * STEP
