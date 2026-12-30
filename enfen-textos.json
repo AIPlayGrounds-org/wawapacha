@@ -10,7 +10,7 @@
   "data_type": "official",
   "spatial_resolution": "Costa del Perú",
   "temporal_resolution": "Por comunicado, cada dos semanas aproximadamente",
-  "ingestion_time": "2026-12-29T21:11:08+00:00",
+  "ingestion_time": "2026-12-30T23:52:44+00:00",
   "processing_version": "0.1.0",
   "records": [
     {
@@ -549,6 +549,37 @@
         "Comisión Multisectorial encargada",
         "del Estudio Nacional del Fenómeno El Niño",
         "The post Comunicado Oficial Enfen N° 22-2026 appeared first on ENFEN."
+      ]
+    },
+    {
+      "start": "2026-12-30",
+      "number": 23,
+      "year": 2026,
+      "title": "Comunicado Oficial Enfen N° 23-2026",
+      "url": "https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-23-2026/",
+      "paragraphs": [
+        "COMUNICADO OFICIAL ENFEN N°23-2026",
+        "30 diciembre 2026",
+        "Alerta de El Niño Costero",
+        "EL NIÑO COSTERO CONTINÚA SUPERANDO RÉCORDS DE TEMPERATURA DEL MAR",
+        "FRENTE A LA COSTA PERUANA",
+        "El calentamiento del mar frente a la costa peruana sigue superando los registros históricos. Se prevé que El Niño Costero (región Niño 1+2) alcance durante el verano una intensidad superior a la de otros eventos extraordinarios. Por ahora, se espera que partir de abril su magnitud varíe de extraordinaria a fuerte, finalizando el evento entre julio y agosto de 2027.",
+        "Por otro lado, El Niño en el Pacífico central (región Niño 3.4) mantendría una magnitud muy fuerte hasta enero de 2027, disminuyendo a fuerte en febrero. Posteriormente, se iniciaría una transición hacia condiciones neutras en mayo y, luego, hacia condiciones frías entre junio y julio.",
+        "Ante estos escenarios de calentamiento anómalo del mar, se prevé lo siguiente:",
+        "Para el verano de 2027, lluvias muy superiores a lo normal en gran parte de la vertiente occidental, con episodios de fuerte intensidad, así como nuevos récords próximos a los 300 mm en la costa norte. Por el contrario, en la sierra suroriental, incluida la región del lago Titicaca, se esperan lluvias entre normales e inferiores, con episodios lluviosos de corta duración. A inicios de otoño de 2027, se esperan excesos de lluvia principalmente en la costa norte, aunque con una tendencia decreciente propia de la estacionalidad.",
+        "Los caudales de los ríos de la costa norte, desde Tumbes hasta Lambayeque, continuarían con valores muy sobre lo normal en febrero y marzo. Asimismo, en los ríos de la costa centro y sur se esperan caudales sobre lo normal, con episodios de caudales máximos durante febrero y marzo, principalmente en los ríos Rímac y Chillón. Por otro lado, en la vertiente del Titicaca, y la Amazonía centro y sur (ríos Huallaga, Apurímac y Vilcanota) se prevén caudales por debajo de lo normal.",
+        "Temperaturas del aire muy superiores y nuevos récords durante el verano de 2027, principalmente en la costa peruana. En la costa norte podrían presentar temperaturas próximas a los 40°C durante el día.",
+        "Los embalses de la costa norte continuarían incrementando sus volúmenes de almacenamiento, especialmente los reservorios San Lorenzo y Tinajones. En contraste, los embalses Ccaracocha, Choclococha y Paucarani muestran una tendencia descendente; de no presentarse precipitaciones significativas en la sierra central y sur, estos sistemas tendrían dificultades para recuperar sus niveles de almacenamiento durante la presente temporada de lluvias.",
+        "La anchoveta se mantendría en una profundidad mayor a lo habitual, afectando la distribución, alimentación y condición somática de sus principales depredadores, principalmente aves guaneras y mamíferos marinos. Continuaría la disponibilidad de recursos oceánicos como perico, melva, atunes y picudos, a lo largo de la costa. También se mantendría la presencia de samasa y machete de hebra frente a todo el litoral; así como navajuela y cabrilla en el norte, pulpo en el norte y centro; y lisa en el sur.",
+        "El nivel del mar continuaría sobre el nivel medio, principalmente en el norte y centro. Durante enero continuarían los oleajes anómalos del norte y, ocasionalmente, del suroeste. Frente a los altos niveles del mar, junto con la ocurrencia de estos oleajes, se eleva el riesgo de inundación y erosión en playas de suave pendiente.",
+        "Se exhorta a las autoridades y a la población a mantenerse informadas a través de los Avisos Especiales de Oleajes publicados por la Dirección de Hidrografía y Navegación de la Marina de Guerra del Perú.",
+        "Se mantiene la recomendación hacia la población que vive en zonas expuestas a lluvias intensas y peligros asociados reforzar la protección de sus viviendas y mantenerse informada a través de los canales oficiales. Asimismo, prestar atención a los avisos, alertas, alarmas y recomendaciones, difundidas a través del Sistema de Mensajería de Alerta Temprana de Emergencias (SISMATE).",
+        "A los tomadores de decisiones se exhorta considerar los estudios de escenarios de riesgo actualizados, elaborados en base a los avisos meteorológicos y pronósticos estacionales para la reducción de riesgo de desastres y la preparación ante peligros inminentes; así también estudios e investigaciones relacionados a peligros originados por fenómenos naturales. Se insta a las autoridades y a la ciudadanía consultar los canales oficiales del ENFEN y de sus entidades técnico científicas adscritas.",
+        "Se pone a disposición de los tres niveles de gobierno el uso del Visor INDECI como herramienta de soporte técnico para la gestión de emergencias.",
+        "Esta Comisión mantiene el monitoreo continuo de las condiciones oceánicas, atmosféricas, hidrológicas y biológicas-pesqueras para actualizar sus perspectivas. El próximo Comunicado Oficial se emitirá el viernes 15 de enero de 2027.",
+        "Comisión Multisectorial encargada",
+        "del Estudio Nacional del Fenómeno El Niño",
+        "The post Comunicado Oficial Enfen N° 23-2026 appeared first on ENFEN."
       ]
     }
   ]
