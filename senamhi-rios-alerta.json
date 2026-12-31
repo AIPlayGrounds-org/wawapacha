@@ -10,12 +10,12 @@
   "data_type": "official",
   "spatial_resolution": "Punto de estación",
   "temporal_resolution": "Una lectura por día",
-  "ingestion_time": "2026-12-30T23:52:47+00:00",
+  "ingestion_time": "2026-12-31T20:59:21+00:00",
   "processing_version": "0.1.0",
   "records": [
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "105136",
       "station": "SAUZAL",
       "basin": "Cuenca Chamaya",
@@ -26,8 +26,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T19:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "106138",
       "station": "PUCHACA",
       "basin": "Cuenca Motupe",
@@ -38,8 +38,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T22:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "110139",
       "station": "PICOY",
       "basin": "Cuenca Huaura",
@@ -50,8 +50,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T15:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T15:00:00+00:00",
       "code": "113251",
       "station": "PUENTE INAMBARI",
       "basin": "Cuenca Inambari",
@@ -62,20 +62,29 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "114118",
       "station": "SALCCA",
       "basin": "Cuenca Urubamba",
       "department": "CUSCO",
       "lat": -14.16991,
       "lon": -71.23186,
-      "level": 0,
-      "warnings": []
+      "level": 1,
+      "warnings": [
+        {
+          "number": 2082,
+          "issued_at": "2026-12-31T08:00:00+00:00",
+          "level": 1,
+          "title": "INCREMENTO DEL NIVEL DEL RÍO SALCCA - ESTACIÓN SALCCA",
+          "danger": "Probables condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "115151",
       "station": "CUYAU",
       "basin": "Cuenca Ocoña",
@@ -86,8 +95,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T17:00:00+00:00",
       "code": "117059",
       "station": "ANCOAQUE",
       "basin": "Cuenca Mauri",
@@ -98,7 +107,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-28T23:00:00+00:00",
       "code": "117060",
       "station": "CHUAPALCA ALTERNATIVA ALTA",
@@ -110,8 +119,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-28T04:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "202801",
       "station": "PARIACANCHA",
       "basin": "Cuenca Chillón",
@@ -122,8 +131,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "203501",
       "station": "CONTA",
       "basin": "Cuenca San Juan",
@@ -134,8 +143,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "204504",
       "station": "OCOÑA",
       "basin": "Cuenca Ocoña",
@@ -146,8 +155,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "204617",
       "station": "HUATIAPA",
       "basin": "Cuenca Camaná",
@@ -158,8 +167,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T15:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T15:00:00+00:00",
       "code": "204621",
       "station": "HACIENDA PAMPATA",
       "basin": "Cuenca Camaná",
@@ -170,7 +179,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "204804",
       "station": "TUMILACA",
@@ -182,8 +191,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "204905",
       "station": "LA PASCANA",
       "basin": "Cuenca Tambo",
@@ -194,8 +203,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "210003",
       "station": "HUANCASAYA",
       "basin": "Cuenca Suches",
@@ -206,8 +215,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "210006",
       "station": "SHANAO",
       "basin": "Cuenca Mayo",
@@ -218,8 +227,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T15:00:00+00:00",
       "code": "210103",
       "station": "PUENTE AYAVIRI",
       "basin": "Cuenca Pucará",
@@ -230,8 +239,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T19:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "210201",
       "station": "PUENTE HUANCANÉ",
       "basin": "Cuenca Huancané",
@@ -242,8 +251,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "210405",
       "station": "LAMPA",
       "basin": "Cuenca Coata",
@@ -254,8 +263,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "210406",
       "station": "PUENTE ISLA CABANILLAS",
       "basin": "Cuenca Coata",
@@ -266,8 +275,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "210407",
       "station": "PTE. COATA-UNOCOLLA",
       "basin": "Cuenca Coata",
@@ -278,8 +287,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "210502",
       "station": "PUENTE YOHOROCO-CALLACAME",
       "basin": "Cuenca Callaccame",
@@ -290,8 +299,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "210503",
       "station": "PUENTE EGUIGUREN",
       "basin": "Cuenca Piura",
@@ -299,11 +308,20 @@
       "lat": -5.18792,
       "lon": -80.625,
       "level": 2,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2064,
+          "issued_at": "2026-12-30T17:00:00+00:00",
+          "level": 2,
+          "title": "SITUACIÓN ACTUAL DEL CAUDAL DEL RÍO PIURA - ESTACIÓN PUENTE EGUIGUREN",
+          "danger": "Probables condiciones de riesgo para actividades en el río y zonas aledañas con posible erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "210803",
       "station": "PUENTE LUTIS",
       "basin": "Cuenca Motupe",
@@ -314,8 +332,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "211001",
       "station": "SALINAR",
       "basin": "Cuenca Chicama",
@@ -326,8 +344,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "211404",
       "station": "SAN PEDRO",
       "basin": "Cuenca Santa",
@@ -338,8 +356,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "211408",
       "station": "CONDORCERRO",
       "basin": "Cuenca Santa",
@@ -350,7 +368,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "211705",
       "station": "VILACOTA",
@@ -362,8 +380,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "212600",
       "station": "HUAYABAMBA",
       "basin": "Cuenca Huayabamba",
@@ -374,8 +392,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "212605",
       "station": "SAN MATEO",
       "basin": "Cuenca Rímac",
@@ -386,8 +404,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "212607",
       "station": "PUENTE HUACHIPA",
       "basin": "Cuenca Rímac",
@@ -398,8 +416,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "212700",
       "station": "ANTAPUCRO",
       "basin": "Cuenca Lurín",
@@ -410,8 +428,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "212900",
       "station": "LA CAPILLA",
       "basin": "Cuenca Mala",
@@ -422,8 +440,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T23:00:00+00:00",
       "code": "213403",
       "station": "LETRAYOC",
       "basin": "Cuenca Pisco",
@@ -434,8 +452,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "213504",
       "station": "EL TAMBO HUAMANI",
       "basin": "Cuenca Ica",
@@ -446,8 +464,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "213506",
       "station": "LOS MOLINOS",
       "basin": "Cuenca Ica",
@@ -458,8 +476,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "213600",
       "station": "LLAUTA",
       "basin": "Cuenca Grande",
@@ -470,8 +488,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T15:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "214600",
       "station": "PUENTE LA LECHE",
       "basin": "Cuenca Motupe",
@@ -482,7 +500,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "214700",
       "station": "OTORA",
@@ -494,7 +512,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "215000",
       "station": "CANAL UCHUSUMA",
@@ -506,8 +524,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T19:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220105",
       "station": "SAN REGIS",
       "basin": "Intercuenca Bajo Marañón",
@@ -518,8 +536,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "220107",
       "station": "BORJA",
       "basin": "Intercuenca 49877",
@@ -530,8 +548,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220201",
       "station": "PUENTE CRISNEJAS",
       "basin": "Cuenca Crisnejas",
@@ -542,8 +560,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220205",
       "station": "JESÚS TÚNEL",
       "basin": "Cuenca Crisnejas",
@@ -554,8 +572,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220206",
       "station": "NAMORA BOCATOMA",
       "basin": "Cuenca Crisnejas",
@@ -566,8 +584,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220213",
       "station": "MASHCÓN",
       "basin": "Cuenca Crisnejas",
@@ -578,7 +596,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "220405",
       "station": "CACAO",
@@ -590,8 +608,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "220611",
       "station": "CHOTANO LAJAS",
       "basin": "Cuenca Chamaya",
@@ -602,8 +620,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "221106",
       "station": "LLAUCANO CORELLAMA",
       "basin": "Intercuenca Alto Marañón IV",
@@ -614,8 +632,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "221110",
       "station": "MAYGASBAMBA",
       "basin": "Intercuenca Alto Marañón IV",
@@ -626,8 +644,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "221309",
       "station": "SAN RAFAEL",
       "basin": "Intercuenca Alto Huallaga",
@@ -638,8 +656,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "221402",
       "station": "NAUTA",
       "basin": "Intercuenca Bajo Marañón",
@@ -650,8 +668,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "221501",
       "station": "LOS NARANJOS",
       "basin": "Cuenca Utcubamba",
@@ -662,8 +680,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "221801",
       "station": "CUMBAZA",
       "basin": "Cuenca Mayo",
@@ -674,7 +692,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T19:00:00+00:00",
       "code": "221804",
       "station": "BIAVO",
@@ -686,8 +704,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T15:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "221811",
       "station": "PUENTE HIGUERAS",
       "basin": "Intercuenca Alto Huallaga",
@@ -698,8 +716,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "230002",
       "station": "TARUCA",
       "basin": "Intercuenca Alto Huallaga",
@@ -710,7 +728,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "230003",
       "station": "CHINCHAVITO",
@@ -722,7 +740,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-28T11:00:00+00:00",
       "code": "230602",
       "station": "YURIMAGUAS DHN",
@@ -734,8 +752,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-18T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "230603",
       "station": "LAGUNAS",
       "basin": "Intercuenca Bajo Huallga",
@@ -746,8 +764,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "230712",
       "station": "HUALLPOCA",
       "basin": "Cuenca Grande",
@@ -758,8 +776,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T19:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "230715",
       "station": "PICOTA",
       "basin": "Intercuenca Medio Huallaga",
@@ -770,8 +788,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "230717",
       "station": "HUERTAS ",
       "basin": "Intercuenca Alto Huallaga",
@@ -782,7 +800,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-29T11:00:00+00:00",
       "code": "230801",
       "station": "PALLANGA",
@@ -794,7 +812,7 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-30T11:00:00+00:00",
       "code": "230803",
       "station": "RUMICHACA",
@@ -806,8 +824,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T19:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "231101",
       "station": "PUERTO INCA",
       "basin": "Cuenca Pachitea",
@@ -815,11 +833,20 @@
       "lat": -9.384,
       "lon": -74.968,
       "level": 3,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2028,
+          "issued_at": "2026-12-28T19:00:00+00:00",
+          "level": 3,
+          "title": "INCREMENTO DEL NIVEL DEL RÍO PACHITEA - ESTACIÓN PUERTO INCA",
+          "danger": "Probable desborde del río. Posible inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "231201",
       "station": "PTE. AGUAYTÍA",
       "basin": "Cuenca Aguaytía",
@@ -830,8 +857,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "240001",
       "station": "SANTA MARÍA DE NANAY",
       "basin": "Cuenca Nanay",
@@ -839,11 +866,20 @@
       "lat": -3.8891,
       "lon": -73.6961,
       "level": 1,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 1951,
+          "issued_at": "2026-12-23T11:00:00+00:00",
+          "level": 1,
+          "title": "SITUACION ACTUALDEL NIVEL DEL RÍO NANAY - ESTACIÓN SANTA MARÍA DE NANAY",
+          "danger": "Previsión de condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "240005",
       "station": "PUERTO ALEGRIA",
       "basin": "Intercuenca 4977",
@@ -854,8 +890,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "240111",
       "station": "BELLAVISTA",
       "basin": "Cuenca Napo",
@@ -866,8 +902,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T12:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T12:00:00+00:00",
       "code": "240504",
       "station": "LPO PUCALLPA",
       "basin": "Intercuenca 49917",
@@ -878,8 +914,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "250101",
       "station": "REQUENA",
       "basin": "Intercuenca 49911",
@@ -887,11 +923,20 @@
       "lat": -5.029403,
       "lon": -73.830361,
       "level": 1,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 1955,
+          "issued_at": "2026-12-24T11:00:00+00:00",
+          "level": 1,
+          "title": "INCREMENTO DEL NIVEL DEL RÍO UCAYALI - ESTACIÓN REQUENA",
+          "danger": "Previsión de condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "250103",
       "station": "SAN ALEJANDRO",
       "basin": "Cuenca Aguaytía",
@@ -902,8 +947,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "250405",
       "station": "PAUCARTAMBO",
       "basin": "Cuenca Urubamba",
@@ -911,23 +956,41 @@
       "lat": -13.3177,
       "lon": -71.5974,
       "level": 2,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2089,
+          "issued_at": "2026-12-31T19:00:00+00:00",
+          "level": 2,
+          "title": "SITUACIÓN ACTUAL DEL CAUDAL DEL RÍO MAPACHO - ESTACIÓN PAUCARTAMBO",
+          "danger": "Probables condiciones de riesgo para actividades en el río y zonas aledañas con posible erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "250501",
       "station": "RIO TULUMAYO",
       "basin": "Cuenca Perené",
       "department": "JUNIN",
       "lat": -11.2091222,
       "lon": -75.33480833,
-      "level": 0,
-      "warnings": []
+      "level": 1,
+      "warnings": [
+        {
+          "number": 2088,
+          "issued_at": "2026-12-31T19:00:00+00:00",
+          "level": 1,
+          "title": "INCREMENTO DEL CAUDAL DEL RÍO TULUMAYO - ESTACIÓN RIO TULUMAYO",
+          "danger": "Probables condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "250502",
       "station": "PUENTE CHIRANI",
       "basin": "Cuenca Perené",
@@ -935,11 +998,20 @@
       "lat": -10.86167,
       "lon": -75.00632,
       "level": 2,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2084,
+          "issued_at": "2026-12-31T11:00:00+00:00",
+          "level": 2,
+          "title": "SITUACIÓN ACTUAL DEL CAUDAL DEL RÍO PERENE - ESTACIÓN PUENTE CHIRANI",
+          "danger": "Probables condiciones de riesgo para actividades en el río y zonas aledañas con posible erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "250900",
       "station": "PUENTE PAMPAS",
       "basin": "Cuenca Pampas",
@@ -950,19 +1022,28 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "251102",
       "station": "CONTAMANA",
       "basin": "Intercuenca 49915",
       "department": "LORETO",
       "lat": -7.3522,
       "lon": -75.0008,
-      "level": 0,
-      "warnings": []
+      "level": 1,
+      "warnings": [
+        {
+          "number": 2087,
+          "issued_at": "2026-12-31T11:00:00+00:00",
+          "level": 1,
+          "title": "INCREMENTO DEL NIVEL DEL RÍO UCAYALI - ESTACIÓN CONTAMANA",
+          "danger": "Previsión de condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
+      "start": "2026-12-31",
       "observed_at": "2026-12-24T13:00:00+00:00",
       "code": "251105",
       "station": "LAGARTO IRD",
@@ -974,8 +1055,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "260501",
       "station": "LIMBANI",
       "basin": "Cuenca Inambari",
@@ -986,8 +1067,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "270202",
       "station": "PTE. AZÁNGARO",
       "basin": "Cuenca Azángaro",
@@ -998,8 +1079,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "270300",
       "station": "RIO VERDE",
       "basin": "Cuenca Coata",
@@ -1010,8 +1091,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T15:00:00+00:00",
       "code": "270503",
       "station": "PUENTE ZAPATILLA",
       "basin": "Intercuenca 0157",
@@ -1022,8 +1103,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "270700",
       "station": "PUENTE DESAGUADERO",
       "basin": "Lago Titicaca",
@@ -1034,8 +1115,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472147C4",
       "station": "CHARCANI",
       "basin": "Cuenca Quilca - Vitor - Chili",
@@ -1046,8 +1127,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472191AC",
       "station": "SOCSI",
       "basin": "Cuenca Cañete",
@@ -1058,8 +1139,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "4722E032",
       "station": "PUENTE DEL DIABLO",
       "basin": "Cuenca Quilca - Vitor - Chili",
@@ -1070,8 +1151,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "4724966C",
       "station": "SAYÁN",
       "basin": "Cuenca Huaura",
@@ -1082,20 +1163,29 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "4724A3F6",
       "station": "EL TIGRE",
       "basin": "Cuenca Tumbes",
       "department": "TUMBES",
       "lat": -3.7688,
       "lon": -80.4568,
-      "level": 0,
-      "warnings": []
+      "level": 3,
+      "warnings": [
+        {
+          "number": 2081,
+          "issued_at": "2026-12-31T07:00:00+00:00",
+          "level": 3,
+          "title": "SITUACIÓN ACTUAL DEL CAUDAL DEL RÍO TUMBES - ESTACIÓN EL TIGRE",
+          "danger": "Se espera desborde del río. Probable inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "4724D566",
       "station": "CIRATO",
       "basin": "Cuenca Chancay-Lambayeque",
@@ -1106,8 +1196,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472501F4",
       "station": "BALSAS",
       "basin": "Intercuenca Alto Marañón IV",
@@ -1118,8 +1208,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47251282",
       "station": "PUENTE RAMIS",
       "basin": "Intercuenca Ramis",
@@ -1130,8 +1220,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T11:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "47252718",
       "station": "ENAPU PERÚ",
       "basin": "Cuenca Itaya",
@@ -1142,8 +1232,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47256412",
       "station": "MUELLE ENAFER",
       "basin": "Intercuenca 0173",
@@ -1154,8 +1244,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47265686",
       "station": "SIBAYO",
       "basin": "Cuenca Camaná",
@@ -1166,20 +1256,20 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T11:00:00+00:00",
       "code": "4726E508",
       "station": "YÓNAN GORE",
       "basin": "Cuenca Jequetepeque",
       "department": "CAJAMARCA",
       "lat": -7.25592,
       "lon": -79.09909,
-      "level": 1,
+      "level": 0,
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47270400",
       "station": "TINGO MARÍA",
       "basin": "Intercuenca Alto Huallaga",
@@ -1187,11 +1277,20 @@
       "lat": -9.29601,
       "lon": -76.00207,
       "level": 1,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2090,
+          "issued_at": "2026-12-31T19:00:00+00:00",
+          "level": 1,
+          "title": "SITUACIÓN ACTUAL DEL NIVEL DEL RÍO HUALLAGA - ESTACIÓN TINGO MARÍA",
+          "danger": "Probables condiciones que podrían afectar las actividades en el río y zonas aledañas.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "4727470A",
       "station": "PTE. CHILETE",
       "basin": "Cuenca Jequetepeque",
@@ -1202,8 +1301,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47278214",
       "station": "CHOSICA",
       "basin": "Cuenca Rímac",
@@ -1214,8 +1313,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47284198",
       "station": "CHALLACA",
       "basin": "Cuenca Ica",
@@ -1226,8 +1325,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472935F2",
       "station": "INTIHUATANA KM105",
       "basin": "Cuenca Urubamba",
@@ -1238,8 +1337,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472A571A",
       "station": "HUALLAPE",
       "basin": "Cuenca Chinchipe",
@@ -1250,8 +1349,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472A6280",
       "station": "PISAC",
       "basin": "Cuenca Urubamba",
@@ -1262,8 +1361,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472A9204",
       "station": "CHILCA",
       "basin": "Cuenca Urubamba",
@@ -1274,8 +1373,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472AE494",
       "station": "SANTA ROSA CHAPIMARCA",
       "basin": "Intercuenca Alto Apurímac",
@@ -1286,8 +1385,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472B607A",
       "station": "CORRAL QUEMADO",
       "basin": "Intercuenca Alto Marañón III",
@@ -1298,8 +1397,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "472C44A2",
       "station": "PUENTE CUNYAC",
       "basin": "Intercuenca Alto Apurímac",
@@ -1310,8 +1409,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472D1624",
       "station": "PUENTE PÉREZ",
       "basin": "Intercuenca Alto Huallaga",
@@ -1322,8 +1421,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472DA5AA",
       "station": "PTE. BELLA",
       "basin": "Intercuenca Alto Huallaga",
@@ -1334,8 +1433,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472E112A",
       "station": "PTE. CARRETERA ILAVE",
       "basin": "Cuenca Ilave",
@@ -1346,8 +1445,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472E5220",
       "station": "PUENTE PALMIRA",
       "basin": "Cuenca Chicama",
@@ -1358,8 +1457,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472ED434",
       "station": "SUMBAY",
       "basin": "Cuenca Quilca - Vitor - Chili",
@@ -1370,8 +1469,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "472EE1AE",
       "station": "TINGO GRANDE",
       "basin": "Cuenca Quilca - Vitor - Chili",
@@ -1382,20 +1481,29 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "47E01126",
       "station": "CABO INGA",
       "basin": "Cuenca Tumbes",
       "department": "TUMBES",
       "lat": -3.9786,
       "lon": -80.39925,
-      "level": 1,
-      "warnings": []
+      "level": 3,
+      "warnings": [
+        {
+          "number": 2086,
+          "issued_at": "2026-12-31T11:00:00+00:00",
+          "level": 3,
+          "title": "INCREMENTO DEL CAUDAL DEL RÍO TUMBES - ESTACIÓN CABO INGA",
+          "danger": "Probable desborde del río. Posible inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0415A",
       "station": "PUENTE ÑACARA",
       "basin": "Cuenca Piura",
@@ -1406,8 +1514,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0522C",
       "station": "TAMBOGRANDE",
       "basin": "Cuenca Piura",
@@ -1415,11 +1523,20 @@
       "lat": -4.9369,
       "lon": -80.3437,
       "level": 3,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2031,
+          "issued_at": "2026-12-28T22:00:00+00:00",
+          "level": 3,
+          "title": "INCREMENTO DEL CAUDAL DEL RÍO PIURA - ESTACIÓN TAMBOGRANDE",
+          "danger": "Probable desborde del río. Posible inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E067B6",
       "station": "SALITRAL",
       "basin": "Cuenca Piura",
@@ -1430,8 +1547,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E074C0",
       "station": "HACIENDA BARRIOS",
       "basin": "Cuenca Piura",
@@ -1442,20 +1559,29 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E08444",
       "station": "SAN PEDRO",
       "basin": "Cuenca Piura",
       "department": "PIURA",
       "lat": -5.07954,
       "lon": -80.0162,
-      "level": 0,
-      "warnings": []
+      "level": 3,
+      "warnings": [
+        {
+          "number": 2091,
+          "issued_at": "2026-12-31T20:00:00+00:00",
+          "level": 3,
+          "title": "INCREMENTO DEL CAUDAL DEL RÍO CHARANAL - ESTACIÓN SAN PEDRO",
+          "danger": "Probable desborde del río. Posible inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E09732",
       "station": "LA ARDILLA",
       "basin": "Cuenca Chira",
@@ -1466,8 +1592,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0A2A8",
       "station": "EL TAMBO",
       "basin": "Cuenca Chicama",
@@ -1478,8 +1604,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0B1DE",
       "station": "PTE. SIMÓN RODRÍGUEZ",
       "basin": "Cuenca Chira",
@@ -1487,11 +1613,20 @@
       "lat": -4.8801,
       "lon": -81.0216,
       "level": 3,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2025,
+          "issued_at": "2026-12-28T17:00:00+00:00",
+          "level": 3,
+          "title": "SITUACION ACTUAL  DEL CAUDAL DEL RÍO CHIRA - ESTACIÓN PTE. SIMÓN RODRÍGUEZ",
+          "danger": "Probable desborde del río. Posible inundación en zonas pobladas y agrícolas más bajas, erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0C74E",
       "station": "PTE. INT. MACARA",
       "basin": "Cuenca Chira",
@@ -1502,8 +1637,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0D438",
       "station": "ALAMOR",
       "basin": "Cuenca Chira",
@@ -1514,8 +1649,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E0F2D4",
       "station": "LAGARTERA",
       "basin": "Cuenca Chira",
@@ -1526,8 +1661,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E13530",
       "station": "CERRO BLANCO",
       "basin": "Intercuenca 13155",
@@ -1538,8 +1673,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E143A0",
       "station": "CAPLINA",
       "basin": "Cuenca Caplina",
@@ -1550,8 +1685,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E150D6",
       "station": "PUENTE TALAPALCA",
       "basin": "Cuenca Sama",
@@ -1562,8 +1697,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E1654C",
       "station": "CORANCHAY",
       "basin": "Cuenca Locumba",
@@ -1574,8 +1709,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E1763A",
       "station": "TÚNEL KOVIRE",
       "basin": "Cuenca Sama",
@@ -1586,8 +1721,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E186BE",
       "station": "PUENTE VIEJO",
       "basin": "Cuenca Locumba",
@@ -1598,8 +1733,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E195C8",
       "station": "CHALLATA",
       "basin": "Cuenca Caplina",
@@ -1610,8 +1745,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T19:00:00+00:00",
       "code": "47E1C5B4",
       "station": "CAÑAD",
       "basin": "Cuenca Chancay-Lambayeque",
@@ -1622,8 +1757,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E1F02E",
       "station": "TÚNEL CHOTANO",
       "basin": "Cuenca Chamaya",
@@ -1634,8 +1769,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E214D2",
       "station": "SANTO DOMINGO",
       "basin": "Cuenca Chancay - Huaral",
@@ -1646,8 +1781,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E22148",
       "station": "PUENTE CALLANTAMA",
       "basin": "Cuenca Chancay - Huaral",
@@ -1658,8 +1793,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E26242",
       "station": "BOYADERO",
       "basin": "Cuenca Quilca - Vitor - Chili",
@@ -1670,8 +1805,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E2E456",
       "station": "PUENTE TOCACHE",
       "basin": "Intercuenca Alto Huallaga",
@@ -1679,11 +1814,20 @@
       "lat": -8.18475,
       "lon": -76.50789,
       "level": 2,
-      "warnings": []
+      "warnings": [
+        {
+          "number": 2067,
+          "issued_at": "2026-12-30T20:00:00+00:00",
+          "level": 2,
+          "title": "INCREMENTO DEL NIVEL DEL RÍO HUALLAGA - ESTACIÓN PUENTE TOCACHE",
+          "danger": "Probables condiciones de riesgo para actividades en el río y zonas aledañas con posible erosión de márgenes y afectación en infraestructura dentro del ámbito directo o cercano al río.",
+          "advice": "Se recomienda a la población tomar las precauciones correspondientes y evitar realizar actividades cercanas al río."
+        }
+      ]
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E9177A",
       "station": "EL CIRUELO",
       "basin": "Cuenca Chira",
@@ -1694,8 +1838,8 @@
       "warnings": []
     },
     {
-      "start": "2026-12-30",
-      "observed_at": "2026-12-30T23:00:00+00:00",
+      "start": "2026-12-31",
+      "observed_at": "2026-12-31T20:00:00+00:00",
       "code": "47E9F488",
       "station": "OBRAJILLO",
       "basin": "Cuenca Chillón",
