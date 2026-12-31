@@ -18,22 +18,21 @@
     "types": "bun scripts/generate-types.ts"
   },
   "dependencies": {
-    "@fontsource-variable/inter-tight": "^6.0.0",
-    "@fontsource-variable/source-serif-4": "^6.0.0",
-    "@risinghq/ui": "0.0.31",
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "ajv": "^8.20.0",
-    "astro": "^7.5.3"
+    "@fontsource-variable/inter-tight": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "6.0.0",
+    "@risinghq/ui": "0.0.63",
+    "ajv": "^8.21.0",
+    "astro": "^7.5.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "json-schema-to-typescript": "^16.0.0",
-    "oxfmt": "0.71.0",
-    "oxlint": "^1.86.0",
-    "smol-toml": "^1.9.0",
+    "oxfmt": "0.85.0",
+    "oxlint": "^1.100.0",
+    "smol-toml": "^1.9.1",
     "typescript": "^5.9.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }

@@ -12,7 +12,10 @@ import { sourceCopy } from '~/story/sourceCopy'
 const shown = validateSourceCatalog(sourceCatalog).sources.filter((source) => source.on_site)
 const sources = buildSourceCatalog(
   shown,
-  shown.map(({ id }) => id).filter(isDatasetId).map(loadDataset),
+  shown
+    .map(({ id }) => id)
+    .filter(isDatasetId)
+    .map(loadDataset),
 )
 
 type Fact = readonly [name: string, value: string | null | undefined]
@@ -68,16 +71,15 @@ const factsOf = (source: (typeof sources)[number]) => {
         <p>
           La serie diaria termina en 2025. Los puntos de este año son lecturas de una hora que el
           Senamhi informó y la prensa publicó:{' '}
-          {
-            readings.map(({ date, flow, card }, index) => (
-              <Fragment>
-                {index > 0 && ', '}
-                <a href={card.href}>
-                  {formatCount(Math.round(flow))} el {formatDayMonth(date)}
-                </a>
-              </Fragment>
-            ))
-          }. Una lectura de una hora puede ser más alta que el valor de su día. Por eso el sitio dice
+          {readings.map(({ date, flow, card }, index) => (
+            <Fragment>
+              {index > 0 && ', '}
+              <a href={card.href}>
+                {formatCount(Math.round(flow))} el {formatDayMonth(date)}
+              </a>
+            </Fragment>
+          ))}
+          . Una lectura de una hora puede ser más alta que el valor de su día. Por eso el sitio dice
           «en el registro diario» cuando compara este año con los anteriores.
         </p>
         <h3>La tabla de regiones</h3>
@@ -99,39 +101,35 @@ const factsOf = (source: (typeof sources)[number]) => {
     <section aria-labelledby="fuentes">
       <h2 id="fuentes">Las fuentes</h2>
       <div class="body">
-        {
-          sources.map((source) => (
-            <article>
-              <h3>{sourceCopy(source.id).name}</h3>
-              <p>
-                <a href={source.providerUrl}>{sourceCopy(source.id).provider}</a>.{' '}
-                <a href={source.dataUrl}>Archivo o servicio consultado</a>.
-              </p>
-              <dl>
-                {factsOf(source).map(([name, value]) => (
-                  <div>
-                    <dt>{name}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))
-        }
+        {sources.map((source) => (
+          <article>
+            <h3>{sourceCopy(source.id).name}</h3>
+            <p>
+              <a href={source.providerUrl}>{sourceCopy(source.id).provider}</a>.{' '}
+              <a href={source.dataUrl}>Archivo o servicio consultado</a>.
+            </p>
+            <dl>
+              {factsOf(source).map(([name, value]) => (
+                <div>
+                  <dt>{name}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
       </div>
     </section>
 
     <section aria-labelledby="tipos">
       <h2 id="tipos">Los tipos de dato</h2>
       <dl class="body types">
-        {
-          Object.values(DATA_TYPES).map(({ label, meaning }) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{meaning}</dd>
-            </div>
-          ))
-        }
+        {Object.values(DATA_TYPES).map(({ label, meaning }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{meaning}</dd>
+          </div>
+        ))}
       </dl>
     </section>
 
@@ -139,19 +137,18 @@ const factsOf = (source: (typeof sources)[number]) => {
       <h2 id="prensa">La prensa y los videos</h2>
       <div class="body">
         <p>
-          Cada cita es breve y literal, con su medio, su fecha y un enlace al original, donde está la
-          obra completa. Cada clip lleva el nombre de quien lo emitió o lo conserva y un enlace al
-          video completo. El mosaico de la portada usa imágenes sin sonido, y sus videos están
+          Cada cita es breve y literal, con su medio, su fecha y un enlace al original, donde está
+          la obra completa. Cada clip lleva el nombre de quien lo emitió o lo conserva y un enlace
+          al video completo. El mosaico de la portada usa imágenes sin sonido, y sus videos están
           enumerados al final de la historia.
         </p>
         <p>
-          El sitio no tiene publicidad ni fines comerciales. Los videos se sirven desde aquí, así que
-          una visita no carga nada de los medios.
+          El sitio no tiene publicidad ni fines comerciales. Los videos se sirven desde aquí, así
+          que una visita no carga nada de los medios.
         </p>
         <p>
-          Si una cita o un video es tuyo y quieres que lo retiremos, <a href={ISSUES}
-            >escríbenos en GitHub</a
-          >.
+          Si una cita o un video es tuyo y quieres que lo retiremos,{' '}
+          <a href={ISSUES}>escríbenos en GitHub</a>.
         </p>
       </div>
     </section>

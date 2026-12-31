@@ -25,7 +25,9 @@ const redY = riverY(RED_THRESHOLD)
 
   <div class="labels">
     <span class="caption">Caudal del río Tumbes, en m³/s</span>
-    <span class="red" style={`top: ${redY}%`}>{formatCount(RED_THRESHOLD)}, umbral rojo</span>
+    <span class="red" style={`top: ${redY}%`}>
+      {formatCount(RED_THRESHOLD)}, umbral rojo
+    </span>
     <span
       class="head head--record"
       style={`left: ${plotX(seasonDay(record.date))}%; top: ${riverY(record.flow)}%`}
@@ -33,11 +35,9 @@ const redY = riverY(RED_THRESHOLD)
       <b>{formatSeason(record.season)}</b>
       {formatCount(Math.round(record.flow))}
     </span>
-    {
-      readings.map(({ day, flow }) => (
-        <span class="dot" style={`left: ${plotX(day)}%; top: ${riverY(flow)}%`} />
-      ))
-    }
+    {readings.map(({ day, flow }) => (
+      <span class="dot" style={`left: ${plotX(day)}%; top: ${riverY(flow)}%`} />
+    ))}
     <span
       class="head head--now"
       style={`left: ${plotX(highestReading.day)}%; top: ${riverY(highestReading.flow)}%`}
@@ -45,7 +45,11 @@ const redY = riverY(RED_THRESHOLD)
       <b>{formatSeason(thisSeason)}</b>
       {formatCount(Math.round(highestReading.flow))}
     </span>
-    {MONTHS.map(([name, day]) => <span class="month" style={`left: ${plotX(day)}%`}>{name}</span>)}
+    {MONTHS.map(([name, day]) => (
+      <span class="month" style={`left: ${plotX(day)}%`}>
+        {name}
+      </span>
+    ))}
     <span class="key key--record">Cada línea es un año, desde 1981.</span>
     <span class="key key--now">Líneas: valor diario. Puntos: lectura de una hora.</span>
   </div>

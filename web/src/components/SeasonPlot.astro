@@ -18,41 +18,39 @@ const heads = seasons.map(({ season, points }) => ({ season, end: points.at(-1)!
     <rect class="rain" x="-300" y="-600" width="600" height={600 + thresholdY}></rect>
     <polyline class="normal" points={polyline(normal)}></polyline>
     <line class="threshold" x1="0" x2="100" y1={thresholdY} y2={thresholdY}></line>
-    {
-      seasons.map(({ season, points }) => (
-        <polyline
-          class:list={['season', season === thisSeason && 'season--now']}
-          data-season={season}
-          points={polyline(points)}
-        />
-      ))
-    }
+    {seasons.map(({ season, points }) => (
+      <polyline
+        class:list={['season', season === thisSeason && 'season--now']}
+        data-season={season}
+        points={polyline(points)}
+      />
+    ))}
   </svg>
 
   <div class="labels" aria-hidden="true">
-    {
-      DEGREES.map((value) => (
-        <span
-          class:list={['degree', value === RAIN_THRESHOLD && 'degree--rain']}
-          style={`top: ${plotY(value)}%`}
-        >
-          {value}°
-        </span>
-      ))
-    }
-    {MONTHS.map(([name, day]) => <span class="month" style={`left: ${plotX(day)}%`}>{name}</span>)}
-    {
-      heads.map(({ season, end }) => (
-        <span
-          class:list={['head', season === thisSeason && 'head--now']}
-          style={`left: ${plotX(end.day)}%; top: ${plotY(end.value)}%`}
-          data-head={season}
-        >
-          <b>{formatSeason(season)}</b>
-          <span data-value>{formatDegrees(end.value)} °C</span>
-        </span>
-      ))
-    }
+    {DEGREES.map((value) => (
+      <span
+        class:list={['degree', value === RAIN_THRESHOLD && 'degree--rain']}
+        style={`top: ${plotY(value)}%`}
+      >
+        {value}°
+      </span>
+    ))}
+    {MONTHS.map(([name, day]) => (
+      <span class="month" style={`left: ${plotX(day)}%`}>
+        {name}
+      </span>
+    ))}
+    {heads.map(({ season, end }) => (
+      <span
+        class:list={['head', season === thisSeason && 'head--now']}
+        style={`left: ${plotX(end.day)}%; top: ${plotY(end.value)}%`}
+        data-head={season}
+      >
+        <b>{formatSeason(season)}</b>
+        <span data-value>{formatDegrees(end.value)} °C</span>
+      </span>
+    ))}
   </div>
 </div>
 

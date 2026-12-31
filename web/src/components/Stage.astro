@@ -34,13 +34,25 @@ const wall = {
 
     <!-- Before the words, so the keyboard reaches the buttons before the links of later steps. -->
     <nav aria-label="Avanzar en la historia">
-      <button type="button" data-go="-1">Atrás</button>
-      <ol aria-hidden="true">{BEATS.map(() => <li data-tick />)}</ol>
-      <button type="button" data-go="1">Siguiente</button>
-      <button class="skip" type="button" data-skip>Ir a hoy</button>
+      <button type="button" data-go="-1">
+        Atrás
+      </button>
+      <ol aria-hidden="true">
+        {BEATS.map(() => (
+          <li data-tick />
+        ))}
+      </ol>
+      <button type="button" data-go="1">
+        Siguiente
+      </button>
+      <button class="skip" type="button" data-skip>
+        Ir a hoy
+      </button>
     </nav>
 
-    {BEATS.map((beat, index) => <BeatText beat={beat} first={index === 0} />)}
+    {BEATS.map((beat, index) => (
+      <BeatText beat={beat} first={index === 0} />
+    ))}
   </div>
 </section>
 

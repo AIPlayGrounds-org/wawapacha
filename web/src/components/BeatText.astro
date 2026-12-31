@@ -15,43 +15,39 @@ const Title = first ? 'h1' : 'h2'
   <div class="words">
     <Title>{beat.title}</Title>
     <p>{beat.text}</p>
-    {
-      beat.source && (
-        <p class="source">
-          <a href={beat.source.href}>{beat.source.label}</a>
-        </p>
-      )
-    }
+    {beat.source && (
+      <p class="source">
+        <a href={beat.source.href}>{beat.source.label}</a>
+      </p>
+    )}
   </div>
 
-  {
-    evidence && (
-      <figure class:list={['evidence', `evidence--${evidence.kind}`]}>
-        {evidence.kind === 'clip' ? (
-          <video
-            src={evidence.src}
-            poster={evidence.poster}
-            aria-label={evidence.alt}
-            preload="none"
-            muted
-            loop
-            playsinline
-          />
-        ) : (
-          <img src={evidence.src} alt={evidence.alt} loading="lazy" />
+  {evidence && (
+    <figure class:list={['evidence', `evidence--${evidence.kind}`]}>
+      {evidence.kind === 'clip' ? (
+        <video
+          src={evidence.src}
+          poster={evidence.poster}
+          aria-label={evidence.alt}
+          preload="none"
+          muted
+          loop
+          playsinline
+        />
+      ) : (
+        <img src={evidence.src} alt={evidence.alt} loading="lazy" />
+      )}
+      <figcaption>
+        {evidence.kind === 'clip' && <q>{evidence.quote}</q>}
+        <a href={evidence.href}>{evidence.credit}</a>
+        {evidence.kind === 'clip' && (
+          <button type="button" data-sound aria-pressed="false">
+            Activar sonido
+          </button>
         )}
-        <figcaption>
-          {evidence.kind === 'clip' && <q>{evidence.quote}</q>}
-          <a href={evidence.href}>{evidence.credit}</a>
-          {evidence.kind === 'clip' && (
-            <button type="button" data-sound aria-pressed="false">
-              Activar sonido
-            </button>
-          )}
-        </figcaption>
-      </figure>
-    )
-  }
+      </figcaption>
+    </figure>
+  )}
 </article>
 
 <style>
