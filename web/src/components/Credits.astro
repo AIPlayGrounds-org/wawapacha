@@ -5,19 +5,17 @@ import { WALL_FOOTAGE } from '~/lib/wallFootage'
 <section aria-labelledby="creditos">
   <h2 id="creditos">De dónde salen las imágenes</h2>
   <ul>
-    {
-      WALL_FOOTAGE.map(({ year, source, videos }) => (
-        <li>
-          <span>{year}</span>
-          <span>
-            {source}:{' '}
-            {videos.map((video, index) => (
-              <a href={`https://www.youtube.com/watch?v=${video}`}>video {index + 1}</a>
-            ))}
-          </span>
-        </li>
-      ))
-    }
+    {WALL_FOOTAGE.map(({ year, source, videos }) => (
+      <li>
+        <span>{year}</span>
+        <span>
+          {source}:{' '}
+          {videos.map((video, index) => (
+            <a href={`https://www.youtube.com/watch?v=${video}`}>video {index + 1}</a>
+          ))}
+        </span>
+      </li>
+    ))}
   </ul>
 </section>
 

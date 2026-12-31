@@ -2,29 +2,29 @@
   "margin": 0.15,
   "routes": {
     "/": {
-      "htmlBytes": 35710,
+      "htmlBytes": 33029,
       "jsBytes": 0,
-      "cssBytes": 12624
+      "cssBytes": 16646
     },
     "/historia/": {
-      "htmlBytes": 97263,
+      "htmlBytes": 94565,
       "jsBytes": 5141,
-      "cssBytes": 24677
+      "cssBytes": 28699
     },
     "/compara/": {
-      "htmlBytes": 23561,
-      "jsBytes": 2555,
-      "cssBytes": 12624
+      "htmlBytes": 23567,
+      "jsBytes": 2609,
+      "cssBytes": 10708
     },
     "/archivo/": {
       "htmlBytes": 24642,
       "jsBytes": 0,
-      "cssBytes": 12624
+      "cssBytes": 10708
     },
     "/metodologia/": {
       "htmlBytes": 23135,
       "jsBytes": 0,
-      "cssBytes": 12624
+      "cssBytes": 10708
     }
   }
 }

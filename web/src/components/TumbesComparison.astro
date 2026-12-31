@@ -4,69 +4,106 @@ import { sitePath } from '~/lib/site'
 import { comparison, indeciWorkbook } from '~/story/tumbes'
 
 const rows = [
-  ['Máxima semanal del mar (°C)', comparison.map(item => formatDegrees(item.temperature))],
-  ['Máximo diario registrado en El Tigre (m³/s)', comparison.map(item => formatDegrees(item.flow))],
-  ['Días sin dato del río', comparison.map(item => item.missing)],
-  ['Viviendas afectadas por lluvia intensa', comparison.map(item => formatCount(item.rainAffected))],
-  ['Viviendas destruidas por lluvia intensa', comparison.map(item => formatCount(item.rainDestroyed))],
-  ['Reportes de inundación', comparison.map(item => item.floodReports)],
-  ['Viviendas afectadas por inundación', comparison.map(item => formatCount(item.floodAffected))],
-  ['Viviendas destruidas por inundación', comparison.map(item => formatCount(item.floodDestroyed))],
+  ['Máxima semanal del mar (°C)', comparison.map((item) => formatDegrees(item.temperature))],
+  [
+    'Máximo diario registrado en El Tigre (m³/s)',
+    comparison.map((item) => formatDegrees(item.flow)),
+  ],
+  ['Días sin dato del río', comparison.map((item) => item.missing)],
+  [
+    'Viviendas afectadas por lluvia intensa',
+    comparison.map((item) => formatCount(item.rainAffected)),
+  ],
+  [
+    'Viviendas destruidas por lluvia intensa',
+    comparison.map((item) => formatCount(item.rainDestroyed)),
+  ],
+  ['Reportes de inundación', comparison.map((item) => item.floodReports)],
+  ['Viviendas afectadas por inundación', comparison.map((item) => formatCount(item.floodAffected))],
+  [
+    'Viviendas destruidas por inundación',
+    comparison.map((item) => formatCount(item.floodDestroyed)),
+  ],
 ] as const
 ---
 
 <div class="tumbes">
-  <p>Con máximas del mar parecidas, el INDECI registró más viviendas afectadas por lluvia intensa en 2017 y más destruidas en 2023.</p>
+  <p>
+    Con máximas del mar parecidas, el INDECI registró más viviendas afectadas por lluvia intensa en
+    2017 y más destruidas en 2023.
+  </p>
   <table>
     <caption>Tumbes, de enero a junio</caption>
     <thead>
-      <tr><th>Indicador</th>{comparison.map(item => <th>{item.year}</th>)}</tr>
+      <tr>
+        <th>Indicador</th>
+        {comparison.map((item) => (
+          <th>{item.year}</th>
+        ))}
+      </tr>
     </thead>
     <tbody>
-      {rows.map(([label, values]) => <tr><th>{label}</th>{values.map(value => <td>{value}</td>)}</tr>)}
+      {rows.map(([label, values]) => (
+        <tr>
+          <th>{label}</th>
+          {values.map((value) => (
+            <td>{value}</td>
+          ))}
+        </tr>
+      ))}
     </tbody>
   </table>
-  <p>NOAA mide el mar en la región Niño 1+2 y el Senamhi mide el río en El Tigre. Los máximos pueden ocurrir en fechas distintas y no explican por sí solos los daños.</p>
-  <p>Sumamos los reportes de Tumbes de la <a href={indeciWorkbook}>base de emergencias del INDECI (Excel)</a> por tipo de emergencia. Una casa puede figurar varias veces. Cero significa que no se registraron viviendas en esa categoría.</p>
-  <a href={sitePath('/tumbes.csv')} download>Descargar la comparación por mes (CSV)</a>
+  <p>
+    NOAA mide el mar en la región Niño 1+2 y el Senamhi mide el río en El Tigre. Los máximos pueden
+    ocurrir en fechas distintas y no explican por sí solos los daños.
+  </p>
+  <p>
+    Sumamos los reportes de Tumbes de la{' '}
+    <a href={indeciWorkbook}>base de emergencias del INDECI (Excel)</a> por tipo de emergencia. Una
+    casa puede figurar varias veces. Cero significa que no se registraron viviendas en esa
+    categoría.
+  </p>
+  <a href={sitePath('/tumbes.csv')} download>
+    Descargar la comparación por mes (CSV)
+  </a>
 </div>
 
 <style is:global>
-.tumbes {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 42rem;
-}
+  .tumbes {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 42rem;
+  }
 
-.tumbes table {
-  width: 100%;
-  border-collapse: collapse;
-  font: 1rem/1.35 var(--sans);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
+  .tumbes table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 1rem/1.35 var(--sans);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
 
-.tumbes caption {
-  text-align: left;
-  font-weight: 700;
-  padding-bottom: 0.5rem;
-}
+  .tumbes caption {
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 0.5rem;
+  }
 
-.tumbes :is(td, th) {
-  padding-block: 0.65rem;
-  border-bottom: 1px solid var(--ink-soft);
-}
+  .tumbes :is(td, th) {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--ink-soft);
+  }
 
-.tumbes td {
-  padding-left: 0.65rem;
-}
+  .tumbes td {
+    padding-left: 0.65rem;
+  }
 
-.tumbes th:first-child {
-  text-align: left;
-}
+  .tumbes th:first-child {
+    text-align: left;
+  }
 
-.tumbes tbody th {
-  font-weight: 400;
-  overflow-wrap: anywhere;
-}
+  .tumbes tbody th {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
 </style>

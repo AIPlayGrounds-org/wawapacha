@@ -1,4 +1,5 @@
 ---
+import '@risinghq/ui/theme/accordion.css'
 import { rainShare, regions, regionsText, regionsTitle, seaBar } from '~/story/regions'
 import { newerCommunique } from '~/story/rivers'
 import { ENFEN_COMMUNIQUES, sitePath } from '~/lib/site'
@@ -19,57 +20,65 @@ const percent = (share: number) => `${(share * 100).toFixed(2)}%`
     <div class="columns" aria-hidden="true">
       <span>De norte a sur</span>
       <span>El mar, frente a lo normal</span>
-      <span>La lluvia <span class="key">(<i></i> lo normal)</span></span>
+      <span>
+        La lluvia{' '}
+        <span class="key">
+          (<i></i> lo normal)
+        </span>
+      </span>
     </div>
 
     <div data-slot="accordion">
-      {
-        regions.map(({ code, name, sea, rain, rivers }) => (
-          <details data-slot="accordion-item" name="region" open={code === OPEN}>
-            <summary data-slot="accordion-trigger">
-              <span class="row">
-                <strong>{name}</strong>
+      {regions.map(({ code, name, sea, rain, rivers }) => (
+        <details data-slot="accordion-item" name="region" open={code === OPEN}>
+          <summary data-slot="accordion-trigger">
+            <span class="row">
+              <strong>{name}</strong>
 
-                <span class="measure">
-                  <span class="track" aria-hidden="true">
-                    {sea && (
+              <span class="measure">
+                <span class="track" aria-hidden="true">
+                  {sea && (
+                    <span
+                      class="bar"
+                      style={{
+                        left: percent(seaBar(sea.anomaly).start),
+                        width: percent(seaBar(sea.anomaly).size),
+                      }}
+                    />
+                  )}
+                </span>
+                <span>{sea?.label ?? 'sin dato'}</span>
+              </span>
+
+              <span class="measure">
+                <span class="track" aria-hidden="true">
+                  {rain && (
+                    <>
                       <span
                         class="bar"
-                        style={{
-                          left: percent(seaBar(sea.anomaly).start),
-                          width: percent(seaBar(sea.anomaly).size),
-                        }}
+                        style={{ left: 0, width: percent(rainShare(rain.total)) }}
                       />
-                    )}
-                  </span>
-                  <span>{sea?.label ?? 'sin dato'}</span>
+                      <span class="normal" style={{ left: percent(rainShare(rain.normal)) }} />
+                    </>
+                  )}
                 </span>
-
-                <span class="measure">
-                  <span class="track" aria-hidden="true">
-                    {rain && (
-                      <>
-                        <span class="bar" style={{ left: 0, width: percent(rainShare(rain.total)) }} />
-                        <span class="normal" style={{ left: percent(rainShare(rain.normal)) }} />
-                      </>
-                    )}
-                  </span>
-                  <span>{rain?.totalLabel ?? 'sin dato'}</span>
-                </span>
+                <span>{rain?.totalLabel ?? 'sin dato'}</span>
               </span>
-            </summary>
+            </span>
+          </summary>
 
-            <div data-slot="accordion-panel">
-              {sea && <p>{sea.sentence}</p>}
-              <p>{rain?.sentence ?? 'Faltan datos para completar el periodo de lluvia.'}</p>
-              {rivers.map((river) => (
-                <p>{river}</p>
-              ))}
-              <a href={sitePath('/compara/?lugar='+encodeURIComponent(name.toUpperCase()))}>Comparar temporadas en {name} →</a>
-            </div>
-          </details>
-        ))
-      }
+          <div data-slot="accordion-panel">
+            {sea && <p>{sea.sentence}</p>}
+            <p>{rain?.sentence ?? 'Faltan datos para completar el periodo de lluvia.'}</p>
+            {rivers.map((river) => (
+              <p>{river}</p>
+            ))}
+            <a href={sitePath('/compara/?lugar=' + encodeURIComponent(name.toUpperCase()))}>
+              Comparar temporadas en {name} →
+            </a>
+          </div>
+        </details>
+      ))}
     </div>
 
     <p class="source">
@@ -77,13 +86,11 @@ const percent = (share: number) => `${(share * 100).toFixed(2)}%`
       Lluvia: <a href="https://www.chc.ucsb.edu/data/chirps3">CHIRPS v3, CC BY 4.0</a>, estimada por
       satélite y estaciones en todo el departamento, sierra incluida. Lo normal es el promedio de
       1991 a 2020. Ríos: <a href={ENFEN_COMMUNIQUES}>ENFEN</a>.
-      {
-        newerCommunique && (
-          <>
-            Después salió el <a href={newerCommunique.url}>comunicado {newerCommunique.name}</a>.
-          </>
-        )
-      }
+      {newerCommunique && (
+        <>
+          Después salió el <a href={newerCommunique.url}>comunicado {newerCommunique.name}</a>.
+        </>
+      )}
     </p>
   </div>
 </section>
@@ -181,15 +188,6 @@ const percent = (share: number) => `${(share * 100).toFixed(2)}%`
     inset-block: -0.25rem;
     width: 3px;
     background: var(--ink);
-  }
-
-  /* The kit turns the chevron of its own open trigger. This one belongs to the browser. */
-  details[open] > summary::after {
-    rotate: 180deg;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
   }
 
   summary:hover strong {
