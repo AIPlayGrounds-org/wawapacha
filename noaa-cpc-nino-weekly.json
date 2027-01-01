@@ -11,11 +11,11 @@
   "spatial_resolution": "Un valor por región Niño: Niño 1+2, 3, 3.4 y 4",
   "temporal_resolution": "Semanal",
   "reference_period": "1991–2020",
-  "ingestion_time": "2026-12-31T20:54:59+00:00",
+  "ingestion_time": "2027-01-01T21:19:02+00:00",
   "processing_version": "0.1.0",
   "source_revision": {
     "sha256": "f301f5ed6960aa3b9a42bdf48756fc74102bc078389d6a1716d0d582dff0f395",
-    "last_modified": "Thu, 31 Dec 2026 07:00:18 GMT"
+    "last_modified": "Fri, 01 Jan 2027 07:00:30 GMT"
   },
   "records": [
     {

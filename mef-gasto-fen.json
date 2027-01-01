@@ -10,7 +10,7 @@
   "data_type": "official",
   "spatial_resolution": "Nacional, por entidad",
   "temporal_resolution": "Acumulado del año fiscal",
-  "ingestion_time": "2026-12-31T20:59:25+00:00",
+  "ingestion_time": "2027-01-01T21:20:41+00:00",
   "processing_version": "0.2.0",
   "records": [
     {
@@ -6711,20 +6711,20 @@
     {
       "start": "2026-08-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.U. N° 008-2026 - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "AUTORIDAD NACIONAL DEL AGUA - ANA",
       "budget": 129400000.0,
-      "certified": 36942460.18,
-      "committed": 36419612.81,
-      "spent": 34802791.33
+      "certified": 36914803.41,
+      "committed": 36341182.38,
+      "spent": 35089246.11
     },
     {
       "start": "2026-08-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.U. N° 008-2026 - ART 3",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -6737,85 +6737,85 @@
     {
       "start": "2026-08-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 164-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 15186560.0,
-      "certified": 10296556.89,
-      "committed": 10170873.04,
-      "spent": 9681379.04
+      "certified": 10284946.89,
+      "committed": 10159163.64,
+      "spent": 10034379.64
     },
     {
       "start": "2026-08-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 164-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 431813845.0,
       "certified": 309601702.58,
-      "committed": 287635995.51,
-      "spent": 239638296.0
+      "committed": 291490295.51,
+      "spent": 253237775.66
     },
     {
       "start": "2026-09-05",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 178-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 17014650.0,
       "certified": 12140287.11,
-      "committed": 12077492.83,
-      "spent": 8617733.93
+      "committed": 12076300.74,
+      "spent": 12056731.84
     },
     {
       "start": "2026-09-05",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 178-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE KITS PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 57403880.0,
       "certified": 24178990.0,
-      "committed": 16963780.0,
-      "spent": 16963780.0
+      "committed": 18535380.0,
+      "spent": 18535380.0
     },
     {
       "start": "2026-09-05",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 178-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 237426000.0,
       "certified": 138541256.37,
-      "committed": 77176140.5,
-      "spent": 69429780.5
+      "committed": 101543921.5,
+      "spent": 78470745.5
     },
     {
       "start": "2026-09-05",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 178-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "TRATAMIENTO DE CABECERAS DE CUENCAS EN GESTION DE RIESGO DE DESASTRES",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 32784194.0,
       "certified": 31021633.8,
-      "committed": 15668920.8,
-      "spent": 15039292.6
+      "committed": 21667498.8,
+      "spent": 16403434.8
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 179-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -6823,64 +6823,64 @@
       "budget": 68534893.0,
       "certified": 52811808.96,
       "committed": 50317955.83,
-      "spent": 41412166.39
+      "spent": 45969762.2
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 180-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "MINISTERIO DE VIVIENDA, CONSTRUCCION Y SANEAMIENTO",
       "budget": 25500000.0,
-      "certified": 11579783.16,
-      "committed": 7218369.46,
-      "spent": 3990473.97
+      "certified": 11579784.16,
+      "committed": 9926635.66,
+      "spent": 8596938.17
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 181-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE KITS PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
       "entity": "INSTITUTO NACIONAL DE DEFENSA CIVIL",
       "budget": 2096134.0,
-      "certified": 2047956.52,
-      "committed": 1850412.12,
-      "spent": 1567859.14
+      "certified": 2046179.11,
+      "committed": 2046178.71,
+      "spent": 2046178.66
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 181-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "INSTITUTO NACIONAL DE DEFENSA CIVIL",
       "budget": 36707604.0,
-      "certified": 36442016.42,
-      "committed": 33296588.87,
-      "spent": 27314929.56
+      "certified": 36442749.17,
+      "committed": 36442663.17,
+      "spent": 36442502.17
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 182-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "DESARROLLO DE ESTUDIOS, INVESTIGACION Y ESTADISTICA",
       "entity": "INSTITUTO DEL MAR DEL PERU - IMARPE",
       "budget": 9667201.0,
-      "certified": 9581230.57,
-      "committed": 9569010.57,
-      "spent": 9478325.32
+      "certified": 9569928.68,
+      "committed": 9566558.68,
+      "spent": 9566558.68
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 182-2026-EF",
       "programme": "DESARROLLO DE LA CIENCIA, TECNOLOGIA E INNOVACION TECNOLOGICA",
       "activity": "INSTITUCIONES DESARROLLAN Y EJECUTAN PROYECTOS DE INVESTIGACION CIENTIFICA Y DE INNOVACION TECNOLOGICA",
@@ -6893,20 +6893,20 @@
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 182-2026-EF",
       "programme": "DESARROLLO DE LA CIENCIA, TECNOLOGIA E INNOVACION TECNOLOGICA",
       "activity": "OPERACION Y MANTENIMIENTO DE INFRAESTRUCTURA CIENTIFICA Y TECNOLOGICA",
       "entity": "INSTITUTO DEL MAR DEL PERU - IMARPE",
       "budget": 8171120.0,
-      "certified": 8152551.39,
-      "committed": 8152551.39,
-      "spent": 8152551.39
+      "certified": 8147059.39,
+      "committed": 8147059.39,
+      "spent": 8147059.39
     },
     {
       "start": "2026-09-06",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 182-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "GENERACION DE INFORMACION Y MONITOREO DEL FENOMENO EL NIÑO",
@@ -6919,7 +6919,7 @@
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 184-2026-EF",
       "programme": "MEJORA DE LAS CAPACIDADES MILITARES PARA LA DEFENSA Y EL DESARROLLO NACIONAL",
       "activity": "SERVICIO DE APOYO A OTRAS ENTIDADES",
@@ -6927,77 +6927,77 @@
       "budget": 158100226.0,
       "certified": 134459403.67,
       "committed": 133761438.67,
-      "spent": 131049590.44
+      "spent": 131686218.44
     },
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 184-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "M. DE DEFENSA",
       "budget": 118070563.0,
-      "certified": 110097001.59,
-      "committed": 108709714.83,
-      "spent": 75222676.88
+      "certified": 110093686.04,
+      "committed": 108919062.68,
+      "spent": 94386380.38
     },
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 184-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "IMPLEMENTACION DE BRIGADAS PARA LA ATENCION FRENTE A EMERGENCIAS Y DESASTRES",
       "entity": "M. DE DEFENSA",
       "budget": 7331203.0,
-      "certified": 6676418.9,
+      "certified": 6676257.21,
       "committed": 6672818.99,
-      "spent": 6535177.44
+      "spent": 6669808.17
     },
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 185-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "CONTROL DE INUNDACIONES Y DEFENSAS RIBEREÑAS",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 360429349.0,
-      "certified": 360179648.1,
-      "committed": 360179648.1,
-      "spent": 360179648.09
+      "certified": 360429348.1,
+      "committed": 360429348.1,
+      "spent": 360429348.09
     },
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 185-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "GESTION Y ADMINISTRACION",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 13510558.0,
-      "certified": 13510556.51,
-      "committed": 13444609.94,
-      "spent": 13347827.19
+      "certified": 13430025.92,
+      "committed": 13430025.92,
+      "spent": 13430025.8
     },
     {
       "start": "2026-09-12",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 185-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "SUPERVISION Y LIQUIDACION DE OBRAS",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 1060093.0,
-      "certified": 1060092.02,
-      "committed": 1060092.02,
-      "spent": 777171.09
+      "certified": 1016191.89,
+      "committed": 1016191.89,
+      "spent": 1016191.89
     },
     {
       "start": "2026-09-17",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 191-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "OPERACION Y MANTENIMIENTO",
@@ -7010,72 +7010,72 @@
     {
       "start": "2026-09-17",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 191-2026-EF",
       "programme": "REDUCCION DEL COSTO, TIEMPO E INSEGURIDAD EN EL SISTEMA DE TRANSPORTE",
       "activity": "PREVENCION Y ATENCION DE EMERGENCIAS VIALES",
       "entity": "MINISTERIO DE TRANSPORTES Y COMUNICACIONES",
       "budget": 199263400.0,
       "certified": 74704878.82,
-      "committed": 71233875.76,
-      "spent": 70727662.41
+      "committed": 72252251.53,
+      "spent": 71931754.41
     },
     {
       "start": "2026-09-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 193-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "FONDO NACIONAL DE DESARROLLO PESQUERO - FONDEPES",
       "budget": 3000000.0,
-      "certified": 2985068.24,
-      "committed": 2985068.24,
+      "certified": 2975168.24,
+      "committed": 2975168.24,
       "spent": 2975168.24
     },
     {
       "start": "2026-09-19",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 195-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE INFRAESTRUCTURA MOVIL PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
       "entity": "M. DE EDUCACION",
       "budget": 373274481.0,
-      "certified": 340376514.44,
-      "committed": 338880114.44,
-      "spent": 304123750.73
+      "certified": 309915209.16,
+      "committed": 309915209.16,
+      "spent": 304156750.73
     },
     {
       "start": "2026-09-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 197-2026-EF",
       "programme": "PUESTA EN VALOR Y USO SOCIAL DEL PATRIMONIO CULTURAL",
       "activity": "CONSERVACION Y TRANSMISION DEL PATRIMONIO CULTURAL",
       "entity": "M. DE CULTURA",
       "budget": 7068363.0,
-      "certified": 6911703.69,
-      "committed": 5863312.13,
-      "spent": 5224947.16
+      "certified": 6654287.39,
+      "committed": 5605895.83,
+      "spent": 5605832.58
     },
     {
       "start": "2026-09-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 198-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 145962010.0,
-      "certified": 31046540.46,
-      "committed": 22765719.11,
-      "spent": 22766298.11
+      "certified": 27836698.07,
+      "committed": 25322684.31,
+      "spent": 25323263.31
     },
     {
       "start": "2026-10-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 221-2026-EF - ART 1",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7088,7 +7088,7 @@
     {
       "start": "2026-10-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 221-2026-EF - ART 1",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7101,7 +7101,7 @@
     {
       "start": "2026-10-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 221-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7109,25 +7109,25 @@
       "budget": 1236400.0,
       "certified": 102100.0,
       "committed": 102100.0,
-      "spent": 39000.0
+      "spent": 94100.0
     },
     {
       "start": "2026-10-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 221-2026-EF - ART 2",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 89563574.0,
       "certified": 64648594.99,
-      "committed": 12285684.99,
-      "spent": 5853423.01
+      "committed": 23330387.9,
+      "spent": 9592633.73
     },
     {
       "start": "2026-10-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 228-2026-EF - ART 1",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7140,7 +7140,7 @@
     {
       "start": "2026-10-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 228-2026-EF - ART 2",
       "programme": "MEJORA DE LAS CAPACIDADES MILITARES PARA LA DEFENSA Y EL DESARROLLO NACIONAL",
       "activity": "SERVICIO DE APOYO A OTRAS ENTIDADES",
@@ -7153,7 +7153,7 @@
     {
       "start": "2026-10-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 228-2026-EF - ART 2",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7166,33 +7166,33 @@
     {
       "start": "2026-11-04",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. Nº 241-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE INFRAESTRUCTURA MOVIL PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
       "entity": "M. DE SALUD",
       "budget": 34800948.0,
-      "certified": 27622226.49,
-      "committed": 27622226.49,
-      "spent": 0.0
+      "certified": 24515134.49,
+      "committed": 24515134.49,
+      "spent": 24514234.49
     },
     {
       "start": "2026-11-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.U. N° 017-2026 - ART 7",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ASISTENCIA A LAS INSTITUCIONES PRIVADAS Y PUBLICAS",
       "entity": "M. DE TRABAJO Y PROMOCION DEL EMPLEO",
       "budget": 29000000.0,
       "certified": 21853000.0,
-      "committed": 21853000.0,
-      "spent": 20148100.0
+      "committed": 21770400.0,
+      "spent": 21753300.0
     },
     {
       "start": "2026-11-21",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.U. N° 019-2026 - ART 6",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "TRANSFERENCIA DE RECURSOS PARA LA EJECUCION DE ACTIVIDADES",
@@ -7205,7 +7205,7 @@
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 266-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7213,51 +7213,51 @@
       "budget": 30000000.0,
       "certified": 30000000.0,
       "committed": 29753912.1,
-      "spent": 0.0
+      "spent": 29753912.1
     },
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 268-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "CONTROL DE INUNDACIONES Y DEFENSAS RIBEREÑAS",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 126141351.0,
-      "certified": 126141349.69,
-      "committed": 126141349.69,
+      "certified": 126141349.5,
+      "committed": 126141349.5,
       "spent": 126141349.5
     },
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 268-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EXPEDIENTE TECNICO",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 130897.0,
-      "certified": 130896.42,
-      "committed": 130896.42,
+      "certified": 130895.52,
+      "committed": 130895.52,
       "spent": 130895.52
     },
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 268-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "GESTION Y ADMINISTRACION",
       "entity": "AUTORIDAD NACIONAL DE INFRAESTRUCTURA",
       "budget": 13727752.0,
-      "certified": 13727752.0,
-      "committed": 13433435.0,
-      "spent": 11624081.0
+      "certified": 13577452.55,
+      "committed": 13577452.55,
+      "spent": 13577452.55
     },
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 268-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "SUBVENCIONES A PERSONAS NATURALES",
@@ -7270,7 +7270,7 @@
     {
       "start": "2026-11-27",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 268-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7278,25 +7278,25 @@
       "budget": 46155151.0,
       "certified": 37759101.0,
       "committed": 1558591.0,
-      "spent": 0.0
+      "spent": 1558591.0
     },
     {
       "start": "2026-11-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 270-2026-EF - ART 1",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "INSTITUTO TECNOLOGICO DE LA PRODUCCION - ITP",
       "budget": 791278.0,
-      "certified": 726952.68,
-      "committed": 726952.68,
-      "spent": 532161.05
+      "certified": 678152.68,
+      "committed": 678152.68,
+      "spent": 625112.8
     },
     {
       "start": "2026-12-04",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 275-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7309,7 +7309,7 @@
     {
       "start": "2026-12-04",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 275-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7322,7 +7322,7 @@
     {
       "start": "2026-12-04",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 275-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7335,7 +7335,7 @@
     {
       "start": "2026-12-08",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 283-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7348,7 +7348,7 @@
     {
       "start": "2026-12-08",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 283-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7361,20 +7361,20 @@
     {
       "start": "2026-12-08",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 283-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
       "entity": "U.N. DE TRUJILLO",
       "budget": 2590577.0,
-      "certified": 0.0,
-      "committed": 0.0,
+      "certified": 814103.48,
+      "committed": 759103.48,
       "spent": 0.0
     },
     {
       "start": "2026-12-08",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 283-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7387,7 +7387,7 @@
     {
       "start": "2026-12-08",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 283-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7400,7 +7400,7 @@
     {
       "start": "2026-12-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 296-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7413,7 +7413,7 @@
     {
       "start": "2026-12-18",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 296-2026-EF - ART 3",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7426,7 +7426,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "DESARROLLO DE ESTUDIOS ECONOMICOS Y ESTADISTICAS",
@@ -7439,7 +7439,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "GESTION DEL PROGRAMA",
@@ -7452,7 +7452,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7465,7 +7465,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -7478,7 +7478,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "TRANSFERENCIA DE RECURSOS PARA LA EJECUCION DE ACTIVIDADES",
@@ -7491,7 +7491,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE KITS PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
@@ -7504,7 +7504,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -7517,7 +7517,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "DESARROLLO DE LOS CENTROS Y ESPACIOS DE MONITOREO DE EMERGENCIAS Y DESASTRES",
@@ -7530,7 +7530,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "DESARROLLO DE TECNICAS AGROPECUARIAS ANTE PELIGROS HIDROMETEOROLOGICOS",
@@ -7543,7 +7543,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "FORMACION Y CAPACITACION EN MATERIA DE GESTION DE RIESGO DE DESASTRES Y ADAPTACION AL CAMBIO CLIMATICO",
@@ -7556,7 +7556,7 @@
     {
       "start": "2026-12-20",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 298-2026-EF",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "TRATAMIENTO DE CABECERAS DE CUENCAS EN GESTION DE RIESGO DE DESASTRES",
@@ -7569,7 +7569,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ACCIONES CENTRALES",
       "activity": "GESTION ADMINISTRATIVA",
@@ -7582,7 +7582,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7595,7 +7595,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7608,7 +7608,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7621,7 +7621,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7634,7 +7634,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7647,7 +7647,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7660,7 +7660,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7673,7 +7673,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7686,7 +7686,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7699,7 +7699,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE LA LIBERTAD",
+      "budget": 1944000.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7712,7 +7725,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7725,7 +7738,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7738,7 +7751,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7751,7 +7764,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7764,7 +7777,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE PIURA",
+      "budget": 2304000.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7777,7 +7803,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7790,7 +7816,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7803,7 +7829,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ACTIVIDAD COMPLEMENTARIA DE INMUNIZACIONES DE PERSONAS MAYORES DE 5 AÑOS",
@@ -7816,7 +7842,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION DE CUIDADOS INTENSIVOS",
@@ -7824,12 +7850,12 @@
       "budget": 23999887.0,
       "certified": 23999887.0,
       "committed": 23999887.0,
-      "spent": 0.0
+      "spent": 23999887.0
     },
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7842,7 +7868,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7855,7 +7881,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7868,7 +7894,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7881,7 +7907,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7894,7 +7920,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7907,7 +7933,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE LA LIBERTAD",
+      "budget": 2197000.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7920,7 +7959,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7933,7 +7972,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7946,7 +7985,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7959,7 +7998,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7972,7 +8011,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE PIURA",
+      "budget": 2197000.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7985,7 +8037,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -7998,7 +8050,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -8011,7 +8063,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "ATENCION ESPECIALIZADA DE LA SALUD",
@@ -8024,7 +8076,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8037,7 +8089,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8050,7 +8102,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8063,7 +8115,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8076,7 +8128,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8089,7 +8141,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8102,7 +8154,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8115,7 +8167,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8128,7 +8180,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8141,7 +8193,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE LA LIBERTAD",
+      "budget": 124800.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8154,7 +8219,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8167,7 +8232,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8180,7 +8245,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8193,7 +8258,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8206,7 +8271,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
+      "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE PIURA",
+      "budget": 588600.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8219,7 +8297,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8232,7 +8310,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8245,7 +8323,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "EDUCACION, INFORMACION Y COMUNICACION DE SALUD",
@@ -8258,7 +8336,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "OPTIMIZACION DE LOS RECURSOS INFORMATICOS",
@@ -8271,7 +8349,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8284,7 +8362,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8297,7 +8375,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8310,7 +8388,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8323,7 +8401,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8336,7 +8414,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8349,7 +8427,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
+      "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE LA LIBERTAD",
+      "budget": 16870750.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8362,7 +8453,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8375,7 +8466,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8388,7 +8479,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8401,7 +8492,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8414,7 +8505,20 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "decree": "D.S. N° 316-2026-EF",
+      "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
+      "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
+      "entity": "GOBIERNO REGIONAL DEL DEPARTAMENTO DE PIURA",
+      "budget": 16870750.0,
+      "certified": 0.0,
+      "committed": 0.0,
+      "spent": 0.0
+    },
+    {
+      "start": "2026-12-28",
+      "year": 2026,
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8427,7 +8531,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8440,7 +8544,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8453,7 +8557,7 @@
     {
       "start": "2026-12-28",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 316-2026-EF",
       "programme": "ENFERMEDADES METAXENICAS Y ZOONOSIS",
       "activity": "EVALUACION, DIAGNOSTICO Y TRATAMIENTO DE ENFERMEDADES METAXENICAS",
@@ -8466,7 +8570,7 @@
     {
       "start": "2026-12-29",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 322-2026-EF - ART 1",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -8479,7 +8583,7 @@
     {
       "start": "2026-12-29",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 322-2026-EF - ART 1",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ADMINISTRACION Y ALMACENAMIENTO DE KITS PARA LA ASISTENCIA FRENTE A EMERGENCIAS Y DESASTRES",
@@ -8492,7 +8596,7 @@
     {
       "start": "2026-12-29",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 322-2026-EF - ART 1",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "ATENCIÓN DE ACTIVIDADES DE EMERGENCIA",
@@ -8505,7 +8609,7 @@
     {
       "start": "2026-12-29",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 322-2026-EF - ART 1",
       "programme": "REDUCCION DE VULNERABILIDAD Y ATENCION DE EMERGENCIAS POR DESASTRES",
       "activity": "TRATAMIENTO DE CABECERAS DE CUENCAS EN GESTION DE RIESGO DE DESASTRES",
@@ -8518,20 +8622,20 @@
     {
       "start": "2026-12-29",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 322-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
       "entity": "M. DE DESARROLLO AGRARIO Y RIEGO",
       "budget": 109000000.0,
-      "certified": 0.0,
-      "committed": 0.0,
-      "spent": 0.0
+      "certified": 109000000.0,
+      "committed": 109000000.0,
+      "spent": 109000000.0
     },
     {
       "start": "2026-12-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 327-2026-EF - ART 1",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -8544,7 +8648,7 @@
     {
       "start": "2026-12-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 327-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "INTERVENCIONES EXTRAORDINARIAS DEL FENOMENO EL NIÑO - FEN",
@@ -8557,7 +8661,7 @@
     {
       "start": "2026-12-30",
       "year": 2026,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "decree": "D.S. N° 327-2026-EF - ART 2",
       "programme": "ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
       "activity": "TRANSFERENCIA DE RECURSOS PARA LA EJECUCION DE ACTIVIDADES",
